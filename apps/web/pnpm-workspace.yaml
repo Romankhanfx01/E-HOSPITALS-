@@ -1,0 +1,7 @@
+# pnpm 10+ reads settings from pnpm-workspace.yaml (not package.json).
+# uuid < 11.1.1 has GHSA-w5hq-g745-h8pq (missing buffer bounds check in
+# v3/v5/v6 when a buf is supplied). It is pulled in only by dev test tooling
+# (playwright-bdd -> @cucumber/*), never by the production runtime, but we pin
+# the patched version so the dependency audit stays clean.
+overrides:
+  uuid: ^11.1.1

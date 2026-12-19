@@ -1,0 +1,21 @@
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+WORKDIR /app
+
+RUN pip install --no-cache-dir uv && useradd --create-home appuser
+
+COPY apps/api ./apps/api
+COPY scripts ./scripts
+
+RUN uv sync --project apps/api --frozen --no-dev && chown -R appuser:appuser /app
+
+USER appuser
+
+EXPOSE 8000
+
+# nginx terminates client connections and sets X-Forwarded-For; trust it so
+# request.client.host (rate-limit key, login_history.ip_address) is the real client IP.
+CMD ["uv", "run", "--no-dev", "--frozen", "--project", "apps/api", "uvicorn", "ehospital.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers", "--forwarded-allow-ips=*"]

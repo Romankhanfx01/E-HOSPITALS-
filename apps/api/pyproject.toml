@@ -1,0 +1,77 @@
+[project]
+name = "ehospital-api"
+version = "0.1.0"
+description = "E-Hospital R1 API — modular monolith"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115",
+  "pydantic>=2.9",
+  "pydantic-settings>=2.5",
+  "uvicorn[standard]>=0.32",
+  "sqlalchemy>=2.0",
+  "psycopg[binary]>=3.2",
+  "alembic>=1.14",
+  "celery>=5.4",
+  "redis>=5.2",
+  "argon2-cffi>=23.3",
+  "pyjwt>=2.10",
+  "pyotp>=2.9",
+  "structlog>=24.4",
+  "httpx>=0.28",
+  "tenacity>=9.0",
+  "jinja2>=3.1",
+  "weasyprint>=63",
+  "openpyxl>=3.1",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ehospital"]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.3",
+  "pytest-cov>=6.0",
+  "pytest-bdd>=8.1",
+  "schemathesis>=4.3",
+  "ruff>=0.8",
+  "mypy>=1.14",
+  "import-linter>=2.1",
+  "bandit>=1.8",
+  "pip-audit>=2.7",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/api/*.py" = ["B008"]  # FastAPI Depends() in parameter defaults
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unreachable = true
+show_error_codes = true
+
+[[tool.mypy.overrides]]
+module = ["celery.*", "weasyprint.*", "pyotp.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
+markers = ["integration: requires a real PostgreSQL instance (runs in CI)"]
+filterwarnings = ["ignore::pytest.PytestUnknownMarkWarning"]
+
+[tool.coverage.run]
+source = ["ehospital"]
+branch = true

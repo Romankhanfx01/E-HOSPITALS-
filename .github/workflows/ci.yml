@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: postgresql+psycopg://ehospital:ehospital@localhost:5432/ehospital_test
+      MINIO_ACCESS_KEY: minioadmin
+      SECRET_KEY: synthetic-ci-secret-key-not-for-production
+      JWT_SECRET_KEY: synthetic-ci-jwt-signing-key-not-for-production
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_USER: ehospital
+          POSTGRES_PASSWORD: ehospital
+          POSTGRES_DB: ehospital_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U ehospital -d ehospital_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Install
+        run: uv sync --project apps/api --frozen
+      - name: Lint and format
+        run: |
+          uv run --project apps/api ruff check apps/api/src apps/api/tests apps/api/migrations
+          uv run --project apps/api ruff format --check apps/api/src apps/api/tests apps/api/migrations
+      - name: Types
+        run: uv run --project apps/api mypy --strict --config-file apps/api/pyproject.toml apps/api/src/ehospital
+      - name: Architecture contracts
+        run: uv run --project apps/api lint-imports apps/api/importlinter.ini
+      - name: Tests
+        env:
+          DATABASE_URL: postgresql+psycopg://ehospital:ehospital@localhost:5432/ehospital_test
+        run: uv run --project apps/api pytest -q
+      - name: Contract consistency
+        # Never regenerate here: that would make drift impossible to detect.
+        run: uv run --project apps/api python scripts/check_openapi.py
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.22.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: apps/web/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm exec vitest run
+
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.22.0
+      - run: uv sync --project apps/api --frozen
+      - run: uv run --project apps/api bandit -q -r apps/api/src/ehospital
+      - run: uv run --project apps/api pip-audit
+      - run: pnpm --dir apps/web audit

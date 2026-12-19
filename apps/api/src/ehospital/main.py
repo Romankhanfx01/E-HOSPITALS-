@@ -1,0 +1,104 @@
+"""FastAPI application factory.
+
+Sub-phase 1.2 wires the shared kernel: correlation IDs, JSON logging and the single
+error envelope. Domain routers are added by their modules in later sub-phases.
+"""
+
+from __future__ import annotations
+
+from fastapi import FastAPI, Request, Response, status
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+from sqlalchemy import create_engine, text
+from sqlalchemy.exc import SQLAlchemyError
+from starlette.exceptions import HTTPException as StarletteHTTPException
+from starlette.middleware.base import RequestResponseEndpoint
+
+from ehospital.config import get_settings
+from ehospital.shared.correlation import (
+    get_correlation_id,
+    is_valid_correlation_id,
+    new_correlation_id,
+    set_correlation_id,
+)
+from ehospital.shared.db import session_factory
+from ehospital.shared.errors import AppError, error_envelope
+from ehospital.shared.logging import bind_log_context, configure_logging
+from ehospital.shared.rate_limit import InMemoryRateLimiter
+
+
+def create_app() -> FastAPI:
+    configure_logging()
+    settings = get_settings()
+    app = FastAPI(title="E-Hospital API", version="0.4.0")
+    engine = create_engine(settings.database_url, pool_pre_ping=True)
+    app.state.engine = engine
+    app.state.settings = settings
+    app.state.session_factory = session_factory(engine)
+    app.state.login_rate_limiter = InMemoryRateLimiter(limit=10, window_seconds=60)
+    app.state.password_rate_limiter = InMemoryRateLimiter(limit=5, window_seconds=60)
+
+    from ehospital.modules.identity.api.routes import router as identity_router
+    from ehospital.modules.organization.api.routes import router as organization_router
+    from ehospital.modules.patient.api.routes import router as patient_router
+
+    app.include_router(identity_router)
+    app.include_router(organization_router)
+    app.include_router(patient_router)
+
+    @app.middleware("http")
+    async def correlation_id_middleware(
+        request: Request, call_next: RequestResponseEndpoint
+    ) -> Response:
+        incoming = request.headers.get("X-Correlation-ID")
+        correlation_id = (
+            incoming if incoming and is_valid_correlation_id(incoming) else new_correlation_id()
+        )
+        set_correlation_id(correlation_id)
+        bind_log_context({"correlation_id": correlation_id})
+        response = await call_next(request)
+        response.headers["X-Correlation-ID"] = get_correlation_id()
+        return response
+
+    @app.exception_handler(AppError)
+    async def app_error_handler(request: Request, exc: AppError) -> JSONResponse:
+        return JSONResponse(status_code=exc.status_code, content=error_envelope(exc))
+
+    @app.exception_handler(RequestValidationError)
+    async def validation_error_handler(
+        request: Request, exc: RequestValidationError
+    ) -> JSONResponse:
+        # Standard envelope and never echo rejected input (it may contain passwords).
+        error = AppError("VALIDATION_ERROR", "Request validation failed", status_code=422)
+        return JSONResponse(status_code=422, content=error_envelope(error))
+
+    @app.exception_handler(StarletteHTTPException)
+    async def http_error_handler(request: Request, exc: StarletteHTTPException) -> JSONResponse:
+        messages = {
+            404: ("NOT_FOUND", "Resource not found"),
+            405: ("METHOD_NOT_ALLOWED", "Method not allowed"),
+        }
+        code, message = messages.get(exc.status_code, ("HTTP_ERROR", "Request failed"))
+        error = AppError(code, message, status_code=exc.status_code)
+        return JSONResponse(status_code=exc.status_code, content=error_envelope(error))
+
+    @app.get("/health/live", tags=["health"])
+    def live() -> dict[str, str]:
+        return {"status": "ok"}
+
+    @app.get("/health/ready", tags=["health"], response_model=None)
+    def ready() -> JSONResponse | dict[str, str]:
+        try:
+            with engine.connect() as connection:
+                connection.execute(text("SELECT 1"))
+        except SQLAlchemyError:
+            return JSONResponse(
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                content={"status": "degraded"},
+            )
+        return {"status": "ready"}
+
+    return app
+
+
+app = create_app()

@@ -1,0 +1,109 @@
+name: ehospital
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: ehospital
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ehospital}
+      POSTGRES_DB: ehospital
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ehospital -d ehospital"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: ${MINIO_SECRET_KEY:-minioadmin}
+    volumes:
+      - minio_data:/data
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
+  api:
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile.api
+    env_file:
+      - path: ../../.env
+        required: false
+    environment:
+      DATABASE_URL: postgresql+psycopg://ehospital:${POSTGRES_PASSWORD:-ehospital}@postgres:5432/ehospital
+      REDIS_URL: redis://redis:6379/0
+      MINIO_ENDPOINT: http://minio:9000
+      MINIO_ACCESS_KEY: ${MINIO_ACCESS_KEY:-minioadmin}
+      MINIO_SECRET_KEY: ${MINIO_SECRET_KEY:-minioadmin}
+      SECRET_KEY: ${SECRET_KEY:-dev-only-change-me-secret-key}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-dev-only-change-me-jwt-signing-key}
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+
+  # Worker and beat land with the platform kernel in sub-phase 1.2.
+  worker:
+    profiles: ["workers"]
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile.api
+    command: ["uv", "run", "--project", "apps/api", "celery", "-A", "ehospital.workers.app:app", "worker", "-l", "info"]
+    depends_on:
+      - redis
+      - postgres
+
+  beat:
+    profiles: ["workers"]
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile.api
+    command: ["uv", "run", "--project", "apps/api", "celery", "-A", "ehospital.workers.app:app", "beat", "-l", "info"]
+    depends_on:
+      - redis
+
+  nginx:
+    image: nginx:alpine
+    volumes:
+      - ../../infra/nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+
+volumes:
+  postgres_data:
+  minio_data:

@@ -1,0 +1,79 @@
+# Current Phase
+
+**Phase:** 1 — Foundation (SRS §5.1 / EHP-PHASE-001 §5)
+**Sub-phase:** 1.7 — Gate hardening audit
+**Exit gate:** demo + security review (RBAC matrix green, branch isolation green, no Critical/High findings)
+**Status:** **PENDING / NOT CLOSED** — backend is green locally after the consent-date fix, but PostgreSQL evidence, required performance evidence, required end-to-end journey evidence, named approvals, and human demo/sign-off remain unresolved.
+**Evidence:** `docs/phases/phase-1-status.md`, `docs/security/phase-1-rbac-matrix.md`, `docs/qa/phase-1-test-report.md`
+
+Phase 2 remains paused. Its ADRs and status document are planning artifacts only and do not authorize implementation.
+
+## Completed
+
+### Phase 0 — Discovery & Decisions
+- [x] All 12 documents read; decisions recorded (TBD-01/03/06, ADR-004..007, Stack v1.1).
+- [x] Index, open questions, traceability matrix, QA readiness, 13 BDD skeletons, gate report.
+
+### Sub-phase 1.1 — Repo & tooling
+- [x] Monorepo, lockfiles, quality tools, CI, Compose, health endpoints, Alembic baseline, OpenAPI.
+- [x] Independent review findings (2 High, 3 Medium, 1 Low) all fixed.
+
+### Sub-phase 1.2 — Platform kernel
+- [x] IDs, money, time, errors, pagination, correlation, DB/UoW, outbox + publisher,
+      audit writer, idempotency, permissions, JSON logging; migration `0002`.
+- [x] Review findings fixed (UUID validation, atomic idempotency, Karachi date, log context,
+      publisher crash-safety).
+
+### Sub-phase 1.3 — Identity & Access (QA review → reworked)
+- [x] Domain, application, infrastructure, API for auth/users/roles/permissions; migration `0003`.
+- [x] Independent QA review: 2 Critical, 8 High, 7 Medium, 2 Low — all Critical/High/Medium fixed.
+- [x] Unit, BDD, API and PostgreSQL integration test suites (CI).
+
+### Sub-phase 1.4 — Organization & Admin
+- [x] Hospital settings/versioning, branches, departments, staff, doctors, service catalogue/prices.
+- [x] API `/api/v1/organization/*`; migration `0004`; matrix ADM-001..004 green.
+
+### Sub-phase 1.5 — Frontend shell
+- [x] Generated typed `ApiClient`; no hand-written endpoint types; all requests via one client.
+- [x] Auth guard, role-filtered nav, patient banner, mandatory light/dark/system theme toggle.
+- [x] Vitest and Playwright E2E (incl. axe WCAG scan) green.
+
+### Sub-phase 1.6 — Patient & Reception
+- [x] Migration `0005` evolves baseline tables (no `CREATE TABLE IF NOT EXISTS` no-op) and adds
+      MRN sequences, identifier aliases, care relationships, `patient:emergency`/`patient:break_glass`.
+- [x] REC-001..008: registration with unique MRN, duplicate warning + dual-approval merge,
+      branch/tenant-scoped search and profile, temporary emergency patients, minor guardian
+      guard, consent flags, deceased status with `ensure_accepts_new_care()` guard, audit-derived
+      timeline, versioned PHI-free outbox events.
+- [x] Client-supplied `branch_id` must equal the actor's active branch; cross-branch objects return NOT_FOUND.
+- [x] OpenAPI + generated client + `ApiClient` methods for deceased/timeline.
+- [x] Tests: the intermediate post-1.6 snapshot was **295 passed / 31 skipped**; the
+      consolidated final Phase 1 result is recorded below as **376 passed / 32 skipped**.
+
+### Sub-phase 1.7 — Gate hardening
+- [x] Migration `0006`: audit `prev_hash`/`row_hash` hash chain, DB-side `verify_audit_chain()`,
+      TRUNCATE guard in addition to the 0002 UPDATE/DELETE guard (AUD-002).
+- [x] Executable RBAC matrix: all **65** `/api/v1` routes mapped to server-side permissions;
+      anonymous 401, denial 403 + `access:denied` audit, segregation of duties verified.
+- [x] Cross-tenant/cross-branch IDOR negative tests, hostile input tests, audit-entry tests.
+- [x] Deterministic synthetic demo seed (`scripts/seed/phase1_demo_seed.py`), synthetic-only.
+- [x] Traceability matrix REC-001..008 + AUD-002 updated from provisional to green.
+- [x] Final gates: pytest **407 passed / 1 intentionally skipped / 5 warnings** against migrated
+      PostgreSQL `ehospital_test`, ruff, format, mypy strict,
+      import-linter (3), bandit, OpenAPI consistency, TypeScript, ESLint, Vitest **67**, build,
+      E2E **4**, and dependency audits green.
+- [x] Independent security review has no open Critical/High findings; QA/security evidence is
+      consolidated in `docs/qa/phase-1-test-report.md`.
+
+## Gate limitations (reported honestly)
+
+- One in-memory BDD scenario remains intentionally skipped because PostgreSQL trigger behavior
+  is verified by the live integration suite. The skip is documented and not counted as a pass.
+- REC-007 is currently a domain-level deceased-patient guard; no appointment/order services exist
+  in Phase 1 to wire it into downstream workflows.
+- Segregation of duties is dual-permission enforcement, not a two-distinct-human maker/checker flow.
+- `D:\Projects\ERP Hospital` is not a git repository; per-file commits and branch isolation
+  evidence cannot be produced here. CI PR workflow provides isolation in the real repository.
+- Human sign-off remains required before the Phase 1 gate is closed.
+
+*Update at the start and end of each sub-phase.*
