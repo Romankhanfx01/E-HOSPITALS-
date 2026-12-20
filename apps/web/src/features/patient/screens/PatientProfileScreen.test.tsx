@@ -28,6 +28,9 @@ function renderProfile(options: ProfileOptions = {}): void {
         ? jsonResponse({ granted_until: "18-Mar-2026 10:00", reason: "Emergency", audited: true })
         : jsonResponse({ code: "FORBIDDEN", message: "Forbidden", correlation_id: "c" }, breakGlassStatus);
     }
+    if (url.includes("/timeline")) {
+      return jsonResponse({ patient_id: "55555555-5555-5555-5555-555555555555", entries: [] });
+    }
     if (url.includes("/api/v1/patients/")) {
       if (status === 200) return jsonResponse(patientResponse(patient));
       return jsonResponse(
@@ -80,6 +83,12 @@ describe("REC-01 patient profile", () => {
     await userEvent.type(screen.getByLabelText(/Clinical reason/), "Emergency treatment required");
     await userEvent.click(screen.getByRole("button", { name: "Open limited access window" }));
     expect(await screen.findByText(/Access was not granted/)).toBeTruthy();
+  });
+
+  it("renders the empty patient timeline state", async () => {
+    renderProfile();
+    expect(await screen.findByRole("heading", { name: "Patient timeline" })).toBeTruthy();
+    expect(await screen.findByText("No timeline events")).toBeTruthy();
   });
 
   it("renders consent flags and safe placeholders for missing identity fields", async () => {
