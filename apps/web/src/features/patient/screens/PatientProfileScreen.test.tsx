@@ -4,7 +4,7 @@ import { userEvent } from "@testing-library/user-event";
 import { Route, Routes } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
 
-import { ApiClient } from "../../../../../../packages/api-contract/src";
+import { ApiClient, type Schemas } from "../../../../../../packages/api-contract/src";
 import { jsonResponse, patientResponse, tokenPair, user } from "../../../test/fakes";
 import { setTokens } from "../../../shared/auth/tokens";
 import { renderWithProviders } from "../../../test/render";
@@ -15,10 +15,19 @@ interface ProfileOptions {
   permissions?: string[];
   patient?: Parameters<typeof patientResponse>[0];
   breakGlassStatus?: number;
+  timelineStatus?: number;
+  timelineEntries?: Schemas["TimelineEntryResponse"][];
 }
 
 function renderProfile(options: ProfileOptions = {}): void {
-  const { status = 200, permissions = ["patient:read"], patient, breakGlassStatus = 200 } = options;
+  const {
+    status = 200,
+    permissions = ["patient:read"],
+    patient,
+    breakGlassStatus = 200,
+    timelineStatus = 200,
+    timelineEntries = [],
+  } = options;
   setTokens(tokenPair());
   const fetchFn = vi.fn(async (input: RequestInfo | URL) => {
     const url = String(input);
@@ -29,7 +38,16 @@ function renderProfile(options: ProfileOptions = {}): void {
         : jsonResponse({ code: "FORBIDDEN", message: "Forbidden", correlation_id: "c" }, breakGlassStatus);
     }
     if (url.includes("/timeline")) {
-      return jsonResponse({ patient_id: "55555555-5555-5555-5555-555555555555", entries: [] });
+      if (timelineStatus !== 200) {
+        return jsonResponse(
+          { code: "INTERNAL", message: "refused", correlation_id: "c" },
+          timelineStatus,
+        );
+      }
+      return jsonResponse({
+        patient_id: "55555555-5555-5555-5555-555555555555",
+        entries: timelineEntries,
+      });
     }
     if (url.includes("/api/v1/patients/")) {
       if (status === 200) return jsonResponse(patientResponse(patient));
@@ -89,6 +107,30 @@ describe("REC-01 patient profile", () => {
     renderProfile();
     expect(await screen.findByRole("heading", { name: "Patient timeline" })).toBeTruthy();
     expect(await screen.findByText("No timeline events")).toBeTruthy();
+  });
+  it("renders populated patient timeline entries", async () => {
+    renderProfile({
+      timelineEntries: [
+        {
+          action: "patient:register",
+          entity_type: "patient",
+          entity_id: "55555555-5555-5555-5555-555555555555",
+          actor_user_id: "11111111-1111-1111-1111-111111111111",
+          correlation_id: "corr-1",
+          occurred_at: "2026-03-18T10:00:00+05:00",
+          reason: "Registered at reception",
+        },
+      ],
+    });
+    await screen.findByRole("heading", { name: "Patient timeline" });
+    expect(await screen.findByText("patient:register")).toBeTruthy();
+    expect(screen.getByText(/Registered at reception/)).toBeTruthy();
+  });
+  it("shows a safe timeline error state", async () => {
+    renderProfile({ timelineStatus: 500 });
+    await screen.findByRole("heading", { name: "Patient timeline" });
+    expect(await screen.findByText("Timeline unavailable")).toBeTruthy();
+    expect(screen.getByText(/timeline could not be loaded/i)).toBeTruthy();
   });
 
   it("renders consent flags and safe placeholders for missing identity fields", async () => {
