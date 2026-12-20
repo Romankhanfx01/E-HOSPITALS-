@@ -4,6 +4,13 @@ import { createBdd } from "playwright-bdd";
 
 const { Given, When, Then } = createBdd();
 
+let timelineEntries: {
+  action: string;
+  entity_type: string;
+  occurred_at: string;
+  reason: string | null;
+}[] = [];
+
 interface Match {
   id: string;
   mrn: string;
@@ -76,6 +83,8 @@ function json(body: unknown, status = 200) {
 }
 
 async function stub(page: Page): Promise<void> {
+  const currentMatches = matches;
+  const currentTimelineEntries = timelineEntries;
   await page.addInitScript((tokens) => {
     window.sessionStorage.setItem("ehospital.session", JSON.stringify(tokens));
   }, TOKENS);
@@ -83,9 +92,16 @@ async function stub(page: Page): Promise<void> {
   await page.route(/\/api\/v1\/patients\/[0-9a-fA-F-]{36}\/break-glass$/, (route) =>
     route.fulfill(json({ granted_until: "18-Mar-2026 10:00", reason: "Emergency", audited: true })),
   );
-  await page.route(/\/api\/v1\/patients\/[0-9a-fA-F-]{36}$/, (route) => route.fulfill(json(PATIENT)));
+  await page.route(/\/api\/v1\/patients\/[0-9a-fA-F-]{36}\/timeline$/, (route) =>
+    route.fulfill(json({ patient_id: PATIENT.id, entries: currentTimelineEntries })),
+  );
+  await page.route(/\/api\/v1\/patients\/[0-9a-fA-F-]{36}$/, (route) =>
+    route.fulfill(json(PATIENT)),
+  );
   await page.route(/\/api\/v1\/patients\/search(\?.*)?$/, (route) =>
-    route.fulfill(json({ items: matches, total: matches.length, limit: 10, offset: 0 })),
+    route.fulfill(
+      json({ items: currentMatches, total: currentMatches.length, limit: 10, offset: 0 }),
+    ),
   );
   await page.route(/\/api\/v1\/patients\/?$/, (route) => route.fulfill(json(PATIENT)));
 }
@@ -108,6 +124,13 @@ Given("no duplicate match after search", async ({ page }) => {
   await page.goto("/patients");
 });
 
+When("the receptionist opens the patient registry", async ({ page }) => {
+  matches = [EXISTING];
+  timelineEntries = [];
+  await stub(page);
+  await page.goto("/patients");
+});
+
 When("the receptionist searches and then starts a new registration", async ({ page }) => {
   await page.getByLabel(/Name, MRN or CNIC/).fill("1234512345671");
   await page.getByRole("button", { name: "Search patients" }).click();
@@ -124,6 +147,24 @@ Then("potential matches are shown with minimum identifiers", async ({ page }) =>
   await expect(page.getByText(EXISTING.full_name)).toBeVisible();
   await expect(page.getByText("••••9999")).toBeVisible();
   await expect(page.getByText("1234512345671")).toHaveCount(0);
+});
+
+When("the receptionist confirms the possible match and saves", async ({ page }) => {
+  const checkbox = page.getByRole("checkbox", { name: /checked the possible matches/i });
+  await checkbox.check();
+  timelineEntries.push({
+    action: "patient:register",
+    entity_type: "patient",
+    occurred_at: "2026-03-18T10:00:00+05:00",
+    reason: null,
+  });
+  await page.getByRole("button", { name: "Save patient and generate MRN" }).click();
+  await expect(page).toHaveURL(/\/patients\//);
+});
+
+Then("the patient timeline is visible", async ({ page }) => {
+  await expect(page.getByRole("heading", { name: "Patient timeline" })).toBeVisible();
+  await expect(page.getByText("patient:register")).toBeVisible();
 });
 
 Then("the duplicate warning must be resolved before saving", async ({ page }) => {
