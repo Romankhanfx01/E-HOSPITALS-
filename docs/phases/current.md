@@ -3,7 +3,7 @@
 **Phase:** 1 — Foundation (SRS §5.1 / EHP-PHASE-001 §5)
 **Sub-phase:** 1.7 — Gate hardening audit
 **Exit gate:** demo + security review (RBAC matrix green, branch isolation green, no Critical/High findings)
-**Status:** **PENDING / NOT CLOSED** — backend is green locally after the consent-date fix, but PostgreSQL evidence, required performance evidence, required end-to-end journey evidence, named approvals, and human demo/sign-off remain unresolved.
+**Status:** **PENDING / NOT CLOSED** — backend/PostgreSQL evidence, patient-search performance, the complete browser journey, static/security/dependency gates, and per-file Git commits are green; named domain-owner approvals and human demo/security sign-off remain unresolved.
 **Evidence:** `docs/phases/phase-1-status.md`, `docs/security/phase-1-rbac-matrix.md`, `docs/qa/phase-1-test-report.md`
 
 Phase 2 remains paused. Its ADRs and status document are planning artifacts only and do not authorize implementation.
@@ -48,7 +48,10 @@ Phase 2 remains paused. Its ADRs and status document are planning artifacts only
 - [x] Client-supplied `branch_id` must equal the actor's active branch; cross-branch objects return NOT_FOUND.
 - [x] OpenAPI + generated client + `ApiClient` methods for deceased/timeline.
 - [x] Tests: the intermediate post-1.6 snapshot was **295 passed / 31 skipped**; the
-      consolidated final Phase 1 result is recorded below as **376 passed / 32 skipped**.
+      consolidated final Phase 1 result is **410 passed / 1 intentionally skipped / 37 warnings**
+      against freshly recreated and migrated PostgreSQL `ehospital_test` at revision `0007`.
+- [x] Patient profile timeline UI uses the generated client; Playwright `@journey` scenario covers
+      login → role-filtered shell → patient registration → duplicate warning → populated timeline.
 
 ### Sub-phase 1.7 — Gate hardening
 - [x] Migration `0006`: audit `prev_hash`/`row_hash` hash chain, DB-side `verify_audit_chain()`,
@@ -58,10 +61,15 @@ Phase 2 remains paused. Its ADRs and status document are planning artifacts only
 - [x] Cross-tenant/cross-branch IDOR negative tests, hostile input tests, audit-entry tests.
 - [x] Deterministic synthetic demo seed (`scripts/seed/phase1_demo_seed.py`), synthetic-only.
 - [x] Traceability matrix REC-001..008 + AUD-002 updated from provisional to green.
-- [x] Final gates: pytest **407 passed / 1 intentionally skipped / 5 warnings** against migrated
-      PostgreSQL `ehospital_test`, ruff, format, mypy strict,
-      import-linter (3), bandit, OpenAPI consistency, TypeScript, ESLint, Vitest **67**, build,
-      E2E **4**, and dependency audits green.
+- [x] Migration `0007`: trigram GIN indexes for patient/alias partial search plus
+      `(hospital_id, mobile_last4)` btree; `PgPatientRepository.search()` uses `UNION` for the
+      alias branch. Reproducible synthetic benchmark in `ehospital_perf` at **1,825,000 rows**:
+      **PASS**, worst p95 **327.09 ms** vs ≤ 2,000 ms (`docs/qa/phase-1-patient-search-performance.md`).
+- [x] Final gates: pytest **410 passed / 1 intentionally skipped / 37 warnings** against freshly
+      recreated and migrated PostgreSQL `ehospital_test` at revision `0007`, ruff check + format
+      (175 files), mypy strict (113 files), import-linter (3 kept), bandit, OpenAPI consistency,
+      TypeScript, ESLint, Vitest **13 files / 68 tests**, build, E2E **5 passed**, and dependency
+      audits (`pip-audit`, `pnpm audit`) green.
 - [x] Independent security review has no open Critical/High findings; QA/security evidence is
       consolidated in `docs/qa/phase-1-test-report.md`.
 
@@ -72,8 +80,11 @@ Phase 2 remains paused. Its ADRs and status document are planning artifacts only
 - REC-007 is currently a domain-level deceased-patient guard; no appointment/order services exist
   in Phase 1 to wire it into downstream workflows.
 - Segregation of duties is dual-permission enforcement, not a two-distinct-human maker/checker flow.
-- `D:\Projects\ERP Hospital` is not a git repository; per-file commits and branch isolation
-  evidence cannot be produced here. CI PR workflow provides isolation in the real repository.
-- Human sign-off remains required before the Phase 1 gate is closed.
+- Per-file commits are pushed to the real repository
+  `https://github.com/Romankhanfx01/E-HOSPITALS-.git` (`origin/main`, baseline `c8c71c5` plus
+  Phase 1 closure commits) with a clean working tree; hosted CI/PR-isolation results are not
+  claimed from this local session.
+- Named domain-owner approvals and human demo/security sign-off remain required before the
+  Phase 1 gate is closed; record them in `docs/approvals/phase-1-approvals.md`.
 
 *Update at the start and end of each sub-phase.*
