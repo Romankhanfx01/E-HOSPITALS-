@@ -3,17 +3,18 @@
 from __future__ import annotations
 
 from collections.abc import Sequence
-from typing import Any
+from typing import Any, cast
 from uuid import UUID
 
 from sqlalchemy import text
-from sqlalchemy.engine import Row
+from sqlalchemy.engine import CursorResult, Row
 from sqlalchemy.orm import Session
 
 from ehospital.config import get_settings
 from ehospital.modules.patient.domain.patient import Patient
 from ehospital.modules.patient.domain.ports import PatientRepository
 from ehospital.modules.patient.domain.value_objects import MRN, PatientStatus
+from ehospital.shared.errors import ConflictError
 from ehospital.shared.field_crypto import encrypt_field, search_hash
 
 _COLUMNS = (
@@ -22,6 +23,12 @@ _COLUMNS = (
     "is_temporary, temporary_notes, guardian_name, guardian_cnic_last4, guardian_relation, "
     "version, deceased_at, deceased_source"
 )
+
+
+def _like_pattern(value: str) -> str:
+    """Escape LIKE wildcards so user input matches literally (ESCAPE '!')."""
+    escaped = value.replace("!", "!!").replace("%", "!%").replace("_", "!_")
+    return f"%{escaped}%"
 
 
 class PgPatientRepository(PatientRepository):
@@ -142,15 +149,16 @@ class PgPatientRepository(PatientRepository):
         offset: int,
         branch_id: UUID | None = None,
     ) -> Sequence[Patient]:
-        pattern = f"%{q}%"
+        pattern = _like_pattern(q)
         rows = self._session.execute(
             text(
                 f"""SELECT {_COLUMNS} FROM ehospital.patients p
                     WHERE p.hospital_id = :hospital_id
                       AND (CAST(:branch_id AS uuid) IS NULL
                            OR p.branch_id = CAST(:branch_id AS uuid))
-                      AND (p.full_name ILIKE :pattern OR p.mrn ILIKE :pattern
-                           OR p.father_name ILIKE :pattern
+                      AND (p.full_name ILIKE :pattern ESCAPE '!'
+                           OR p.mrn ILIKE :pattern ESCAPE '!'
+                           OR p.father_name ILIKE :pattern ESCAPE '!'
                            OR p.mobile_last4 = :digits)
                     UNION
                     SELECT {_COLUMNS} FROM ehospital.patients p
@@ -160,7 +168,7 @@ class PgPatientRepository(PatientRepository):
                       AND EXISTS (
                         SELECT 1 FROM ehospital.patient_identifiers i
                         WHERE i.patient_id = p.patient_id
-                          AND i.mrn ILIKE :pattern
+                          AND i.mrn ILIKE :pattern ESCAPE '!'
                       )
                     ORDER BY full_name, patient_id
                     LIMIT :limit OFFSET :offset"""  # nosec B608 - static column list; bound params
@@ -188,22 +196,25 @@ class PgPatientRepository(PatientRepository):
                 f"""SELECT {_COLUMNS} FROM ehospital.patients
                     WHERE hospital_id = :hospital_id
                       AND (CAST(:branch_id AS uuid) IS NULL OR branch_id = CAST(:branch_id AS uuid))
-                      AND (cnic_search_hash = :digest OR full_name ILIKE :pattern)
+                      AND (cnic_search_hash = :digest
+                           OR full_name ILIKE :pattern ESCAPE '!')
                     ORDER BY full_name"""  # nosec B608 - static column list; bound params
             ),
             {
                 "hospital_id": hospital_id,
                 "branch_id": branch_id,
                 "digest": cnic_hash,
-                "pattern": f"%{name.strip()}%",
+                "pattern": _like_pattern(name.strip()),
             },
         ).all()
         return [self._to_domain(row) for row in rows]
 
     def save(self, patient: Patient, *, cnic: str | None = None) -> None:
-        self._session.execute(
-            text(
-                """UPDATE ehospital.patients SET
+        result = cast(
+            "CursorResult[Any]",
+            self._session.execute(
+                text(
+                    """UPDATE ehospital.patients SET
                      status = :status, full_name = :full_name, father_name = :father_name,
                      city = :city, address = :address, guardian_name = :guardian_name,
                      guardian_relation = :guardian_relation, mobile_last4 = :mobile_last4,
@@ -218,28 +229,31 @@ class PgPatientRepository(PatientRepository):
                      deceased_at = :deceased_at, deceased_source = :deceased_source
                    WHERE patient_id = :id AND hospital_id = :hospital_id
                      AND version = :expected"""
+                ),
+                {
+                    "id": patient.id,
+                    "hospital_id": patient.hospital_id,
+                    "status": patient.status.value,
+                    "full_name": patient.full_name,
+                    "father_name": patient.father_name,
+                    "city": patient.city,
+                    "address": patient.address,
+                    "guardian_name": patient.guardian_name,
+                    "guardian_relation": patient.guardian_relation,
+                    "mobile_last4": patient.mobile_last4,
+                    "cnic_last4": patient.cnic_last4,
+                    "cnic": cnic,
+                    "key": get_settings().secret_key,
+                    "digest": search_hash(cnic) if cnic else None,
+                    "version": patient.version,
+                    "expected": patient.version - 1,
+                    "deceased_at": patient.deceased_at,
+                    "deceased_source": patient.deceased_source,
+                },
             ),
-            {
-                "id": patient.id,
-                "hospital_id": patient.hospital_id,
-                "status": patient.status.value,
-                "full_name": patient.full_name,
-                "father_name": patient.father_name,
-                "city": patient.city,
-                "address": patient.address,
-                "guardian_name": patient.guardian_name,
-                "guardian_relation": patient.guardian_relation,
-                "mobile_last4": patient.mobile_last4,
-                "cnic_last4": patient.cnic_last4,
-                "cnic": cnic,
-                "key": get_settings().secret_key,
-                "digest": search_hash(cnic) if cnic else None,
-                "version": patient.version,
-                "expected": patient.version - 1,
-                "deceased_at": patient.deceased_at,
-                "deceased_source": patient.deceased_source,
-            },
         )
+        if result.rowcount != 1:
+            raise ConflictError("Patient was modified concurrently; reload and retry")
 
     def list_by_hospital(self, hospital_id: UUID) -> Sequence[Patient]:
         rows = self._session.execute(
