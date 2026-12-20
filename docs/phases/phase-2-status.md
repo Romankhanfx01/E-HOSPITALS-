@@ -4,7 +4,7 @@
 
 ## Authority and transition
 
-Phase 1 is not closed. The current local backend rerun is green after a consent-date timezone fix, but the Phase 1 gate still lacks reconciled PostgreSQL evidence, mandatory performance evidence, the required end-to-end journey evidence, named domain-owner approvals, and human demo/security sign-off. Phase 2 follows EHP-PHASE-001 §6 and is limited to OPD: schedules and appointments, visits/tokens/queue, consultation, the medicine catalogue slice, e-prescriptions/safety, and the order composer.
+Phase 1 is not closed. Phase 1 executable evidence is now green: PostgreSQL-backed backend suite (410 passed, 1 intentionally skipped), RBAC route matrix, branch isolation, patient-search performance PASS at 1,825,000 synthetic rows (worst p95 327.09 ms), and the complete Playwright journey (login → role-filtered shell → registration → duplicate warning → populated timeline, 5 browser scenarios passed). The Phase 1 gate still lacks named domain-owner approvals and human demo/security sign-off (see `docs/approvals/phase-1-approvals.md`). Phase 2 follows EHP-PHASE-001 §6 and is limited to OPD: schedules and appointments, visits/tokens/queue, consultation, the medicine catalogue slice, e-prescriptions/safety, and the order composer.
 
 ## Accepted policy decisions
 
@@ -22,7 +22,7 @@ The Phase 2 exit gate is partial Clinical UAT. Evidence will be added only from 
 
 ## Implementation status
 
-- [x] Phase 1 human sign-off recorded
+- [ ] Phase 1 human sign-off recorded (pending — named domain-owner approvals and human demo/security review are required; see `docs/approvals/phase-1-approvals.md`)
 - [x] OPD policy decisions recorded
 - [ ] Traceability rows
 - [ ] BDD scenarios
