@@ -547,3 +547,66 @@ def test_search_resolves_patient_identifier_alias_inside_tenant(engine: Engine) 
         assert [row.id for row in rows] == [patient.id]
         assert repo.search(hospital, alias, 10, 0, branch_id=uuid4()) == []
         assert repo.search(uuid4(), alias, 10, 0) == []
+
+
+def test_search_treats_like_wildcards_as_literal_characters(engine: Engine) -> None:
+    hospital, branch = _tenant(engine)
+    actor = _actor(hospital, branch)
+    with Session(engine) as session:
+        service = _service(session)
+        patient = _register(service, actor, full_name="Synthetic Wildcard")
+        session.commit()
+        repo = PgPatientRepository(session)
+        assert [row.id for row in repo.search(hospital, "Wildcard", 10, 0, branch_id=branch)] == [
+            patient.id
+        ]
+        # Unescaped, "%" and "_" would match every row or any single character.
+        assert repo.search(hospital, "%", 10, 0, branch_id=branch) == []
+        assert repo.search(hospital, "_", 10, 0, branch_id=branch) == []
+        assert repo.search(hospital, "Synthetic_Wildcard", 10, 0, branch_id=branch) == []
+        assert repo.search(hospital, "Synthetic%Wildcard", 10, 0, branch_id=branch) == []
+
+
+def test_stale_snapshot_save_conflicts_instead_of_silent_lost_update(engine: Engine) -> None:
+    hospital, branch = _tenant(engine)
+    actor = _actor(hospital, branch)
+    with Session(engine) as session:
+        service = _service(session)
+        patient = _register(service, actor)
+        session.commit()
+        repo = PgPatientRepository(session)
+        first = repo.get(patient.id)
+        stale = repo.get(patient.id)
+        assert first is not None and stale is not None
+        fresh = first.with_demographics(
+            full_name="Synthetic Fresh",
+            father_name=None,
+            mobile_last4=None,
+            cnic_last4=None,
+            city="Karachi",
+            address=None,
+            guardian_name=None,
+            guardian_relation=None,
+        )
+        repo.save(fresh)
+        session.commit()
+        with pytest.raises(ConflictError, match="concurrently"):
+            repo.save(
+                stale.with_demographics(
+                    full_name="Synthetic Stale",
+                    father_name=None,
+                    mobile_last4=None,
+                    cnic_last4=None,
+                    city="Lahore",
+                    address=None,
+                    guardian_name=None,
+                    guardian_relation=None,
+                )
+            )
+        session.rollback()
+    with engine.connect() as conn:
+        stored = conn.execute(
+            text("SELECT version, full_name FROM ehospital.patients WHERE patient_id = :id"),
+            {"id": patient.id},
+        ).one()
+        assert stored.version == 2 and stored.full_name == "Synthetic Fresh"
