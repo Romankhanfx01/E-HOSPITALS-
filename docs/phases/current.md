@@ -48,8 +48,8 @@ Phase 2 remains paused. Its ADRs and status document are planning artifacts only
 - [x] Client-supplied `branch_id` must equal the actor's active branch; cross-branch objects return NOT_FOUND.
 - [x] OpenAPI + generated client + `ApiClient` methods for deceased/timeline.
 - [x] Tests: the intermediate post-1.6 snapshot was **295 passed / 31 skipped**; the
-      consolidated final Phase 1 result is **410 passed / 1 intentionally skipped / 37 warnings**
-      against freshly recreated and migrated PostgreSQL `ehospital_test` at revision `0007`.
+      consolidated final Phase 1 result is **413 passed / 1 intentionally skipped / 37 warnings**
+      against migrated PostgreSQL `ehospital_test` at revision `0008`.
 - [x] Patient profile timeline UI uses the generated client; Playwright `@journey` scenario covers
       login → role-filtered shell → patient registration → duplicate warning → populated timeline.
 
@@ -60,18 +60,24 @@ Phase 2 remains paused. Its ADRs and status document are planning artifacts only
       anonymous 401, denial 403 + `access:denied` audit, segregation of duties verified.
 - [x] Cross-tenant/cross-branch IDOR negative tests, hostile input tests, audit-entry tests.
 - [x] Deterministic synthetic demo seed (`scripts/seed/phase1_demo_seed.py`), synthetic-only.
-- [x] Traceability matrix REC-001..008 + AUD-002 updated from provisional to green.
+- [x] Traceability matrix REC-001..008, AUD-002, ADM/AUTH rows, and RBAC-001..004 updated with
+      concrete test references; RBAC-003 is **PARTIAL** (documented scope limitation).
 - [x] Migration `0007`: trigram GIN indexes for patient/alias partial search plus
       `(hospital_id, mobile_last4)` btree; `PgPatientRepository.search()` uses `UNION` for the
       alias branch. Reproducible synthetic benchmark in `ehospital_perf` at **1,825,000 rows**:
       **PASS**, worst p95 **327.09 ms** vs ≤ 2,000 ms (`docs/qa/phase-1-patient-search-performance.md`).
-- [x] Final gates: pytest **410 passed / 1 intentionally skipped / 37 warnings** against freshly
-      recreated and migrated PostgreSQL `ehospital_test` at revision `0007`, ruff check + format
-      (175 files), mypy strict (113 files), import-linter (3 kept), bandit, OpenAPI consistency,
-      TypeScript, ESLint, Vitest **13 files / 68 tests**, build, E2E **5 passed**, and dependency
-      audits (`pip-audit`, `pnpm audit`) green.
+- [x] Final gates: pytest **413 passed / 1 intentionally skipped / 37 warnings** against migrated
+      PostgreSQL `ehospital_test` at revision `0008`, ruff check + format (176 files), mypy
+      strict (113 files), import-linter (3 kept), bandit, OpenAPI consistency, TypeScript,
+      ESLint, Vitest **13 files / 70 tests**, build, E2E **5 passed**, and dependency audits
+      (`pip-audit`, `pnpm audit`) green.
 - [x] Independent security review has no open Critical/High findings; QA/security evidence is
       consolidated in `docs/qa/phase-1-test-report.md`.
+- [x] Advisory independent review pass (AI-assisted; not human sign-off) returned **APPROVE
+      WITH CONDITIONS**; M1–M5 remediated or documented: E2E stub emits timeline entry on
+      registration POST, optimistic-lock `ConflictError` on `rowcount != 1`, LIKE wildcard
+      escaping (`ESCAPE '!'`), break-glass/read-gating scope limitation, migration `0008`
+      role-code CHECK constraint; stale local logs deleted.
 
 ## Gate limitations (reported honestly)
 
@@ -80,6 +86,12 @@ Phase 2 remains paused. Its ADRs and status document are planning artifacts only
 - REC-007 is currently a domain-level deceased-patient guard; no appointment/order services exist
   in Phase 1 to wire it into downstream workflows.
 - Segregation of duties is dual-permission enforcement, not a two-distinct-human maker/checker flow.
+- RBAC-003 is **PARTIAL**: per-patient care-relationship gating is enforced on the break-glass
+  endpoint only; `GET /patients/*` reads require `patient:read` plus hospital/branch scoping.
+  Explicit human acceptance is required before gate closure.
+- The browser E2E journey runs against Playwright-stubbed API routes; the real server chain is
+  proven by API and PostgreSQL integration tests. Residual Low review findings are recorded in
+  `docs/qa/phase-1-test-report.md` §6.
 - Per-file commits are pushed to the real repository
   `https://github.com/Romankhanfx01/E-HOSPITALS-.git` (`origin/main`, baseline `c8c71c5` plus
   Phase 1 closure commits) with a clean working tree; hosted CI/PR-isolation results are not
