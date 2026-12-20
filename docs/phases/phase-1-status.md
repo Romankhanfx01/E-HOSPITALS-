@@ -1,8 +1,10 @@
 # Phase 1 — Status and Gate Evidence
 
 Exit gate (EHP-PHASE-001 §5): **demo + security review** — RBAC matrix green, branch
-isolation green, no Critical/High findings. Implementation and local gates are complete;
-human sign-off remains pending. Live PostgreSQL evidence is now recorded against `ehospital_test`.
+isolation green, no Critical/High findings. Implementation, local gates, performance evidence,
+and the required browser journey are complete; named domain-owner approvals and human sign-off
+remain pending. Live PostgreSQL evidence is recorded against `ehospital_test` and `ehospital_perf`;
+Phase 1 commits are pushed to `origin/main`.
 
 ## Sub-phase 1.1 — Repo & tooling: DONE
 
@@ -190,10 +192,10 @@ and API behaviour is proven separately by pytest integration tests against Postg
 | Events | `application/services/events.py` emits versioned, PHI-free `patient.registered`, `patient.temporary_registered`, `patient.demographics_updated`, `patient.deceased`, `patient.merged`, `patient.consent_recorded` via the transactional outbox. Timeline is derived from append-only `audit_logs`. |
 | API | `POST /`, `/temporary`, `/merge`, `/search`, `GET /{id}`, `PATCH /{id}`, `/{id}/duplicates`, `/{id}/consents`, `/{id}/break-glass`, `/{id}/deceased`, `/{id}/timeline`; permissions checked server-side; flat error envelope. |
 | Contract | `openapi.json` regenerated; `api.d.ts` regenerated; `ApiClient.recordPatientDeceased()` and `getPatientTimeline()` added — no hand-written endpoint types in the web app. |
-| Tests | New negative cases: cross-branch/tenant read+write IDOR, forged branch registration, deceased repeat/guard, PHI-free outbox, timeline scoping, merge ledger. The latest complete backend suite is **409 passed / 1 intentionally skipped / 37 warnings** after the consent business-date and migration timezone fixes. The PostgreSQL-backed run used the dedicated migrated database `ehospital_test`; the one skip is the PostgreSQL-only BDD audit-mutation scenario. |
-| Gates | ruff, format, mypy strict, import-linter (3), bandit, OpenAPI consistency, `pnpm typecheck`, `pnpm lint`, `pnpm exec vitest run` (**67 passed**), `pnpm build`, `pnpm e2e` (**4 passed**). |
+| Tests | New negative cases: cross-branch/tenant read+write IDOR, forged branch registration, deceased repeat/guard, PHI-free outbox, timeline scoping, merge ledger, and tenant-scoped patient search alias resolution (`UNION` query branch). The latest complete backend suite is **410 passed / 1 intentionally skipped / 37 warnings** after the consent business-date, migration timezone, and search-performance changes. The PostgreSQL-backed run used the freshly recreated and migrated database `ehospital_test` at revision `0007`; the one skip is the PostgreSQL-only BDD audit-mutation scenario. |
+| Gates | ruff, format (175 files), mypy strict (113 files), import-linter (3 contracts kept), bandit (exit 0), OpenAPI consistency, `pnpm typecheck`, `pnpm lint`, `pnpm exec vitest run` (**13 files, 68 tests passed**), `pnpm build`, Playwright E2E (**5 passed**, including the full `@journey` scenario), and dependency audits (`pip-audit`, `pnpm audit`) all passed. |
 
-The latest PostgreSQL-backed run was executed against the dedicated migrated database `ehospital_test` after `alembic upgrade head`: **409 passed, 1 skipped, 37 warnings**. The single skip is the PostgreSQL-only BDD audit-mutation scenario; the integration modules were not skipped in this run. The exact command and environment must be retained in the final QA evidence.
+The latest PostgreSQL-backed run was executed against the freshly recreated and migrated database `ehospital_test` after `alembic upgrade head` to revision `0007`: **410 passed, 1 skipped, 37 warnings**. The single skip is the PostgreSQL-only BDD audit-mutation scenario; the integration modules were not skipped in this run. The full migration chain `0001`→`0007` was also freshly applied to the dedicated benchmark database `ehospital_perf`.
 
 ## Sub-phase 1.7 — Gate hardening: DONE
 
@@ -206,15 +208,24 @@ The latest PostgreSQL-backed run was executed against the dedicated migrated dat
 | Isolation | Cross-hospital and cross-branch IDOR negative tests on read, write, deceased, consent, timeline and search; client-supplied branch forgery rejected. |
 | Demo seed | `scripts/seed/phase1_demo_seed.py` — deterministic UUID5 synthetic fixture (1 hospital, 2 branches, 4 role-separated users, 3 patients, consents and care relationships); synthetic-only README. |
 | Traceability | `docs/traceability/matrix.csv` REC-001..REC-008 and AUD-002 updated from provisional `NOT STARTED` to green with concrete test references. |
-| Final gates | PostgreSQL-backed pytest **409 passed / 1 intentionally skipped / 37 warnings**, ruff + format, mypy strict, import-linter (3 kept), bandit (0 issues), OpenAPI consistency, frontend typecheck/lint/Vitest **67**/build/E2E **4**, and dependency audits all green where rerun evidence is recorded. |
+| Search performance | Migration `0007_search_indexes.sql/.py` adds trigram GIN indexes on patient/alias name and MRN fields plus `(hospital_id, mobile_last4)` btree; `PgPatientRepository.search()` uses `UNION` so the alias branch can use bitmap index scans. Reproducible synthetic benchmark `scripts/performance/phase1_patient_search_benchmark.py` ran in dedicated database `ehospital_perf` at **1,825,000 patient rows** (+100 alias rows): **PASS**, worst-case p95 **327.09 ms** against the ≤ 2,000 ms threshold, with correctness checks. Evidence: `docs/qa/phase-1-patient-search-performance.md`. |
+| Final gates | PostgreSQL-backed pytest **410 passed / 1 intentionally skipped / 37 warnings**, ruff check + format (175 files), mypy strict (113 files), import-linter (3 kept), bandit (exit 0), OpenAPI consistency, frontend typecheck/lint/Vitest **13 files, 68 tests**/build/E2E **5 passed**, and dependency audits (`pip-audit`, `pnpm audit`) all green. |
 
-Skipped PostgreSQL tests remain **NOT RUN locally**. This workspace is not a git
-repository, so per-file commits and branch-isolation evidence cannot be produced here;
-the CI PR workflow enforces them in the real repository.
+One in-memory BDD scenario remains intentionally skipped because PostgreSQL trigger behavior
+is verified by the live integration suite; the skip is documented and not counted as a pass.
+Git evidence lives in the real repository `https://github.com/Romankhanfx01/E-HOSPITALS-.git`:
+baseline `c8c71c5` on `origin/main` plus the per-file Phase 1 closure commits pushed to `main`
+with a clean working tree. Hosted CI/PR-isolation results are not claimed from this local
+session.
 
 ## Phase 1 gate readiness
 
 Exit gate (demo + security review): RBAC matrix **green**, branch isolation **green**,
-no open Critical/High findings in the independent reviews. See
-`docs/qa/phase-1-test-report.md` for the consolidated evidence and `docs/security/phase-1-rbac-matrix.md`
-for the route-level matrix. **Human sign-off is still required.**
+no open Critical/High findings in the independent reviews, patient-search performance **PASS**
+(1,825,000 synthetic rows, worst p95 327.09 ms), and the required browser journey **PASS**
+(5 Playwright scenarios including login → role-filtered shell → registration → duplicate
+warning → populated timeline). See `docs/qa/phase-1-test-report.md`,
+`docs/qa/phase-1-patient-search-performance.md`, and
+`docs/security/phase-1-rbac-matrix.md`. **Named domain-owner approvals and human sign-off are
+still required** — track them in `docs/approvals/phase-1-approvals.md`; Phase 1 remains
+**PENDING / NOT CLOSED** and Phase 2 remains blocked.
