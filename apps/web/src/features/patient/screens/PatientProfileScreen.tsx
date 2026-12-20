@@ -30,6 +30,11 @@ export function PatientProfileScreen(): React.JSX.Element {
     queryFn: () => api.getPatient(patientId),
     enabled: patientId.length > 0,
   });
+  const timeline = useQuery({
+    queryKey: queryKeys.patients.timeline(patientId),
+    queryFn: () => api.getPatientTimeline(patientId),
+    enabled: patientId.length > 0,
+  });
 
   async function onBreakGlass(values: BreakGlassValues): Promise<void> {
     setNotice(null);
@@ -100,6 +105,24 @@ export function PatientProfileScreen(): React.JSX.Element {
                 </li>
               ))}
             </ul>
+          )}
+        </Card>
+        <Card title="Patient timeline" eyebrow="REC-01">
+          {timeline.isPending ? <Skeleton rows={3} /> : timeline.isError ? (
+            <Alert tone="danger" title="Timeline unavailable">
+              The patient timeline could not be loaded. Try again or contact your administrator.
+            </Alert>
+          ) : timeline.data.entries.length === 0 ? (
+            <EmptyState title="No timeline events">Recorded patient activity will appear here.</EmptyState>
+          ) : (
+            <ol className="detail-list">
+              {timeline.data.entries.map((entry, index) => (
+                <li key={`${entry.occurred_at}-${entry.action}-${index}`}>
+                  <strong>{entry.action}</strong> · {entry.entity_type} · {new Date(entry.occurred_at).toLocaleString("en-PK")}
+                  {entry.reason ? <span> · {entry.reason}</span> : null}
+                </li>
+              ))}
+            </ol>
           )}
         </Card>
         {canBreakGlass ? (
