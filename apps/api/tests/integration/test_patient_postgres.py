@@ -525,3 +525,25 @@ def test_branch_scoped_search_and_duplicate_queries(engine: Engine) -> None:
         repo = PgPatientRepository(session)
         assert len(repo.search(hospital, "Synthetic", 10, 0, branch_id=branch)) == 1
         assert repo.search(hospital, "Synthetic", 10, 0, branch_id=uuid4()) == []
+
+
+def test_search_resolves_patient_identifier_alias_inside_tenant(engine: Engine) -> None:
+    hospital, branch = _tenant(engine)
+    actor = _actor(hospital, branch)
+    alias = f"ALIAS-{uuid4().hex[:10]}"
+    with Session(engine) as session:
+        service = _service(session)
+        patient = _register(service, actor)
+        session.execute(
+            text(
+                "INSERT INTO ehospital.patient_identifiers (patient_id, mrn, reason) "
+                "VALUES (:patient_id, :mrn, 'Synthetic alias')"
+            ),
+            {"patient_id": patient.id, "mrn": alias},
+        )
+        session.commit()
+        repo = PgPatientRepository(session)
+        rows = repo.search(hospital, alias, 10, 0, branch_id=branch)
+        assert [row.id for row in rows] == [patient.id]
+        assert repo.search(hospital, alias, 10, 0, branch_id=uuid4()) == []
+        assert repo.search(uuid4(), alias, 10, 0) == []
