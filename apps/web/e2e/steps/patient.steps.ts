@@ -103,7 +103,18 @@ async function stub(page: Page): Promise<void> {
       json({ items: currentMatches, total: currentMatches.length, limit: 10, offset: 0 }),
     ),
   );
-  await page.route(/\/api\/v1\/patients\/?$/, (route) => route.fulfill(json(PATIENT)));
+  await page.route(/\/api\/v1\/patients\/?$/, (route) => {
+    if (route.request().method() !== "POST") return route.fulfill(json(PATIENT));
+    // Fake API mirrors registration -> audit -> timeline: the entry exists only
+    // after the browser successfully submits the registration form.
+    currentTimelineEntries.push({
+      action: "patient:register",
+      entity_type: "patient",
+      occurred_at: "2026-03-18T10:00:00+05:00",
+      reason: null,
+    });
+    return route.fulfill(json(PATIENT, 201));
+  });
 }
 
 async function fillRegistration(page: Page, cnic: string): Promise<void> {
@@ -152,12 +163,6 @@ Then("potential matches are shown with minimum identifiers", async ({ page }) =>
 When("the receptionist confirms the possible match and saves", async ({ page }) => {
   const checkbox = page.getByRole("checkbox", { name: /checked the possible matches/i });
   await checkbox.check();
-  timelineEntries.push({
-    action: "patient:register",
-    entity_type: "patient",
-    occurred_at: "2026-03-18T10:00:00+05:00",
-    reason: null,
-  });
   await page.getByRole("button", { name: "Save patient and generate MRN" }).click();
   await expect(page).toHaveURL(/\/patients\//);
 });
