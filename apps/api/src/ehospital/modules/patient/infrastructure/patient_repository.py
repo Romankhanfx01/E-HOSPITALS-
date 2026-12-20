@@ -150,12 +150,19 @@ class PgPatientRepository(PatientRepository):
                       AND (CAST(:branch_id AS uuid) IS NULL
                            OR p.branch_id = CAST(:branch_id AS uuid))
                       AND (p.full_name ILIKE :pattern OR p.mrn ILIKE :pattern
-                           OR p.father_name ILIKE :pattern OR p.mobile_last4 = :digits
-                           OR EXISTS (
-                             SELECT 1 FROM ehospital.patient_identifiers i
-                             WHERE i.patient_id = p.patient_id AND i.mrn ILIKE :pattern
-                           ))
-                    ORDER BY p.full_name, p.patient_id
+                           OR p.father_name ILIKE :pattern
+                           OR p.mobile_last4 = :digits)
+                    UNION
+                    SELECT {_COLUMNS} FROM ehospital.patients p
+                    WHERE p.hospital_id = :hospital_id
+                      AND (CAST(:branch_id AS uuid) IS NULL
+                           OR p.branch_id = CAST(:branch_id AS uuid))
+                      AND EXISTS (
+                        SELECT 1 FROM ehospital.patient_identifiers i
+                        WHERE i.patient_id = p.patient_id
+                          AND i.mrn ILIKE :pattern
+                      )
+                    ORDER BY full_name, patient_id
                     LIMIT :limit OFFSET :offset"""  # nosec B608 - static column list; bound params
             ),
             {
