@@ -364,6 +364,17 @@ def test_duplicate_username_checked_inside_hospital(engine: Engine) -> None:
 
 def test_role_code_format_constraint_rejects_invalid_reference_data(engine: Engine) -> None:
     hospital_id, _ = _tenant(engine)
+    with engine.connect() as conn:
+        constraint_exists = conn.execute(
+            text(
+                "SELECT 1 FROM pg_constraint c "
+                "JOIN pg_class t ON t.oid = c.conrelid "
+                "JOIN pg_namespace n ON n.oid = t.relnamespace "
+                "WHERE n.nspname = 'ehospital' AND t.relname = 'roles' "
+                "AND c.conname = 'ck_roles_code_format'"
+            )
+        ).scalar_one_or_none()
+    assert constraint_exists == 1
     with pytest.raises(IntegrityError):
         with engine.begin() as conn:
             conn.execute(
