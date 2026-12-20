@@ -15,7 +15,7 @@ import pytest
 from alembic import command
 from alembic.config import Config
 from sqlalchemy import Engine, create_engine, text
-from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from ehospital.modules.identity.application.commands import LoginCommand, RefreshTokenCommand
@@ -360,3 +360,16 @@ def test_duplicate_username_checked_inside_hospital(engine: Engine) -> None:
         assert found_a is not None and found_a.hospital_id == hospital_a
         assert found_b is not None and found_b.hospital_id == hospital_b
         assert found_a.id != found_b.id
+
+
+def test_role_code_format_constraint_rejects_invalid_reference_data(engine: Engine) -> None:
+    hospital_id, _ = _tenant(engine)
+    with pytest.raises(IntegrityError):
+        with engine.begin() as conn:
+            conn.execute(
+                text(
+                    "INSERT INTO ehospital.roles (hospital_id, code, name) "
+                    "VALUES (:hospital_id, :code, :name)"
+                ),
+                {"hospital_id": hospital_id, "code": "bad-role-1", "name": "Bad Role"},
+            )
