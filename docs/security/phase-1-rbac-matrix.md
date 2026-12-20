@@ -102,6 +102,13 @@ Status: **green** (Phase 1 gate: demo + security review).
 - Role assignment/removal requires **both** `user:manage` and `role:manage`.
 - Break-glass access requires `patient:break_glass` plus a non-empty reason and is time-limited (1–60 minutes) and audited.
 
+**Care-relationship read-gating scope limitation (RBAC-003):** `PatientAccessService` implements
+care-relationship checks and break-glass windows, but Phase 1 invokes it from the break-glass
+route only. `GET /api/v1/patients/search`, `/patients/{id}`, `/duplicates`, and `/timeline`
+require `patient:read` plus hospital/branch scoping; they do not enforce that a doctor has a
+care relationship with the patient. RBAC-003 is therefore **PARTIAL** and requires explicit
+human acceptance before Phase 1 closure. This is documented scope, not an unverified green claim.
+
 **Scope note (honest):** the Phase 1 controls above are *dual-permission* checks — a single
 authenticated actor must hold both codes at request time. They are **not** a two-distinct-human
 maker/checker workflow (different users approving at different times). There is no separate
