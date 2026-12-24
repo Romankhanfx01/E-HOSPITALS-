@@ -138,6 +138,7 @@ here.
 | PATCH | `/api/v1/lab/profiles/{lab_profile_id}` | `lab:catalogue_manage` |
 | GET | `/api/v1/lab/parameters` | `lab:catalogue_read` |
 | POST | `/api/v1/lab/parameters` | `lab:catalogue_manage` |
+| PATCH | `/api/v1/lab/parameters/{parameter_id}` | `lab:catalogue_manage` |
 | GET | `/api/v1/lab/reference-ranges` | `lab:catalogue_read` |
 | POST | `/api/v1/lab/reference-ranges` | `lab:catalogue_manage` |
 | GET | `/api/v1/lab/imports` | `lab:catalogue_read` |
