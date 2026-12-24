@@ -1,6 +1,7 @@
 # Current Phase
 
-**Phase:** 2 — OPD (SRS §5.1 / EHP-PHASE-001 §6)
+**Phase:** 3.1 — Laboratory Catalogue (LAB-001, catalogue slice)
+**Sub-phase:** 3.1.0 — catalogue, LOINC, staged import with department-head sign-off
 **Sub-phase:** 2.1–2.6 — OPD vertical slices
 **Exit gate:** partial Clinical UAT
 **Status:** **IN PROGRESS** — OPD slices are implemented; live PostgreSQL and browser/axe gates pass. Release remains blocked pending independent QA, partial Clinical UAT, and named human sign-off.
