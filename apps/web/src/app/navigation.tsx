@@ -59,7 +59,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
     label: "Prescription",
     to: "/consultations/:consultationId/prescriptions/new",
     icon: <FileText size={18} />,
-    permission: "clinical:prescription_manage",
+    permission: "clinical:prescription_create",
   },
   {
     id: "ADM-01",
