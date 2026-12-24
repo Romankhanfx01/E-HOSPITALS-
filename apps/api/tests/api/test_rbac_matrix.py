@@ -147,6 +147,22 @@ MATRIX: dict[tuple[str, str], tuple[str, ...]] = {
         "/api/v1/medicines/{medicine_id}/deactivate",
     ): ("medicine:manage",),
     ("POST", "/api/v1/orders"): ("order:create",),
+    # Phase 3.1 laboratory catalogue routes
+    ("GET", "/api/v1/lab/tests"): ("lab:catalogue_read",),
+    ("POST", "/api/v1/lab/tests"): ("lab:catalogue_manage",),
+    ("PATCH", "/api/v1/lab/tests/{lab_test_id}"): ("lab:catalogue_manage",),
+    ("POST", "/api/v1/lab/tests/{lab_test_id}/deactivate"): ("lab:catalogue_manage",),
+    ("GET", "/api/v1/lab/profiles"): ("lab:catalogue_read",),
+    ("POST", "/api/v1/lab/profiles"): ("lab:catalogue_manage",),
+    ("PATCH", "/api/v1/lab/profiles/{lab_profile_id}"): ("lab:catalogue_manage",),
+    ("GET", "/api/v1/lab/parameters"): ("lab:catalogue_read",),
+    ("POST", "/api/v1/lab/parameters"): ("lab:catalogue_manage",),
+    ("GET", "/api/v1/lab/reference-ranges"): ("lab:catalogue_read",),
+    ("POST", "/api/v1/lab/reference-ranges"): ("lab:catalogue_manage",),
+    ("GET", "/api/v1/lab/imports"): ("lab:catalogue_read",),
+    ("POST", "/api/v1/lab/imports"): ("lab:catalogue_manage",),
+    ("POST", "/api/v1/lab/imports/{import_id}/approve"): ("lab:catalogue_approve",),
+    ("POST", "/api/v1/lab/imports/{import_id}/reject"): ("lab:catalogue_approve",),
 }
 
 PUBLIC = {
