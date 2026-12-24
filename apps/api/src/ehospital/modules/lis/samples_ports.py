@@ -1,0 +1,16 @@
+"""Laboratory samples ports (Phase 3.3, LAB-001)."""
+
+from __future__ import annotations
+
+from typing import Protocol
+from uuid import UUID
+
+from .samples_domain import LabSample
+
+
+class LabSampleRepository(Protocol):
+    def create(self, sample: LabSample) -> LabSample: ...
+    def get(self, sample_id: UUID, *, hospital_id: UUID, branch_id: UUID) -> LabSample | None: ...
+    def get_by_barcode(self, barcode: str) -> LabSample | None: ...
+    def list_for_order_item(self, order_item_id: UUID) -> list[LabSample]: ...
+    def update(self, sample: LabSample, *, expected_version: int) -> LabSample: ...

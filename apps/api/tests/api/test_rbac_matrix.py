@@ -163,6 +163,31 @@ MATRIX: dict[tuple[str, str], tuple[str, ...]] = {
     ("POST", "/api/v1/lab/imports"): ("lab:catalogue_manage",),
     ("POST", "/api/v1/lab/imports/{import_id}/approve"): ("lab:catalogue_approve",),
     ("POST", "/api/v1/lab/imports/{import_id}/reject"): ("lab:catalogue_approve",),
+    # Phase 3.2 laboratory orders
+    ("GET", "/api/v1/lab/orders"): ("lab:order_read",),
+    ("POST", "/api/v1/lab/orders"): ("lab:order_manage",),
+    ("GET", "/api/v1/lab/orders/{order_id}"): ("lab:order_read",),
+    ("POST", "/api/v1/lab/orders/{order_id}/cancel"): ("lab:order_manage",),
+    # Phase 3.3 laboratory samples
+    ("POST", "/api/v1/lab/samples"): ("lab:sample_manage",),
+    ("GET", "/api/v1/lab/samples/{sample_id}"): ("lab:sample_read",),
+    ("POST", "/api/v1/lab/samples/{sample_id}/receive"): ("lab:sample_manage",),
+    ("POST", "/api/v1/lab/samples/{sample_id}/reject"): ("lab:sample_manage",),
+    ("POST", "/api/v1/lab/samples/{sample_id}/recollect"): ("lab:sample_manage",),
+    # Phase 3.4 laboratory results
+    ("GET", "/api/v1/lab/results"): ("lab:result_read",),
+    ("POST", "/api/v1/lab/results"): ("lab:result_enter",),
+    ("GET", "/api/v1/lab/results/{result_id}"): ("lab:result_read",),
+    ("POST", "/api/v1/lab/results/{result_id}/submit"): ("lab:result_enter",),
+    ("POST", "/api/v1/lab/results/{result_id}/verify"): ("lab:result_verify",),
+    ("POST", "/api/v1/lab/results/{result_id}/amend"): ("lab:result_amend",),
+    ("POST", "/api/v1/lab/results/{result_id}/cancel"): ("lab:result_amend",),
+    # Phase 3.5 laboratory critical values
+    ("POST", "/api/v1/lab/critical"): ("lab:critical_manage",),
+    ("GET", "/api/v1/lab/critical/unacknowledged"): ("lab:critical_read",),
+    ("GET", "/api/v1/lab/critical/{critical_value_id}"): ("lab:critical_read",),
+    ("POST", "/api/v1/lab/critical/{critical_value_id}/acknowledge"): ("lab:critical_acknowledge",),
+    ("POST", "/api/v1/lab/critical/{critical_value_id}/resolve"): ("lab:critical_acknowledge",),
 }
 
 PUBLIC = {

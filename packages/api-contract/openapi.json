@@ -1,6 +1,31 @@
 {
   "components": {
     "schemas": {
+      "AcknowledgeBody": {
+        "properties": {
+          "acknowledged_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Acknowledged Note"
+          },
+          "version": {
+            "minimum": 1.0,
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version"
+        ],
+        "title": "AcknowledgeBody",
+        "type": "object"
+      },
       "AddendumCreateRequest": {
         "properties": {
           "reason": {
@@ -63,6 +88,29 @@
           "created_at"
         ],
         "title": "AddendumResponse",
+        "type": "object"
+      },
+      "AmendBody": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ResultItemRequest"
+            },
+            "minItems": 1,
+            "title": "Items",
+            "type": "array"
+          },
+          "version": {
+            "minimum": 1.0,
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version",
+          "items"
+        ],
+        "title": "AmendBody",
         "type": "object"
       },
       "AppointmentActionRequest": {
@@ -588,6 +636,20 @@
         "title": "BreakGlassResponse",
         "type": "object"
       },
+      "CancelOrderRequest": {
+        "properties": {
+          "version": {
+            "minimum": 1.0,
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version"
+        ],
+        "title": "CancelOrderRequest",
+        "type": "object"
+      },
       "ChangePasswordRequest": {
         "properties": {
           "current_password": {
@@ -835,6 +897,59 @@
           "expected_version"
         ],
         "title": "ConsultationUpdateRequest",
+        "type": "object"
+      },
+      "CreateLabOrderRequest": {
+        "properties": {
+          "priority": {
+            "default": "ROUTINE",
+            "title": "Priority",
+            "type": "string"
+          },
+          "test_ids": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Test Ids",
+            "type": "array"
+          },
+          "visit_id": {
+            "format": "uuid",
+            "title": "Visit Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "visit_id",
+          "test_ids"
+        ],
+        "title": "CreateLabOrderRequest",
+        "type": "object"
+      },
+      "CreateLabSampleRequest": {
+        "properties": {
+          "barcode": {
+            "title": "Barcode",
+            "type": "string"
+          },
+          "lab_order_item_id": {
+            "format": "uuid",
+            "title": "Lab Order Item Id",
+            "type": "string"
+          },
+          "specimen_type": {
+            "title": "Specimen Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "lab_order_item_id",
+          "barcode",
+          "specimen_type"
+        ],
+        "title": "CreateLabSampleRequest",
         "type": "object"
       },
       "CreateUserRequest": {
@@ -1452,6 +1567,29 @@
         "title": "DuplicateCheckResponse",
         "type": "object"
       },
+      "EnterLabResultRequest": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ResultItemRequest"
+            },
+            "minItems": 1,
+            "title": "Items",
+            "type": "array"
+          },
+          "lab_order_item_id": {
+            "format": "uuid",
+            "title": "Lab Order Item Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "lab_order_item_id",
+          "items"
+        ],
+        "title": "EnterLabResultRequest",
+        "type": "object"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -1879,6 +2017,172 @@
         "title": "HospitalSettingsUpdateRequest",
         "type": "object"
       },
+      "LabCriticalValueOut": {
+        "properties": {
+          "acknowledged_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Acknowledged At"
+          },
+          "acknowledged_by": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Acknowledged By"
+          },
+          "acknowledged_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Acknowledged Note"
+          },
+          "branch_id": {
+            "format": "uuid",
+            "title": "Branch Id",
+            "type": "string"
+          },
+          "critical_value_id": {
+            "format": "uuid",
+            "title": "Critical Value Id",
+            "type": "string"
+          },
+          "hospital_id": {
+            "format": "uuid",
+            "title": "Hospital Id",
+            "type": "string"
+          },
+          "lab_order_item_id": {
+            "format": "uuid",
+            "title": "Lab Order Item Id",
+            "type": "string"
+          },
+          "lab_result_id": {
+            "format": "uuid",
+            "title": "Lab Result Id",
+            "type": "string"
+          },
+          "parameter_id": {
+            "format": "uuid",
+            "title": "Parameter Id",
+            "type": "string"
+          },
+          "resolved_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolved At"
+          },
+          "resolved_by": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolved By"
+          },
+          "resolved_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolved Note"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit"
+          },
+          "value_numeric": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value Numeric"
+          },
+          "value_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value Text"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "critical_value_id",
+          "lab_result_id",
+          "lab_order_item_id",
+          "hospital_id",
+          "branch_id",
+          "parameter_id",
+          "value_numeric",
+          "value_text",
+          "unit",
+          "status",
+          "acknowledged_by",
+          "acknowledged_at",
+          "acknowledged_note",
+          "resolved_by",
+          "resolved_at",
+          "resolved_note",
+          "version"
+        ],
+        "title": "LabCriticalValueOut",
+        "type": "object"
+      },
       "LabImportDecisionRequest": {
         "properties": {
           "note": {
@@ -2009,6 +2313,99 @@
           "version"
         ],
         "title": "LabImportResponse",
+        "type": "object"
+      },
+      "LabOrderItemOut": {
+        "properties": {
+          "lab_order_item_id": {
+            "format": "uuid",
+            "title": "Lab Order Item Id",
+            "type": "string"
+          },
+          "lab_test_id": {
+            "format": "uuid",
+            "title": "Lab Test Id",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "lab_order_item_id",
+          "lab_test_id",
+          "status"
+        ],
+        "title": "LabOrderItemOut",
+        "type": "object"
+      },
+      "LabOrderOut": {
+        "properties": {
+          "branch_id": {
+            "format": "uuid",
+            "title": "Branch Id",
+            "type": "string"
+          },
+          "hospital_id": {
+            "format": "uuid",
+            "title": "Hospital Id",
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/LabOrderItemOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "lab_order_id": {
+            "format": "uuid",
+            "title": "Lab Order Id",
+            "type": "string"
+          },
+          "ordered_by": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ordered By"
+          },
+          "priority": {
+            "title": "Priority",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          },
+          "visit_id": {
+            "format": "uuid",
+            "title": "Visit Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "lab_order_id",
+          "hospital_id",
+          "branch_id",
+          "visit_id",
+          "ordered_by",
+          "priority",
+          "status",
+          "version",
+          "items"
+        ],
+        "title": "LabOrderOut",
         "type": "object"
       },
       "LabParameterRequest": {
@@ -2388,6 +2785,221 @@
           "version"
         ],
         "title": "LabProfileUpdateRequest",
+        "type": "object"
+      },
+      "LabResultItemOut": {
+        "properties": {
+          "abnormal_flag": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Abnormal Flag"
+          },
+          "comment": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Comment"
+          },
+          "parameter_id": {
+            "format": "uuid",
+            "title": "Parameter Id",
+            "type": "string"
+          },
+          "result_item_id": {
+            "format": "uuid",
+            "title": "Result Item Id",
+            "type": "string"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit"
+          },
+          "value_numeric": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value Numeric"
+          },
+          "value_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value Text"
+          }
+        },
+        "required": [
+          "result_item_id",
+          "parameter_id",
+          "value_numeric",
+          "value_text",
+          "unit",
+          "abnormal_flag",
+          "comment"
+        ],
+        "title": "LabResultItemOut",
+        "type": "object"
+      },
+      "LabResultOut": {
+        "properties": {
+          "branch_id": {
+            "format": "uuid",
+            "title": "Branch Id",
+            "type": "string"
+          },
+          "entered_at": {
+            "title": "Entered At"
+          },
+          "entered_by": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Entered By"
+          },
+          "hospital_id": {
+            "format": "uuid",
+            "title": "Hospital Id",
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/LabResultItemOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "lab_order_item_id": {
+            "format": "uuid",
+            "title": "Lab Order Item Id",
+            "type": "string"
+          },
+          "lab_result_id": {
+            "format": "uuid",
+            "title": "Lab Result Id",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "verified_at": {
+            "anyOf": [
+              {},
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verified At"
+          },
+          "verified_by": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verified By"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          },
+          "version_no": {
+            "title": "Version No",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "lab_result_id",
+          "lab_order_item_id",
+          "hospital_id",
+          "branch_id",
+          "version_no",
+          "status",
+          "entered_by",
+          "verified_by",
+          "entered_at",
+          "verified_at",
+          "version",
+          "items"
+        ],
+        "title": "LabResultOut",
+        "type": "object"
+      },
+      "LabSampleOut": {
+        "properties": {
+          "barcode": {
+            "title": "Barcode",
+            "type": "string"
+          },
+          "lab_order_item_id": {
+            "format": "uuid",
+            "title": "Lab Order Item Id",
+            "type": "string"
+          },
+          "sample_id": {
+            "format": "uuid",
+            "title": "Sample Id",
+            "type": "string"
+          },
+          "specimen_type": {
+            "title": "Specimen Type",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "sample_id",
+          "lab_order_item_id",
+          "barcode",
+          "specimen_type",
+          "status",
+          "version"
+        ],
+        "title": "LabSampleOut",
         "type": "object"
       },
       "LabTestRequest": {
@@ -4124,6 +4736,25 @@
         "title": "PrescriptionResponse",
         "type": "object"
       },
+      "RecollectBody": {
+        "properties": {
+          "new_barcode": {
+            "title": "New Barcode",
+            "type": "string"
+          },
+          "version": {
+            "minimum": 1.0,
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version",
+          "new_barcode"
+        ],
+        "title": "RecollectBody",
+        "type": "object"
+      },
       "RecordDeceasedRequest": {
         "properties": {
           "deceased_at": {
@@ -4409,6 +5040,25 @@
         "title": "RefreshRequest",
         "type": "object"
       },
+      "RejectBody": {
+        "properties": {
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "version": {
+            "minimum": 1.0,
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version",
+          "reason"
+        ],
+        "title": "RejectBody",
+        "type": "object"
+      },
       "ResetPasswordRequest": {
         "properties": {
           "new_password": {
@@ -4422,6 +5072,100 @@
           "new_password"
         ],
         "title": "ResetPasswordRequest",
+        "type": "object"
+      },
+      "ResolveBody": {
+        "properties": {
+          "resolved_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolved Note"
+          },
+          "version": {
+            "minimum": 1.0,
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version"
+        ],
+        "title": "ResolveBody",
+        "type": "object"
+      },
+      "ResultItemRequest": {
+        "properties": {
+          "abnormal_flag": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Abnormal Flag"
+          },
+          "comment": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Comment"
+          },
+          "parameter_id": {
+            "format": "uuid",
+            "title": "Parameter Id",
+            "type": "string"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit"
+          },
+          "value_numeric": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value Numeric"
+          },
+          "value_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value Text"
+          }
+        },
+        "required": [
+          "parameter_id"
+        ],
+        "title": "ResultItemRequest",
         "type": "object"
       },
       "RoleRequest": {
@@ -5555,6 +6299,20 @@
           "type"
         ],
         "title": "ValidationError",
+        "type": "object"
+      },
+      "VersionBody": {
+        "properties": {
+          "version": {
+            "minimum": 1.0,
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version"
+        ],
+        "title": "VersionBody",
         "type": "object"
       },
       "VisitCreateRequest": {
@@ -6751,6 +7509,291 @@
         ]
       }
     },
+    "/api/v1/lab/critical": {
+      "post": {
+        "operationId": "create_critical_value_api_v1_lab_critical_post",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lab_result_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Lab Result Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lab_order_item_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Lab Order Item Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "parameter_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Parameter Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "value_numeric",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Value Numeric"
+            }
+          },
+          {
+            "in": "query",
+            "name": "value_text",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Value Text"
+            }
+          },
+          {
+            "in": "query",
+            "name": "unit",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Unit"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LabCriticalValueOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Critical Value",
+        "tags": [
+          "laboratory critical values"
+        ]
+      }
+    },
+    "/api/v1/lab/critical/unacknowledged": {
+      "get": {
+        "operationId": "list_unacknowledged_critical_values_api_v1_lab_critical_unacknowledged_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/LabCriticalValueOut"
+                  },
+                  "title": "Response List Unacknowledged Critical Values Api V1 Lab Critical Unacknowledged Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Unacknowledged Critical Values",
+        "tags": [
+          "laboratory critical values"
+        ]
+      }
+    },
+    "/api/v1/lab/critical/{critical_value_id}": {
+      "get": {
+        "operationId": "get_critical_value_api_v1_lab_critical__critical_value_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "critical_value_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Critical Value Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LabCriticalValueOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Critical Value",
+        "tags": [
+          "laboratory critical values"
+        ]
+      }
+    },
+    "/api/v1/lab/critical/{critical_value_id}/acknowledge": {
+      "post": {
+        "operationId": "acknowledge_critical_value_api_v1_lab_critical__critical_value_id__acknowledge_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "critical_value_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Critical Value Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AcknowledgeBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LabCriticalValueOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Acknowledge Critical Value",
+        "tags": [
+          "laboratory critical values"
+        ]
+      }
+    },
+    "/api/v1/lab/critical/{critical_value_id}/resolve": {
+      "post": {
+        "operationId": "resolve_critical_value_api_v1_lab_critical__critical_value_id__resolve_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "critical_value_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Critical Value Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResolveBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LabCriticalValueOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Resolve Critical Value",
+        "tags": [
+          "laboratory critical values"
+        ]
+      }
+    },
     "/api/v1/lab/imports": {
       "get": {
         "operationId": "list_imports_api_v1_lab_imports_get",
@@ -6918,6 +7961,188 @@
         "summary": "Reject Import",
         "tags": [
           "laboratory catalogue"
+        ]
+      }
+    },
+    "/api/v1/lab/orders": {
+      "get": {
+        "operationId": "list_orders_api_v1_lab_orders_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "visit_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Visit Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/LabOrderOut"
+                  },
+                  "title": "Response List Orders Api V1 Lab Orders Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Orders",
+        "tags": [
+          "laboratory orders"
+        ]
+      },
+      "post": {
+        "operationId": "create_order_api_v1_lab_orders_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateLabOrderRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LabOrderOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Order",
+        "tags": [
+          "laboratory orders"
+        ]
+      }
+    },
+    "/api/v1/lab/orders/{order_id}": {
+      "get": {
+        "operationId": "get_order_api_v1_lab_orders__order_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "order_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Order Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LabOrderOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Order",
+        "tags": [
+          "laboratory orders"
+        ]
+      }
+    },
+    "/api/v1/lab/orders/{order_id}/cancel": {
+      "post": {
+        "operationId": "cancel_order_api_v1_lab_orders__order_id__cancel_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "order_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Order Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CancelOrderRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LabOrderOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Cancel Order",
+        "tags": [
+          "laboratory orders"
         ]
       }
     },
@@ -7309,6 +8534,590 @@
         "summary": "Create Reference Range",
         "tags": [
           "laboratory catalogue"
+        ]
+      }
+    },
+    "/api/v1/lab/results": {
+      "get": {
+        "operationId": "list_results_for_order_item_api_v1_lab_results_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lab_order_item_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Lab Order Item Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/LabResultOut"
+                  },
+                  "title": "Response List Results For Order Item Api V1 Lab Results Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Results For Order Item",
+        "tags": [
+          "laboratory results"
+        ]
+      },
+      "post": {
+        "operationId": "enter_result_api_v1_lab_results_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EnterLabResultRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LabResultOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Enter Result",
+        "tags": [
+          "laboratory results"
+        ]
+      }
+    },
+    "/api/v1/lab/results/{result_id}": {
+      "get": {
+        "operationId": "get_result_api_v1_lab_results__result_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "result_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Result Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LabResultOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Result",
+        "tags": [
+          "laboratory results"
+        ]
+      }
+    },
+    "/api/v1/lab/results/{result_id}/amend": {
+      "post": {
+        "operationId": "amend_result_api_v1_lab_results__result_id__amend_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "result_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Result Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AmendBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LabResultOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Amend Result",
+        "tags": [
+          "laboratory results"
+        ]
+      }
+    },
+    "/api/v1/lab/results/{result_id}/cancel": {
+      "post": {
+        "operationId": "cancel_result_api_v1_lab_results__result_id__cancel_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "result_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Result Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VersionBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LabResultOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Cancel Result",
+        "tags": [
+          "laboratory results"
+        ]
+      }
+    },
+    "/api/v1/lab/results/{result_id}/submit": {
+      "post": {
+        "operationId": "submit_result_api_v1_lab_results__result_id__submit_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "result_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Result Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VersionBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LabResultOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Submit Result",
+        "tags": [
+          "laboratory results"
+        ]
+      }
+    },
+    "/api/v1/lab/results/{result_id}/verify": {
+      "post": {
+        "operationId": "verify_result_api_v1_lab_results__result_id__verify_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "result_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Result Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VersionBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LabResultOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Verify Result",
+        "tags": [
+          "laboratory results"
+        ]
+      }
+    },
+    "/api/v1/lab/samples": {
+      "post": {
+        "operationId": "create_sample_api_v1_lab_samples_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateLabSampleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LabSampleOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Sample",
+        "tags": [
+          "laboratory samples"
+        ]
+      }
+    },
+    "/api/v1/lab/samples/{sample_id}": {
+      "get": {
+        "operationId": "get_sample_api_v1_lab_samples__sample_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sample_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Sample Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LabSampleOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Sample",
+        "tags": [
+          "laboratory samples"
+        ]
+      }
+    },
+    "/api/v1/lab/samples/{sample_id}/receive": {
+      "post": {
+        "operationId": "receive_sample_api_v1_lab_samples__sample_id__receive_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sample_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Sample Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VersionBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LabSampleOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Receive Sample",
+        "tags": [
+          "laboratory samples"
+        ]
+      }
+    },
+    "/api/v1/lab/samples/{sample_id}/recollect": {
+      "post": {
+        "operationId": "recollect_sample_api_v1_lab_samples__sample_id__recollect_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sample_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Sample Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecollectBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LabSampleOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Recollect Sample",
+        "tags": [
+          "laboratory samples"
+        ]
+      }
+    },
+    "/api/v1/lab/samples/{sample_id}/reject": {
+      "post": {
+        "operationId": "reject_sample_api_v1_lab_samples__sample_id__reject_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sample_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Sample Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RejectBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LabSampleOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Reject Sample",
+        "tags": [
+          "laboratory samples"
         ]
       }
     },
