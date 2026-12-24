@@ -10,7 +10,7 @@ from fastapi import FastAPI, Request, Response, status
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from sqlalchemy import create_engine, text
-from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.middleware.base import RequestResponseEndpoint
 
@@ -38,13 +38,23 @@ def create_app() -> FastAPI:
     app.state.login_rate_limiter = InMemoryRateLimiter(limit=10, window_seconds=60)
     app.state.password_rate_limiter = InMemoryRateLimiter(limit=5, window_seconds=60)
 
+    from ehospital.modules.clinical.api.routes import router as clinical_router
     from ehospital.modules.identity.api.routes import router as identity_router
+    from ehospital.modules.medicine.api import router as medicine_router
+    from ehospital.modules.order_composer.api.routes import router as order_router
     from ehospital.modules.organization.api.routes import router as organization_router
     from ehospital.modules.patient.api.routes import router as patient_router
+    from ehospital.modules.reception.api.routes import router as reception_router
+    from ehospital.modules.reception.api.visit_routes import router as visit_router
 
     app.include_router(identity_router)
     app.include_router(organization_router)
     app.include_router(patient_router)
+    app.include_router(reception_router)
+    app.include_router(visit_router)
+    app.include_router(clinical_router)
+    app.include_router(order_router)
+    app.include_router(medicine_router)
 
     @app.middleware("http")
     async def correlation_id_middleware(
@@ -63,6 +73,28 @@ def create_app() -> FastAPI:
     @app.exception_handler(AppError)
     async def app_error_handler(request: Request, exc: AppError) -> JSONResponse:
         return JSONResponse(status_code=exc.status_code, content=error_envelope(exc))
+
+    @app.exception_handler(IntegrityError)
+    async def integrity_error_handler(request: Request, exc: IntegrityError) -> JSONResponse:
+        # Never echo database constraint names or SQL state to the caller.
+        error = AppError("CONFLICT", "The request conflicts with existing data", status_code=409)
+        return JSONResponse(status_code=409, content=error_envelope(error))
+
+    @app.exception_handler(SQLAlchemyError)
+    async def database_error_handler(request: Request, exc: SQLAlchemyError) -> JSONResponse:
+        error = AppError("SERVICE_UNAVAILABLE", "Service temporarily unavailable", status_code=503)
+        return JSONResponse(status_code=503, content=error_envelope(error))
+
+    @app.exception_handler(ValueError)
+    async def value_error_handler(request: Request, exc: ValueError) -> JSONResponse:
+        # Domain services raise ValueError with operator-safe validation messages.
+        error = AppError("VALIDATION_ERROR", str(exc) or "Validation failed", status_code=422)
+        return JSONResponse(status_code=422, content=error_envelope(error))
+
+    @app.exception_handler(Exception)
+    async def unexpected_error_handler(request: Request, exc: Exception) -> JSONResponse:
+        error = AppError("INTERNAL_ERROR", "An unexpected error occurred", status_code=500)
+        return JSONResponse(status_code=500, content=error_envelope(error))
 
     @app.exception_handler(RequestValidationError)
     async def validation_error_handler(
