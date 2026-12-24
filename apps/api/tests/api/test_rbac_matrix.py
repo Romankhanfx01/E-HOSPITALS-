@@ -188,6 +188,12 @@ MATRIX: dict[tuple[str, str], tuple[str, ...]] = {
     ("GET", "/api/v1/lab/critical/{critical_value_id}"): ("lab:critical_read",),
     ("POST", "/api/v1/lab/critical/{critical_value_id}/acknowledge"): ("lab:critical_acknowledge",),
     ("POST", "/api/v1/lab/critical/{critical_value_id}/resolve"): ("lab:critical_acknowledge",),
+    # Phase 3.6 laboratory quality control
+    ("POST", "/api/v1/lab/qc"): ("lab:qc_manage",),
+    ("GET", "/api/v1/lab/qc"): ("lab:qc_read",),
+    ("GET", "/api/v1/lab/qc/{qc_record_id}"): ("lab:qc_read",),
+    ("POST", "/api/v1/lab/qc/{qc_record_id}/resolve"): ("lab:qc_resolve",),
+    ("POST", "/api/v1/lab/qc/{qc_record_id}/override"): ("lab:qc_override",),
 }
 
 PUBLIC = {

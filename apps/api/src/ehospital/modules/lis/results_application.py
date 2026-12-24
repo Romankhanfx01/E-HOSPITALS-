@@ -6,6 +6,7 @@ from uuid import UUID
 
 from ehospital.shared.errors import NotFoundError
 
+from .qc_ports import QcVerificationGate
 from .results_domain import LabResult, LabResultItem
 from .results_ports import LabResultRepository
 
@@ -28,8 +29,11 @@ class EnterLabResult:
 
 
 class LabResultService:
-    def __init__(self, repo: LabResultRepository) -> None:
+    def __init__(
+        self, repo: LabResultRepository, qc_gate: QcVerificationGate | None = None
+    ) -> None:
         self._repo = repo
+        self._qc_gate = qc_gate
 
     def enter(self, cmd: EnterLabResult, *, actor_id: UUID) -> LabResult:
         result = LabResult.create(
@@ -69,6 +73,10 @@ class LabResultService:
     ) -> LabResult:
         r = self.get(result_id, hospital_id=hospital_id, branch_id=branch_id)
         updated = r.verify(version=version, verified_by=verified_by)
+        if self._qc_gate is not None:
+            self._qc_gate.assert_can_verify(
+                r.lab_order_item_id, hospital_id=hospital_id, branch_id=branch_id
+            )
         return self._repo.update(updated, expected_version=version)
 
     def amend(

@@ -3885,6 +3885,26 @@
         "title": "OrderResponse",
         "type": "object"
       },
+      "OverrideBody": {
+        "properties": {
+          "override_reason": {
+            "minLength": 1,
+            "title": "Override Reason",
+            "type": "string"
+          },
+          "version": {
+            "minimum": 1.0,
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version",
+          "override_reason"
+        ],
+        "title": "OverrideBody",
+        "type": "object"
+      },
       "PatientCreateRequest": {
         "properties": {
           "address": {
@@ -4736,6 +4756,160 @@
         "title": "PrescriptionResponse",
         "type": "object"
       },
+      "QcRecordOut": {
+        "properties": {
+          "accepted_max": {
+            "title": "Accepted Max",
+            "type": "number"
+          },
+          "accepted_min": {
+            "title": "Accepted Min",
+            "type": "number"
+          },
+          "analyzer_code": {
+            "title": "Analyzer Code",
+            "type": "string"
+          },
+          "branch_id": {
+            "format": "uuid",
+            "title": "Branch Id",
+            "type": "string"
+          },
+          "control_lot": {
+            "title": "Control Lot",
+            "type": "string"
+          },
+          "expected_value": {
+            "title": "Expected Value",
+            "type": "number"
+          },
+          "hospital_id": {
+            "format": "uuid",
+            "title": "Hospital Id",
+            "type": "string"
+          },
+          "lab_test_id": {
+            "format": "uuid",
+            "title": "Lab Test Id",
+            "type": "string"
+          },
+          "observed_value": {
+            "title": "Observed Value",
+            "type": "number"
+          },
+          "overridden_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Overridden At"
+          },
+          "overridden_by": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Overridden By"
+          },
+          "override_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Override Reason"
+          },
+          "qc_date": {
+            "format": "date",
+            "title": "Qc Date",
+            "type": "string"
+          },
+          "qc_record_id": {
+            "format": "uuid",
+            "title": "Qc Record Id",
+            "type": "string"
+          },
+          "resolution_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolution Note"
+          },
+          "resolved_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolved At"
+          },
+          "resolved_by": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolved By"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "qc_record_id",
+          "lab_test_id",
+          "hospital_id",
+          "branch_id",
+          "analyzer_code",
+          "control_lot",
+          "qc_date",
+          "expected_value",
+          "accepted_min",
+          "accepted_max",
+          "observed_value",
+          "status",
+          "resolution_note",
+          "resolved_by",
+          "resolved_at",
+          "override_reason",
+          "overridden_by",
+          "overridden_at",
+          "version"
+        ],
+        "title": "QcRecordOut",
+        "type": "object"
+      },
       "RecollectBody": {
         "properties": {
           "new_barcode": {
@@ -4792,6 +4966,60 @@
           "source"
         ],
         "title": "RecordDeceasedRequest",
+        "type": "object"
+      },
+      "RecordQcBody": {
+        "properties": {
+          "accepted_max": {
+            "title": "Accepted Max",
+            "type": "number"
+          },
+          "accepted_min": {
+            "title": "Accepted Min",
+            "type": "number"
+          },
+          "analyzer_code": {
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Analyzer Code",
+            "type": "string"
+          },
+          "control_lot": {
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Control Lot",
+            "type": "string"
+          },
+          "expected_value": {
+            "title": "Expected Value",
+            "type": "number"
+          },
+          "lab_test_id": {
+            "format": "uuid",
+            "title": "Lab Test Id",
+            "type": "string"
+          },
+          "observed_value": {
+            "title": "Observed Value",
+            "type": "number"
+          },
+          "qc_date": {
+            "format": "date",
+            "title": "Qc Date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "lab_test_id",
+          "analyzer_code",
+          "control_lot",
+          "qc_date",
+          "expected_value",
+          "accepted_min",
+          "accepted_max",
+          "observed_value"
+        ],
+        "title": "RecordQcBody",
         "type": "object"
       },
       "ReferenceRangeRequest": {
@@ -5072,31 +5300,6 @@
           "new_password"
         ],
         "title": "ResetPasswordRequest",
-        "type": "object"
-      },
-      "ResolveBody": {
-        "properties": {
-          "resolved_note": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Resolved Note"
-          },
-          "version": {
-            "minimum": 1.0,
-            "title": "Version",
-            "type": "integer"
-          }
-        },
-        "required": [
-          "version"
-        ],
-        "title": "ResolveBody",
         "type": "object"
       },
       "ResultItemRequest": {
@@ -6646,6 +6849,51 @@
         "title": "TokenResponse",
         "type": "object"
       },
+      "ehospital__modules__lis__critical_values_api__ResolveBody": {
+        "properties": {
+          "resolved_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolved Note"
+          },
+          "version": {
+            "minimum": 1.0,
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version"
+        ],
+        "title": "ResolveBody",
+        "type": "object"
+      },
+      "ehospital__modules__lis__qc_api__ResolveBody": {
+        "properties": {
+          "resolution_note": {
+            "minLength": 1,
+            "title": "Resolution Note",
+            "type": "string"
+          },
+          "version": {
+            "minimum": 1.0,
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version",
+          "resolution_note"
+        ],
+        "title": "ResolveBody",
+        "type": "object"
+      },
       "ehospital__modules__reception__api__visit_schemas__TokenResponse": {
         "properties": {
           "branch_id": {
@@ -7760,7 +8008,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ResolveBody"
+                "$ref": "#/components/schemas/ehospital__modules__lis__critical_values_api__ResolveBody"
               }
             }
           },
@@ -8398,6 +8646,248 @@
         "summary": "Update Profile",
         "tags": [
           "laboratory catalogue"
+        ]
+      }
+    },
+    "/api/v1/lab/qc": {
+      "get": {
+        "operationId": "list_qc_records_api_v1_lab_qc_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lab_test_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Lab Test Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/QcRecordOut"
+                  },
+                  "title": "Response List Qc Records Api V1 Lab Qc Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Qc Records",
+        "tags": [
+          "laboratory quality control"
+        ]
+      },
+      "post": {
+        "operationId": "record_qc_run_api_v1_lab_qc_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordQcBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QcRecordOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Record Qc Run",
+        "tags": [
+          "laboratory quality control"
+        ]
+      }
+    },
+    "/api/v1/lab/qc/{qc_record_id}": {
+      "get": {
+        "operationId": "get_qc_record_api_v1_lab_qc__qc_record_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "qc_record_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Qc Record Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QcRecordOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Qc Record",
+        "tags": [
+          "laboratory quality control"
+        ]
+      }
+    },
+    "/api/v1/lab/qc/{qc_record_id}/override": {
+      "post": {
+        "operationId": "override_qc_record_api_v1_lab_qc__qc_record_id__override_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "qc_record_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Qc Record Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OverrideBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QcRecordOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Override Qc Record",
+        "tags": [
+          "laboratory quality control"
+        ]
+      }
+    },
+    "/api/v1/lab/qc/{qc_record_id}/resolve": {
+      "post": {
+        "operationId": "resolve_qc_record_api_v1_lab_qc__qc_record_id__resolve_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "qc_record_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Qc Record Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ehospital__modules__lis__qc_api__ResolveBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QcRecordOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Resolve Qc Record",
+        "tags": [
+          "laboratory quality control"
         ]
       }
     },
