@@ -707,6 +707,17 @@
       },
       "ConsultationResponse": {
         "properties": {
+          "assessment": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assessment"
+          },
           "doctor_id": {
             "format": "uuid",
             "title": "Doctor Id",
@@ -728,6 +739,28 @@
             "format": "uuid",
             "title": "Id",
             "type": "string"
+          },
+          "note_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note Text"
+          },
+          "plan": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Plan"
           },
           "status": {
             "title": "Status",
@@ -752,6 +785,56 @@
           "version"
         ],
         "title": "ConsultationResponse",
+        "type": "object"
+      },
+      "ConsultationUpdateRequest": {
+        "properties": {
+          "assessment": {
+            "anyOf": [
+              {
+                "maxLength": 20000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assessment"
+          },
+          "expected_version": {
+            "exclusiveMinimum": 0.0,
+            "title": "Expected Version",
+            "type": "integer"
+          },
+          "note_text": {
+            "anyOf": [
+              {
+                "maxLength": 20000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note Text"
+          },
+          "plan": {
+            "anyOf": [
+              {
+                "maxLength": 20000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Plan"
+          }
+        },
+        "required": [
+          "expected_version"
+        ],
+        "title": "ConsultationUpdateRequest",
         "type": "object"
       },
       "CreateUserRequest": {
@@ -1922,6 +2005,12 @@
       },
       "MedicineRequest": {
         "properties": {
+          "active_ingredient": {
+            "maxLength": 180,
+            "minLength": 1,
+            "title": "Active Ingredient",
+            "type": "string"
+          },
           "brand_name": {
             "anyOf": [
               {
@@ -1977,13 +2066,20 @@
         },
         "required": [
           "code",
-          "generic_name"
+          "generic_name",
+          "active_ingredient"
         ],
         "title": "MedicineRequest",
         "type": "object"
       },
       "MedicineResponse": {
         "properties": {
+          "active_ingredient": {
+            "maxLength": 180,
+            "minLength": 1,
+            "title": "Active Ingredient",
+            "type": "string"
+          },
           "brand_name": {
             "anyOf": [
               {
@@ -2049,16 +2145,97 @@
             "minLength": 1,
             "title": "Unit",
             "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
           }
         },
         "required": [
           "code",
           "generic_name",
+          "active_ingredient",
           "id",
           "hospital_id",
-          "status"
+          "status",
+          "version"
         ],
         "title": "MedicineResponse",
+        "type": "object"
+      },
+      "MedicineUpdateRequest": {
+        "properties": {
+          "active_ingredient": {
+            "maxLength": 180,
+            "minLength": 1,
+            "title": "Active Ingredient",
+            "type": "string"
+          },
+          "brand_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Brand Name"
+          },
+          "code": {
+            "maxLength": 60,
+            "minLength": 1,
+            "title": "Code",
+            "type": "string"
+          },
+          "dosage_form": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dosage Form"
+          },
+          "generic_name": {
+            "maxLength": 180,
+            "minLength": 1,
+            "title": "Generic Name",
+            "type": "string"
+          },
+          "strength": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Strength"
+          },
+          "unit": {
+            "default": "UNIT",
+            "maxLength": 40,
+            "minLength": 1,
+            "title": "Unit",
+            "type": "string"
+          },
+          "version": {
+            "minimum": 1.0,
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "code",
+          "generic_name",
+          "active_ingredient",
+          "version"
+        ],
+        "title": "MedicineUpdateRequest",
         "type": "object"
       },
       "MessageResponse": {
@@ -2897,12 +3074,6 @@
       },
       "PrescriptionItemRequest": {
         "properties": {
-          "active_ingredient": {
-            "maxLength": 180,
-            "minLength": 1,
-            "title": "Active Ingredient",
-            "type": "string"
-          },
           "dose": {
             "maxLength": 100,
             "minLength": 1,
@@ -2967,7 +3138,6 @@
         },
         "required": [
           "medicine_id",
-          "active_ingredient",
           "dose",
           "prescribed_quantity"
         ],
@@ -3013,6 +3183,17 @@
             "format": "uuid",
             "title": "Id",
             "type": "string"
+          },
+          "interaction_message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Interaction Message"
           },
           "interaction_status": {
             "anyOf": [
@@ -5115,6 +5296,60 @@
         ]
       }
     },
+    "/api/v1/clinical/consultations/{consultation_id}": {
+      "patch": {
+        "operationId": "update_consultation_draft_api_v1_clinical_consultations__consultation_id__patch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "consultation_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Consultation Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConsultationUpdateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConsultationResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Update Consultation Draft",
+        "tags": [
+          "clinical",
+          "clinical"
+        ]
+      }
+    },
     "/api/v1/clinical/consultations/{consultation_id}/addenda": {
       "post": {
         "operationId": "add_addendum_api_v1_clinical_consultations__consultation_id__addenda_post",
@@ -5550,7 +5785,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/MedicineRequest"
+                "$ref": "#/components/schemas/MedicineUpdateRequest"
               }
             }
           },
