@@ -20,4 +20,10 @@ def upgrade() -> None:
 
 
 def downgrade() -> None:
-    op.execute("DROP TABLE IF EXISTS ehospital.lab_samples")
+    op.execute("DROP INDEX IF EXISTS ehospital.ix_lab_samples_order_item")
+    op.execute(
+        "DELETE FROM ehospital.permissions WHERE code IN ('lab:sample_read', 'lab:sample_manage')"
+    )
+    op.execute("ALTER TABLE ehospital.lab_samples DROP COLUMN IF EXISTS updated_at")
+    op.execute("ALTER TABLE ehospital.lab_samples DROP COLUMN IF EXISTS created_at")
+    op.execute("ALTER TABLE ehospital.lab_samples DROP COLUMN IF EXISTS version")

@@ -20,5 +20,20 @@ def upgrade() -> None:
 
 
 def downgrade() -> None:
-    op.execute("DROP TABLE IF EXISTS ehospital.lab_result_items")
-    op.execute("DROP TABLE IF EXISTS ehospital.lab_results")
+    op.execute("DROP INDEX IF EXISTS ehospital.ix_lab_result_items_result")
+    op.execute("DROP INDEX IF EXISTS ehospital.ix_lab_results_hospital_branch")
+    op.execute("DROP INDEX IF EXISTS ehospital.ix_lab_results_order_item")
+    op.execute(
+        "DELETE FROM ehospital.permissions "
+        "WHERE code IN ('lab:result_read', 'lab:result_enter', "
+        "'lab:result_verify', 'lab:result_amend')"
+    )
+    op.execute("ALTER TABLE ehospital.lab_result_items DROP COLUMN IF EXISTS updated_at")
+    op.execute("ALTER TABLE ehospital.lab_result_items DROP COLUMN IF EXISTS created_at")
+    op.execute("ALTER TABLE ehospital.lab_result_items DROP COLUMN IF EXISTS version")
+    op.execute("ALTER TABLE ehospital.lab_results ALTER COLUMN hospital_id DROP NOT NULL")
+    op.execute("ALTER TABLE ehospital.lab_results ALTER COLUMN branch_id DROP NOT NULL")
+    op.execute("ALTER TABLE ehospital.lab_results DROP COLUMN IF EXISTS updated_at")
+    op.execute("ALTER TABLE ehospital.lab_results DROP COLUMN IF EXISTS version")
+    op.execute("ALTER TABLE ehospital.lab_results DROP COLUMN IF EXISTS branch_id")
+    op.execute("ALTER TABLE ehospital.lab_results DROP COLUMN IF EXISTS hospital_id")

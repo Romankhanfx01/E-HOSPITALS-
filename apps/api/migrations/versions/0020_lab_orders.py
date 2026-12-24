@@ -20,5 +20,16 @@ def upgrade() -> None:
 
 
 def downgrade() -> None:
-    op.execute("DROP TABLE IF EXISTS ehospital.lab_order_items")
-    op.execute("DROP TABLE IF EXISTS ehospital.lab_orders")
+    op.execute("DROP INDEX IF EXISTS ehospital.ix_lab_orders_visit")
+    op.execute("DROP INDEX IF EXISTS ehospital.ix_lab_orders_hospital_branch")
+    op.execute(
+        "DELETE FROM ehospital.permissions WHERE code IN ('lab:order_read', 'lab:order_manage')"
+    )
+    op.execute(
+        "ALTER TABLE ehospital.lab_orders "
+        "ALTER COLUMN hospital_id DROP NOT NULL, "
+        "ALTER COLUMN branch_id DROP NOT NULL"
+    )
+    op.execute("ALTER TABLE ehospital.lab_orders DROP COLUMN IF EXISTS version")
+    op.execute("ALTER TABLE ehospital.lab_orders DROP COLUMN IF EXISTS branch_id")
+    op.execute("ALTER TABLE ehospital.lab_orders DROP COLUMN IF EXISTS hospital_id")
