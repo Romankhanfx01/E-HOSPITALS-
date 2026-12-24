@@ -1,6 +1,371 @@
 {
   "components": {
     "schemas": {
+      "AddendumCreateRequest": {
+        "properties": {
+          "reason": {
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          },
+          "text": {
+            "maxLength": 5000,
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "reason",
+          "text"
+        ],
+        "title": "AddendumCreateRequest",
+        "type": "object"
+      },
+      "AddendumResponse": {
+        "properties": {
+          "author_id": {
+            "format": "uuid",
+            "title": "Author Id",
+            "type": "string"
+          },
+          "consultation_id": {
+            "format": "uuid",
+            "title": "Consultation Id",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "consultation_id",
+          "author_id",
+          "reason",
+          "text",
+          "created_at"
+        ],
+        "title": "AddendumResponse",
+        "type": "object"
+      },
+      "AppointmentActionRequest": {
+        "properties": {
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "reason"
+        ],
+        "title": "AppointmentActionRequest",
+        "type": "object"
+      },
+      "AppointmentCreateRequest": {
+        "properties": {
+          "appointment_no": {
+            "maxLength": 40,
+            "minLength": 1,
+            "title": "Appointment No",
+            "type": "string"
+          },
+          "branch_id": {
+            "format": "uuid",
+            "title": "Branch Id",
+            "type": "string"
+          },
+          "doctor_id": {
+            "format": "uuid",
+            "title": "Doctor Id",
+            "type": "string"
+          },
+          "overbooked": {
+            "default": false,
+            "title": "Overbooked",
+            "type": "boolean"
+          },
+          "overbooking_reason": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Overbooking Reason"
+          },
+          "patient_id": {
+            "format": "uuid",
+            "title": "Patient Id",
+            "type": "string"
+          },
+          "schedule_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Schedule Id"
+          },
+          "scheduled_at": {
+            "format": "date-time",
+            "title": "Scheduled At",
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/components/schemas/AppointmentSource",
+            "default": "BOOKED"
+          }
+        },
+        "required": [
+          "branch_id",
+          "patient_id",
+          "doctor_id",
+          "scheduled_at",
+          "appointment_no"
+        ],
+        "title": "AppointmentCreateRequest",
+        "type": "object"
+      },
+      "AppointmentListResponse": {
+        "properties": {
+          "from_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "From At"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/AppointmentResponse"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "to_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "To At"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "from_at",
+          "to_at"
+        ],
+        "title": "AppointmentListResponse",
+        "type": "object"
+      },
+      "AppointmentRescheduleRequest": {
+        "properties": {
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          },
+          "schedule_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Schedule Id"
+          },
+          "scheduled_at": {
+            "format": "date-time",
+            "title": "Scheduled At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "scheduled_at",
+          "reason"
+        ],
+        "title": "AppointmentRescheduleRequest",
+        "type": "object"
+      },
+      "AppointmentResponse": {
+        "properties": {
+          "affected_by_leave": {
+            "title": "Affected By Leave",
+            "type": "boolean"
+          },
+          "appointment_no": {
+            "title": "Appointment No",
+            "type": "string"
+          },
+          "branch_id": {
+            "format": "uuid",
+            "title": "Branch Id",
+            "type": "string"
+          },
+          "cancellation_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cancellation Reason"
+          },
+          "doctor_id": {
+            "format": "uuid",
+            "title": "Doctor Id",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "no_show_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "No Show Reason"
+          },
+          "overbooked": {
+            "title": "Overbooked",
+            "type": "boolean"
+          },
+          "overbooking_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Overbooking Reason"
+          },
+          "patient_id": {
+            "format": "uuid",
+            "title": "Patient Id",
+            "type": "string"
+          },
+          "schedule_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Schedule Id"
+          },
+          "scheduled_at": {
+            "format": "date-time",
+            "title": "Scheduled At",
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/components/schemas/AppointmentSource"
+          },
+          "status": {
+            "$ref": "#/components/schemas/AppointmentStatus"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "appointment_no",
+          "branch_id",
+          "patient_id",
+          "doctor_id",
+          "schedule_id",
+          "scheduled_at",
+          "status",
+          "source",
+          "cancellation_reason",
+          "no_show_reason",
+          "overbooked",
+          "overbooking_reason",
+          "affected_by_leave",
+          "version"
+        ],
+        "title": "AppointmentResponse",
+        "type": "object"
+      },
+      "AppointmentSource": {
+        "enum": [
+          "BOOKED",
+          "WALK_IN",
+          "FOLLOW_UP"
+        ],
+        "title": "AppointmentSource",
+        "type": "string"
+      },
+      "AppointmentStatus": {
+        "enum": [
+          "BOOKED",
+          "SCHEDULED",
+          "CANCELLED",
+          "NO_SHOW"
+        ],
+        "title": "AppointmentStatus",
+        "type": "string"
+      },
       "BeginTOTPEnrollmentRequest": {
         "properties": {
           "hospital_id": {
@@ -320,6 +685,75 @@
         "title": "ConsentResponse",
         "type": "object"
       },
+      "ConsultationCreateRequest": {
+        "properties": {
+          "doctor_id": {
+            "format": "uuid",
+            "title": "Doctor Id",
+            "type": "string"
+          },
+          "visit_id": {
+            "format": "uuid",
+            "title": "Visit Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "visit_id",
+          "doctor_id"
+        ],
+        "title": "ConsultationCreateRequest",
+        "type": "object"
+      },
+      "ConsultationResponse": {
+        "properties": {
+          "doctor_id": {
+            "format": "uuid",
+            "title": "Doctor Id",
+            "type": "string"
+          },
+          "finalized_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finalized At"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          },
+          "visit_id": {
+            "format": "uuid",
+            "title": "Visit Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "visit_id",
+          "doctor_id",
+          "status",
+          "finalized_at",
+          "version"
+        ],
+        "title": "ConsultationResponse",
+        "type": "object"
+      },
       "CreateUserRequest": {
         "properties": {
           "branch_id": {
@@ -628,6 +1062,68 @@
           "name"
         ],
         "title": "DepartmentUpdateRequest",
+        "type": "object"
+      },
+      "DiagnosisCreateRequest": {
+        "properties": {
+          "code": {
+            "maxLength": 30,
+            "minLength": 1,
+            "title": "Code",
+            "type": "string"
+          },
+          "description": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Description",
+            "type": "string"
+          },
+          "is_primary": {
+            "default": false,
+            "title": "Is Primary",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "code",
+          "description"
+        ],
+        "title": "DiagnosisCreateRequest",
+        "type": "object"
+      },
+      "DiagnosisResponse": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "consultation_id": {
+            "format": "uuid",
+            "title": "Consultation Id",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "is_primary": {
+            "title": "Is Primary",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "consultation_id",
+          "code",
+          "description",
+          "is_primary"
+        ],
+        "title": "DiagnosisResponse",
         "type": "object"
       },
       "DoctorCreateRequest": {
@@ -1424,6 +1920,147 @@
         "title": "LoginRequest",
         "type": "object"
       },
+      "MedicineRequest": {
+        "properties": {
+          "brand_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Brand Name"
+          },
+          "code": {
+            "maxLength": 60,
+            "minLength": 1,
+            "title": "Code",
+            "type": "string"
+          },
+          "dosage_form": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dosage Form"
+          },
+          "generic_name": {
+            "maxLength": 180,
+            "minLength": 1,
+            "title": "Generic Name",
+            "type": "string"
+          },
+          "strength": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Strength"
+          },
+          "unit": {
+            "default": "UNIT",
+            "maxLength": 40,
+            "minLength": 1,
+            "title": "Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "generic_name"
+        ],
+        "title": "MedicineRequest",
+        "type": "object"
+      },
+      "MedicineResponse": {
+        "properties": {
+          "brand_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Brand Name"
+          },
+          "code": {
+            "maxLength": 60,
+            "minLength": 1,
+            "title": "Code",
+            "type": "string"
+          },
+          "dosage_form": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dosage Form"
+          },
+          "generic_name": {
+            "maxLength": 180,
+            "minLength": 1,
+            "title": "Generic Name",
+            "type": "string"
+          },
+          "hospital_id": {
+            "format": "uuid",
+            "title": "Hospital Id",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "strength": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Strength"
+          },
+          "unit": {
+            "default": "UNIT",
+            "maxLength": 40,
+            "minLength": 1,
+            "title": "Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "generic_name",
+          "id",
+          "hospital_id",
+          "status"
+        ],
+        "title": "MedicineResponse",
+        "type": "object"
+      },
       "MessageResponse": {
         "properties": {
           "message": {
@@ -1435,6 +2072,149 @@
           "message"
         ],
         "title": "MessageResponse",
+        "type": "object"
+      },
+      "OrderCreateRequest": {
+        "properties": {
+          "credit_authorized": {
+            "default": false,
+            "title": "Credit Authorized",
+            "type": "boolean"
+          },
+          "encounter_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Encounter Id"
+          },
+          "indication": {
+            "anyOf": [
+              {
+                "maxLength": 1000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Indication"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/OrderKind"
+          },
+          "lines": {
+            "items": {
+              "$ref": "#/components/schemas/OrderLineRequest"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Lines",
+            "type": "array"
+          },
+          "override_reason": {
+            "anyOf": [
+              {
+                "maxLength": 1000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Override Reason"
+          },
+          "patient_id": {
+            "format": "uuid",
+            "title": "Patient Id",
+            "type": "string"
+          },
+          "priority": {
+            "default": "ROUTINE",
+            "maxLength": 20,
+            "title": "Priority",
+            "type": "string"
+          }
+        },
+        "required": [
+          "patient_id",
+          "kind",
+          "lines"
+        ],
+        "title": "OrderCreateRequest",
+        "type": "object"
+      },
+      "OrderKind": {
+        "enum": [
+          "LAB",
+          "RADIOLOGY"
+        ],
+        "title": "OrderKind",
+        "type": "string"
+      },
+      "OrderLineRequest": {
+        "properties": {
+          "metadata": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Metadata",
+            "type": "object"
+          },
+          "quantity": {
+            "default": 1,
+            "minimum": 1.0,
+            "title": "Quantity",
+            "type": "integer"
+          },
+          "service_id": {
+            "format": "uuid",
+            "title": "Service Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "service_id"
+        ],
+        "title": "OrderLineRequest",
+        "type": "object"
+      },
+      "OrderResponse": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/OrderKind"
+          },
+          "payment_status": {
+            "title": "Payment Status",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "total_minor": {
+            "title": "Total Minor",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "status",
+          "payment_status",
+          "total_minor"
+        ],
+        "title": "OrderResponse",
         "type": "object"
       },
       "PatientCreateRequest": {
@@ -2060,6 +2840,228 @@
           "reason"
         ],
         "title": "PatientUpdateRequest",
+        "type": "object"
+      },
+      "PrescriptionCreateRequest": {
+        "properties": {
+          "consultation_id": {
+            "format": "uuid",
+            "title": "Consultation Id",
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PrescriptionItemRequest"
+            },
+            "minItems": 1,
+            "title": "Items",
+            "type": "array"
+          },
+          "patient_id": {
+            "format": "uuid",
+            "title": "Patient Id",
+            "type": "string"
+          },
+          "prescriber_id": {
+            "format": "uuid",
+            "title": "Prescriber Id",
+            "type": "string"
+          },
+          "valid_from": {
+            "format": "date",
+            "title": "Valid From",
+            "type": "string"
+          },
+          "valid_until": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid Until"
+          }
+        },
+        "required": [
+          "consultation_id",
+          "patient_id",
+          "prescriber_id",
+          "valid_from",
+          "items"
+        ],
+        "title": "PrescriptionCreateRequest",
+        "type": "object"
+      },
+      "PrescriptionItemRequest": {
+        "properties": {
+          "active_ingredient": {
+            "maxLength": 180,
+            "minLength": 1,
+            "title": "Active Ingredient",
+            "type": "string"
+          },
+          "dose": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Dose",
+            "type": "string"
+          },
+          "duration_days": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration Days"
+          },
+          "frequency": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Frequency"
+          },
+          "instructions": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Instructions"
+          },
+          "medicine_id": {
+            "format": "uuid",
+            "title": "Medicine Id",
+            "type": "string"
+          },
+          "prescribed_quantity": {
+            "minLength": 1,
+            "title": "Prescribed Quantity",
+            "type": "string"
+          },
+          "route": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Route"
+          }
+        },
+        "required": [
+          "medicine_id",
+          "active_ingredient",
+          "dose",
+          "prescribed_quantity"
+        ],
+        "title": "PrescriptionItemRequest",
+        "type": "object"
+      },
+      "PrescriptionResponse": {
+        "properties": {
+          "allergy_conflicts": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Allergy Conflicts",
+            "type": "array"
+          },
+          "consultation_id": {
+            "format": "uuid",
+            "title": "Consultation Id",
+            "type": "string"
+          },
+          "duplicate_therapy": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Duplicate Therapy",
+            "type": "array"
+          },
+          "finalized_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finalized At"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "interaction_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Interaction Status"
+          },
+          "patient_id": {
+            "format": "uuid",
+            "title": "Patient Id",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "valid_from": {
+            "format": "date",
+            "title": "Valid From",
+            "type": "string"
+          },
+          "valid_until": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid Until"
+          }
+        },
+        "required": [
+          "id",
+          "patient_id",
+          "consultation_id",
+          "status",
+          "valid_from",
+          "valid_until",
+          "finalized_at"
+        ],
+        "title": "PrescriptionResponse",
         "type": "object"
       },
       "RecordDeceasedRequest": {
@@ -3051,56 +4053,79 @@
         "title": "TimelineEntryResponse",
         "type": "object"
       },
-      "TokenResponse": {
+      "TokenCreateRequest": {
         "properties": {
-          "access_expires_at": {
-            "title": "Access Expires At",
-            "type": "integer"
+          "department_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Department Id"
           },
-          "access_token": {
-            "title": "Access Token",
+          "doctor_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Doctor Id"
+          },
+          "priority": {
+            "default": "NORMAL",
+            "maxLength": 20,
+            "title": "Priority",
             "type": "string"
           },
-          "must_change_password": {
-            "default": false,
-            "title": "Must Change Password",
-            "type": "boolean"
-          },
-          "refresh_expires_at": {
-            "title": "Refresh Expires At",
-            "type": "integer"
-          },
-          "refresh_token": {
-            "title": "Refresh Token",
+          "token_no": {
+            "maxLength": 30,
+            "minLength": 1,
+            "title": "Token No",
             "type": "string"
           },
-          "session_id": {
+          "visit_id": {
             "format": "uuid",
-            "title": "Session Id",
+            "title": "Visit Id",
             "type": "string"
-          },
-          "token_type": {
-            "default": "Bearer",
-            "title": "Token Type",
-            "type": "string"
-          },
-          "warnings": {
-            "default": [],
-            "items": {
-              "type": "string"
-            },
-            "title": "Warnings",
-            "type": "array"
           }
         },
         "required": [
-          "access_token",
-          "refresh_token",
-          "access_expires_at",
-          "refresh_expires_at",
-          "session_id"
+          "visit_id",
+          "token_no"
         ],
-        "title": "TokenResponse",
+        "title": "TokenCreateRequest",
+        "type": "object"
+      },
+      "TokenStatus": {
+        "enum": [
+          "WAITING",
+          "CALLED",
+          "IN_CONSULTATION",
+          "COMPLETED",
+          "CANCELLED",
+          "NO_SHOW"
+        ],
+        "title": "TokenStatus",
+        "type": "string"
+      },
+      "TokenTransitionRequest": {
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/TokenStatus"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "TokenTransitionRequest",
         "type": "object"
       },
       "UserResponse": {
@@ -3239,6 +4264,447 @@
         ],
         "title": "ValidationError",
         "type": "object"
+      },
+      "VisitCreateRequest": {
+        "properties": {
+          "appointment_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Appointment Id"
+          },
+          "department_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Department Id"
+          },
+          "patient_id": {
+            "format": "uuid",
+            "title": "Patient Id",
+            "type": "string"
+          },
+          "visit_no": {
+            "maxLength": 60,
+            "minLength": 1,
+            "title": "Visit No",
+            "type": "string"
+          },
+          "visit_type": {
+            "maxLength": 30,
+            "minLength": 1,
+            "title": "Visit Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "patient_id",
+          "visit_no",
+          "visit_type"
+        ],
+        "title": "VisitCreateRequest",
+        "type": "object"
+      },
+      "VisitResponse": {
+        "properties": {
+          "appointment_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Appointment Id"
+          },
+          "branch_id": {
+            "format": "uuid",
+            "title": "Branch Id",
+            "type": "string"
+          },
+          "checked_in_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Checked In At"
+          },
+          "closed_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Closed At"
+          },
+          "department_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Department Id"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "patient_id": {
+            "format": "uuid",
+            "title": "Patient Id",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          },
+          "visit_no": {
+            "title": "Visit No",
+            "type": "string"
+          },
+          "visit_type": {
+            "title": "Visit Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "visit_no",
+          "branch_id",
+          "patient_id",
+          "department_id",
+          "appointment_id",
+          "visit_type",
+          "status",
+          "checked_in_at",
+          "closed_at",
+          "version"
+        ],
+        "title": "VisitResponse",
+        "type": "object"
+      },
+      "VitalCreateRequest": {
+        "properties": {
+          "measured_at": {
+            "format": "date-time",
+            "title": "Measured At",
+            "type": "string"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "maxLength": 30,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit"
+          },
+          "value_numeric": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value Numeric"
+          },
+          "value_text": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value Text"
+          },
+          "vital_type": {
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Vital Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "vital_type",
+          "measured_at"
+        ],
+        "title": "VitalCreateRequest",
+        "type": "object"
+      },
+      "VitalResponse": {
+        "properties": {
+          "consultation_id": {
+            "format": "uuid",
+            "title": "Consultation Id",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "measured_at": {
+            "format": "date-time",
+            "title": "Measured At",
+            "type": "string"
+          },
+          "measured_by": {
+            "format": "uuid",
+            "title": "Measured By",
+            "type": "string"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit"
+          },
+          "value_numeric": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value Numeric"
+          },
+          "value_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value Text"
+          },
+          "vital_type": {
+            "title": "Vital Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "consultation_id",
+          "vital_type",
+          "value_numeric",
+          "value_text",
+          "unit",
+          "measured_at",
+          "measured_by"
+        ],
+        "title": "VitalResponse",
+        "type": "object"
+      },
+      "ehospital__modules__identity__api__schemas__TokenResponse": {
+        "properties": {
+          "access_expires_at": {
+            "title": "Access Expires At",
+            "type": "integer"
+          },
+          "access_token": {
+            "title": "Access Token",
+            "type": "string"
+          },
+          "must_change_password": {
+            "default": false,
+            "title": "Must Change Password",
+            "type": "boolean"
+          },
+          "refresh_expires_at": {
+            "title": "Refresh Expires At",
+            "type": "integer"
+          },
+          "refresh_token": {
+            "title": "Refresh Token",
+            "type": "string"
+          },
+          "session_id": {
+            "format": "uuid",
+            "title": "Session Id",
+            "type": "string"
+          },
+          "token_type": {
+            "default": "Bearer",
+            "title": "Token Type",
+            "type": "string"
+          },
+          "warnings": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "access_token",
+          "refresh_token",
+          "access_expires_at",
+          "refresh_expires_at",
+          "session_id"
+        ],
+        "title": "TokenResponse",
+        "type": "object"
+      },
+      "ehospital__modules__reception__api__visit_schemas__TokenResponse": {
+        "properties": {
+          "branch_id": {
+            "format": "uuid",
+            "title": "Branch Id",
+            "type": "string"
+          },
+          "called_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Called At"
+          },
+          "completed_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Completed At"
+          },
+          "department_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Department Id"
+          },
+          "doctor_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Doctor Id"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "issued_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issued At"
+          },
+          "priority": {
+            "title": "Priority",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/TokenStatus"
+          },
+          "token_no": {
+            "title": "Token No",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          },
+          "visit_id": {
+            "format": "uuid",
+            "title": "Visit Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "visit_id",
+          "branch_id",
+          "token_no",
+          "department_id",
+          "doctor_id",
+          "priority",
+          "status",
+          "issued_at",
+          "called_at",
+          "completed_at",
+          "version"
+        ],
+        "title": "TokenResponse",
+        "type": "object"
       }
     }
   },
@@ -3307,7 +4773,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/TokenResponse"
+                  "$ref": "#/components/schemas/ehospital__modules__identity__api__schemas__TokenResponse"
                 }
               }
             },
@@ -3390,7 +4856,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/TokenResponse"
+                  "$ref": "#/components/schemas/ehospital__modules__identity__api__schemas__TokenResponse"
                 }
               }
             },
@@ -3580,6 +5046,636 @@
         "summary": "Begin Totp Enrollment",
         "tags": [
           "identity"
+        ]
+      }
+    },
+    "/api/v1/clinical/consultations": {
+      "get": {
+        "operationId": "list_consultations_api_v1_clinical_consultations_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ConsultationResponse"
+                  },
+                  "title": "Response List Consultations Api V1 Clinical Consultations Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Consultations",
+        "tags": [
+          "clinical",
+          "clinical"
+        ]
+      },
+      "post": {
+        "operationId": "create_consultation_api_v1_clinical_consultations_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConsultationCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConsultationResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Consultation",
+        "tags": [
+          "clinical",
+          "clinical"
+        ]
+      }
+    },
+    "/api/v1/clinical/consultations/{consultation_id}/addenda": {
+      "post": {
+        "operationId": "add_addendum_api_v1_clinical_consultations__consultation_id__addenda_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "consultation_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Consultation Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddendumCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AddendumResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Add Addendum",
+        "tags": [
+          "clinical",
+          "clinical"
+        ]
+      }
+    },
+    "/api/v1/clinical/consultations/{consultation_id}/diagnoses": {
+      "post": {
+        "operationId": "add_diagnosis_api_v1_clinical_consultations__consultation_id__diagnoses_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "consultation_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Consultation Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DiagnosisCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DiagnosisResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Add Diagnosis",
+        "tags": [
+          "clinical",
+          "clinical"
+        ]
+      }
+    },
+    "/api/v1/clinical/consultations/{consultation_id}/finalize": {
+      "post": {
+        "operationId": "finalize_consultation_api_v1_clinical_consultations__consultation_id__finalize_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "consultation_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Consultation Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConsultationResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Finalize Consultation",
+        "tags": [
+          "clinical",
+          "clinical"
+        ]
+      }
+    },
+    "/api/v1/clinical/consultations/{consultation_id}/vitals": {
+      "post": {
+        "operationId": "add_vital_api_v1_clinical_consultations__consultation_id__vitals_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "consultation_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Consultation Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VitalCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VitalResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Add Vital",
+        "tags": [
+          "clinical",
+          "clinical"
+        ]
+      }
+    },
+    "/api/v1/clinical/prescriptions": {
+      "post": {
+        "operationId": "create_prescription_api_v1_clinical_prescriptions_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PrescriptionCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PrescriptionResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Prescription",
+        "tags": [
+          "clinical"
+        ]
+      }
+    },
+    "/api/v1/clinical/prescriptions/{prescription_id}/finalize": {
+      "post": {
+        "operationId": "finalize_prescription_api_v1_clinical_prescriptions__prescription_id__finalize_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "prescription_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Prescription Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PrescriptionResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Finalize Prescription",
+        "tags": [
+          "clinical"
+        ]
+      }
+    },
+    "/api/v1/medicines": {
+      "get": {
+        "operationId": "list_medicines_api_v1_medicines_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "branch_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Branch Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 100,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/MedicineResponse"
+                  },
+                  "title": "Response List Medicines Api V1 Medicines Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Medicines",
+        "tags": [
+          "medicine catalogue"
+        ]
+      },
+      "post": {
+        "operationId": "create_api_v1_medicines_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MedicineRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MedicineResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create",
+        "tags": [
+          "medicine catalogue"
+        ]
+      }
+    },
+    "/api/v1/medicines/{medicine_id}": {
+      "patch": {
+        "operationId": "update_api_v1_medicines__medicine_id__patch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "medicine_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Medicine Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MedicineRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MedicineResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Update",
+        "tags": [
+          "medicine catalogue"
+        ]
+      }
+    },
+    "/api/v1/medicines/{medicine_id}/deactivate": {
+      "post": {
+        "operationId": "deactivate_api_v1_medicines__medicine_id__deactivate_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "medicine_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Medicine Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MedicineResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Deactivate",
+        "tags": [
+          "medicine catalogue"
+        ]
+      }
+    },
+    "/api/v1/orders": {
+      "post": {
+        "operationId": "create_order_api_v1_orders_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrderCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Order",
+        "tags": [
+          "orders"
         ]
       }
     },
@@ -5542,6 +7638,431 @@
         "summary": "List Permissions",
         "tags": [
           "identity"
+        ]
+      }
+    },
+    "/api/v1/reception/appointments": {
+      "get": {
+        "operationId": "list_appointments",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "from_at",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "From At"
+            }
+          },
+          {
+            "in": "query",
+            "name": "to_at",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "To At"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppointmentListResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Appointments",
+        "tags": [
+          "reception"
+        ]
+      },
+      "post": {
+        "operationId": "book_appointment",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppointmentCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppointmentResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Book Appointment",
+        "tags": [
+          "reception"
+        ]
+      }
+    },
+    "/api/v1/reception/appointments/{appointment_id}/cancel": {
+      "post": {
+        "operationId": "cancel_appointment",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "appointment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Appointment Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppointmentActionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppointmentResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Cancel Appointment",
+        "tags": [
+          "reception"
+        ]
+      }
+    },
+    "/api/v1/reception/appointments/{appointment_id}/no-show": {
+      "post": {
+        "operationId": "mark_appointment_no_show",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "appointment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Appointment Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppointmentActionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppointmentResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Mark No Show",
+        "tags": [
+          "reception"
+        ]
+      }
+    },
+    "/api/v1/reception/appointments/{appointment_id}/reschedule": {
+      "post": {
+        "operationId": "reschedule_appointment",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "appointment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Appointment Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppointmentRescheduleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppointmentResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Reschedule Appointment",
+        "tags": [
+          "reception"
+        ]
+      }
+    },
+    "/api/v1/reception/queue": {
+      "get": {
+        "operationId": "queue_api_v1_reception_queue_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ehospital__modules__reception__api__visit_schemas__TokenResponse"
+                  },
+                  "title": "Response Queue Api V1 Reception Queue Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Queue",
+        "tags": [
+          "reception"
+        ]
+      }
+    },
+    "/api/v1/reception/queue/tokens": {
+      "post": {
+        "operationId": "issue_api_v1_reception_queue_tokens_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TokenCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ehospital__modules__reception__api__visit_schemas__TokenResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Issue",
+        "tags": [
+          "reception"
+        ]
+      }
+    },
+    "/api/v1/reception/queue/tokens/{token_id}/transition": {
+      "post": {
+        "operationId": "transition_api_v1_reception_queue_tokens__token_id__transition_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "token_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Token Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TokenTransitionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ehospital__modules__reception__api__visit_schemas__TokenResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Transition",
+        "tags": [
+          "reception"
+        ]
+      }
+    },
+    "/api/v1/reception/visits": {
+      "post": {
+        "operationId": "check_in_api_v1_reception_visits_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VisitCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VisitResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Check In",
+        "tags": [
+          "reception"
         ]
       }
     },
