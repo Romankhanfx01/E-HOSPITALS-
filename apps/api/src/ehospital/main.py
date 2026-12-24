@@ -50,6 +50,7 @@ def create_app() -> FastAPI:
     from ehospital.modules.lis.api import router as lab_catalogue_router
     from ehospital.modules.lis.critical_values_api import router as lab_critical_values_router
     from ehospital.modules.lis.orders_api import router as lab_orders_router
+    from ehospital.modules.lis.qc_api import router as lab_qc_router
     from ehospital.modules.lis.results_api import router as lab_results_router
     from ehospital.modules.lis.samples_api import router as lab_samples_router
     from ehospital.modules.medicine.api import router as medicine_router
@@ -72,6 +73,7 @@ def create_app() -> FastAPI:
     app.include_router(lab_samples_router)
     app.include_router(lab_results_router)
     app.include_router(lab_critical_values_router)
+    app.include_router(lab_qc_router)
 
     @app.middleware("http")
     async def correlation_id_middleware(

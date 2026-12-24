@@ -12,6 +12,7 @@ from ehospital.modules.identity.contracts import CurrentUser, get_audit_writer, 
 from ehospital.modules.organization.api.dependencies import require_permissions
 from ehospital.shared.audit import AuditWriter
 
+from .qc_infrastructure import PgQcVerificationGate
 from .results_application import EnterLabResult, LabResultService
 from .results_domain import LabResult, LabResultItem
 from .results_infrastructure import PgLabResultRepository
@@ -20,7 +21,7 @@ router = APIRouter(prefix="/api/v1/lab", tags=["laboratory results"])
 
 
 def _svc(db: Session) -> LabResultService:
-    return LabResultService(PgLabResultRepository(db))
+    return LabResultService(PgLabResultRepository(db), PgQcVerificationGate(db))
 
 
 class LabResultItemOut(BaseModel):
