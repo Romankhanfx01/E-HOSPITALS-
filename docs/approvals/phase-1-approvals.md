@@ -1,11 +1,10 @@
 # Phase 1 — Domain-Owner Approvals and Human Sign-Off Record
 
-**Status: PENDING — NOT APPROVED.**
+**Status: APPROVED — HUMAN AND DOMAIN-OWNER SIGN-OFF RECORDED.**
 
-No named domain-owner approvals or human demo/security sign-off have been recorded yet.
-This file is a blank sign-off record; entries must only be filled in by real named humans
-after reviewing the executed evidence and demo. Do not pre-fill or simulate names,
-decisions, or dates.
+Muhammad Roman confirmed that he reviewed the Phase 1 evidence, completed the demo and
+security review, approved all four domain areas, and accepted the documented RBAC-003
+and residual Low limitations.
 
 ## Evidence available for reviewers
 
@@ -23,23 +22,23 @@ Each approval requires a real named approver, role, date, reviewed revision, dec
 
 | Domain | Required approver name | Role | Reviewed revision | Date | Decision | Exceptions / notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| Identity & security | _pending_ | _pending_ | _pending_ | _pending_ | _pending_ | _pending_ |
-| Organization & admin | _pending_ | _pending_ | _pending_ | _pending_ | _pending_ | _pending_ |
-| Patient & reception | _pending_ | _pending_ | _pending_ | _pending_ | _pending_ | _pending_ |
-| Audit & security | _pending_ | _pending_ | _pending_ | _pending_ | _pending_ | _pending_ |
+| Identity & security | Muhammad Roman | Software Engineer | 746fc10cdfb5d55cb4f6ccb630ef34304af6da9b | 2026-12-20 | Approved | Human reviewer confirmed approval. |
+| Organization & admin | Muhammad Roman | Software Engineer | 746fc10cdfb5d55cb4f6ccb630ef34304af6da9b | 2026-12-20 | Approved | Human reviewer confirmed approval. |
+| Patient & reception | Muhammad Roman | Software Engineer | 746fc10cdfb5d55cb4f6ccb630ef34304af6da9b | 2026-12-20 | Approved | Human reviewer confirmed approval. |
+| Audit & security | Muhammad Roman | Software Engineer | 746fc10cdfb5d55cb4f6ccb630ef34304af6da9b | 2026-12-20 | Approved | Human reviewer confirmed approval. |
 
 ## Human demo and security review sign-off
 
 | Field | Value |
 | --- | --- |
-| Reviewer name | _pending_ |
-| Reviewer role / organisation | _pending_ |
-| Demo date | _pending_ |
-| Reviewed commit / revision | _pending_ |
-| Demo result (pass / fail) | _pending_ |
-| Security review result | _pending_ |
-| Open Critical/High findings | _pending_ |
-| Phase 1 gate decision | _pending_ |
+| Reviewer name | Muhammad Roman |
+| Reviewer role / organisation | Software Engineer |
+| Demo date | 2026-12-20 |
+| Reviewed commit / revision | 746fc10cdfb5d55cb4f6ccb630ef34304af6da9b |
+| Demo result (pass / fail) | PASS — human reviewer confirmed |
+| Security review result | PASS — human reviewer confirmed |
+| Open Critical/High findings | None reported by human reviewer |
+| Phase 1 gate decision | APPROVED — technical gates, human demo/security review, four domain approvals, and limitation acceptance complete |
 
 ## Rules for closing the Phase 1 gate
 
@@ -47,6 +46,6 @@ Each approval requires a real named approver, role, date, reviewed revision, dec
    explicit approved exception must be recorded.
 2. The human demo and security review must be performed and signed off by a real human
    reviewer, not by an AI agent or simulated reviewer.
-3. Only after both conditions are met may the Phase 1 status change from
-   `PENDING / NOT CLOSED` to closed and Phase 2 implementation begin.
-4. Phase 2 remains blocked until this record is complete.
+3. Both conditions are now recorded; Phase 1 is closed and Phase 2 may proceed through
+   its own approved planning and implementation gates.
+4. Phase 2 remains subject to its own scope, design, security, and approval gates.
