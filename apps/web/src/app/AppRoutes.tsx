@@ -9,6 +9,12 @@ import { LoginScreen } from "../features/identity/screens/LoginScreen";
 import { PatientProfileScreen } from "../features/patient/screens/PatientProfileScreen";
 import { PatientRegistrationScreen } from "../features/patient/screens/PatientRegistrationScreen";
 import { PatientSearchScreen } from "../features/patient/screens/PatientSearchScreen";
+import { AppointmentCalendarScreen } from "../features/reception/screens/AppointmentCalendarScreen";
+import { OrderComposerScreen } from "../features/orders/screens/OrderComposerScreen";
+import { MedicineCatalogueScreen } from "../features/medicine/screens/MedicineCatalogueScreen";
+import { VisitScreen } from "../features/reception/screens/VisitScreen";
+import { ConsultationScreen } from "../features/clinical/screens/ConsultationScreen";
+import { PrescriptionScreen } from "../features/clinical/screens/PrescriptionScreen";
 
 import { AppShell, PatientBanner } from "./AppShell";
 import { PermissionGate } from "./PermissionGate";
@@ -84,6 +90,66 @@ export function AppRoutes(): React.JSX.Element {
           element={
             <PermissionGate permission="patient:read">
               <PatientProfileScreen />
+            </PermissionGate>
+          }
+        />
+        <Route
+          path="medicines"
+          element={<PermissionGate permission="medicine:read"><MedicineCatalogueScreen /></PermissionGate>}
+        />
+        <Route
+          path="appointments"
+          element={
+            <PermissionGate permission="reception:appointment_manage">
+              <AppointmentCalendarScreen />
+            </PermissionGate>
+          }
+        />
+        <Route
+          path="orders/new"
+          element={<PermissionGate permission="order:create"><OrderComposerScreen /></PermissionGate>}
+        />
+        <Route
+          path="patients/:patientId/orders/new"
+          element={<PermissionGate permission="order:create"><OrderComposerScreen /></PermissionGate>}
+        />
+        <Route
+          path="visits/new"
+          element={
+            <PermissionGate permission="reception:visit_manage">
+              <VisitScreen />
+            </PermissionGate>
+          }
+        />
+        <Route
+          path="patients/:patientId/visits/new"
+          element={
+            <PermissionGate permission="reception:visit_manage">
+              <VisitScreen />
+            </PermissionGate>
+          }
+        />
+        <Route
+          path="consultations/new"
+          element={
+            <PermissionGate permission="clinical:consultation_manage">
+              <ConsultationScreen />
+            </PermissionGate>
+          }
+        />
+        <Route
+          path="visits/:visitId/consultations/new"
+          element={
+            <PermissionGate permission="clinical:consultation_manage">
+              <ConsultationScreen />
+            </PermissionGate>
+          }
+        />
+        <Route
+          path="consultations/:consultationId/prescriptions/new"
+          element={
+            <PermissionGate permission="clinical:prescription_manage">
+              <PrescriptionScreen />
             </PermissionGate>
           }
         />
