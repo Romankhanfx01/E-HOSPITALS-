@@ -2,8 +2,8 @@
 
 Exit gate (EHP-PHASE-001 §5): **demo + security review** — RBAC matrix green, branch
 isolation green, no Critical/High findings. Implementation, local gates, performance evidence,
-and the required browser journey are complete; named domain-owner approvals and human sign-off
-remain pending. Live PostgreSQL evidence is recorded against `ehospital_test` and `ehospital_perf`;
+and the required browser journey are complete; human demo/security sign-off, named domain-owner
+approvals, and explicit limitation acceptance are recorded. Phase 1 is formally closed. Live PostgreSQL evidence is recorded against `ehospital_test` and `ehospital_perf`;
 Phase 1 commits are pushed to `origin/main`.
 
 ## Sub-phase 1.1 — Repo & tooling: DONE
@@ -233,8 +233,7 @@ performance **PASS** (1,825,000 synthetic rows, worst p95 327.09 ms), and the re
 journey **PASS** against Playwright-stubbed API routes (5 browser scenarios including login →
 role-filtered shell → registration → duplicate warning → populated timeline; real server
 chain proven by API/PostgreSQL integration tests). See `docs/qa/phase-1-test-report.md`,
-`docs/qa/phase-1-patient-search-performance.md`, and
-`docs/security/phase-1-rbac-matrix.md`. **Named domain-owner approvals, explicit acceptance of
-the documented scope limitations, and human sign-off are still required** — track them in
-`docs/approvals/phase-1-approvals.md`; Phase 1 remains **PENDING / NOT CLOSED** and Phase 2
-remains blocked.
+`docs/qa/phase-1-patient-search-performance.md`,
+`docs/security/phase-1-rbac-matrix.md`, and the completed approval record in
+`docs/approvals/phase-1-approvals.md`. **Phase 1 is CLOSED.** Phase 2 may proceed to its
+next approved planning/implementation gate.
