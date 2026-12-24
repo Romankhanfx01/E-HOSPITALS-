@@ -3,6 +3,10 @@ import { QueryClient } from "@tanstack/react-query";
 export const queryKeys = {
   me: ["auth", "me"] as const,
   dashboard: ["dashboard"] as const,
+  medicines: {
+    all: ["medicines"] as const,
+    list: (query: string) => ["medicines", "list", query] as const,
+  },
   patients: {
     all: ["patients"] as const,
     search: (query: string) => ["patients", "search", query] as const,
