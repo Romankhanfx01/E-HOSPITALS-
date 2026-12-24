@@ -26,7 +26,7 @@ export interface AuthContextValue {
     username_or_email: string;
     password: string;
     totp_code?: string | null;
-  }) => Promise<Schemas["TokenResponse"]>;
+  }) => Promise<Schemas["ehospital__modules__identity__api__schemas__TokenResponse"]>;
   changePassword: (currentPassword: string, newPassword: string) => Promise<void>;
   logout: () => Promise<void>;
   refreshMe: () => Promise<void>;
