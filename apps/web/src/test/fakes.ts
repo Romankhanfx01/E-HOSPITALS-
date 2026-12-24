@@ -1,6 +1,6 @@
 import type { Schemas } from "../../../../packages/api-contract/src";
 
-export function tokenPair(overrides: Partial<Schemas["TokenResponse"]> = {}): Schemas["TokenResponse"] {
+export function tokenPair(overrides: Partial<Schemas["ehospital__modules__identity__api__schemas__TokenResponse"]> = {}): Schemas["ehospital__modules__identity__api__schemas__TokenResponse"] {
   return {
     access_token: "access-token",
     refresh_token: "refresh-token",
