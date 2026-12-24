@@ -218,8 +218,8 @@ class PgLabResultRepository(LabResultRepository):
         for it in result.items:
             self._session.execute(
                 text(
-                    "INSERT INTO ehospital.lab_result_items "
-                    f"({_ITEM_COLUMNS}, version, created_at, updated_at) "
+                    "INSERT INTO ehospital.lab_result_items "  # nosec B608 - static column list; bound params
+                    "(" + _ITEM_COLUMNS + ", version, created_at, updated_at) "
                     "VALUES (:rid, :lid, :pid, :vn, :vt, :u, :af, :c, :rrid, :rrl, :rrh, "
                     ":cl, :ch, :rrt, :df, :dpv, :dprid, :ver, now(), now())"
                 ),
@@ -251,7 +251,9 @@ class PgLabResultRepository(LabResultRepository):
         """Public item lookup for report rendering across module services."""
         rows = self._session.execute(
             text(
-                f"SELECT {_ITEM_COLUMNS} FROM ehospital.lab_result_items WHERE lab_result_id = :lid"
+                "SELECT "  # nosec B608 - static column list; bound params
+                + _ITEM_COLUMNS
+                + " FROM ehospital.lab_result_items WHERE lab_result_id = :lid"
             ),
             {"lid": str(lab_result_id)},
         ).fetchall()
@@ -263,8 +265,8 @@ class PgLabResultRepository(LabResultRepository):
     def add(self, result: LabResult) -> None:
         self._session.execute(
             text(
-                "INSERT INTO ehospital.lab_results "
-                f"({_RESULT_COLUMNS}, updated_at) "
+                "INSERT INTO ehospital.lab_results "  # nosec B608 - static column list; bound params
+                "(" + _RESULT_COLUMNS + ", updated_at) "
                 "VALUES (:id, :oi, :h, :b, :vn, :s, :eb, :vb, :ea, :va, "
                 ":ver, :ar, :afr, :od, :pa, now())"
             ),
@@ -293,7 +295,7 @@ class PgLabResultRepository(LabResultRepository):
     def get(self, result_id: UUID, *, hospital_id: UUID, branch_id: UUID) -> LabResult | None:
         row = self._session.execute(
             text(
-                f"SELECT {_RESULT_COLUMNS} FROM ehospital.lab_results "
+                "SELECT " + _RESULT_COLUMNS + " FROM ehospital.lab_results "  # nosec B608 - static column list; bound params
                 "WHERE lab_result_id = :id AND hospital_id = :h AND branch_id = :b"
             ),
             {"id": str(result_id), "h": str(hospital_id), "b": str(branch_id)},
@@ -305,7 +307,7 @@ class PgLabResultRepository(LabResultRepository):
     def list_for_order_item(self, order_item_id: UUID) -> list[LabResult]:
         rows = self._session.execute(
             text(
-                f"SELECT {_RESULT_COLUMNS} FROM ehospital.lab_results "
+                "SELECT " + _RESULT_COLUMNS + " FROM ehospital.lab_results "  # nosec B608 - static column list; bound params
                 "WHERE lab_order_item_id = :oi ORDER BY version_no DESC, entered_at DESC"
             ),
             {"oi": str(order_item_id)},
@@ -361,7 +363,7 @@ class PgLabResultRepository(LabResultRepository):
         self, *, hospital_id: UUID, branch_id: UUID, lab_order_item_id: UUID | None = None
     ) -> list[LabResult]:
         sql = (
-            f"SELECT {_RESULT_COLUMNS} FROM ehospital.lab_results "
+            "SELECT " + _RESULT_COLUMNS + " FROM ehospital.lab_results "  # nosec B608 - static column list; bound params
             "WHERE hospital_id = :h AND branch_id = :b "
             "AND status IN ('VERIFIED', 'AMENDED') AND published_at IS NOT NULL"
         )
