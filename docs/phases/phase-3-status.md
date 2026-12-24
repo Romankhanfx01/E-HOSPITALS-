@@ -1,5 +1,5 @@
 # Phase 3 — Laboratory Information System (LIS) Status and Gate Evidence
-**Status:** **3.1–3.6 ENGINEERING COMPLETE (LAB-001 through LAB-010) — automated execution gates are green. Independent QA, Clinical UAT, and named human sign-off remain outstanding.**
+**Status:** **3.1–3.7 ENGINEERING COMPLETE (LAB-001 through LAB-010) — automated execution gates are green. Independent QA, Clinical UAT, and named human sign-off remain outstanding.**
 ## Scope implemented (LAB-001 through LAB-010)
 | Slice | Requirement IDs | Migration | Tables / extension |
 |---|---|---|---|

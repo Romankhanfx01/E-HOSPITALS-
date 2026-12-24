@@ -1,11 +1,13 @@
 # Current Phase
 
-**Phase:** 3.1 — Laboratory Catalogue (LAB-001, catalogue slice)
-**Sub-phase:** 3.1.0 — catalogue, LOINC, staged import with department-head sign-off
-**Sub-phase:** 2.1–2.6 — OPD vertical slices
-**Exit gate:** partial Clinical UAT
-**Status:** **IN PROGRESS** — OPD slices are implemented; live PostgreSQL and browser/axe gates pass. Release remains blocked pending independent QA, partial Clinical UAT, and named human sign-off.
-**Evidence:** `docs/phases/phase-1-status.md`, `docs/approvals/phase-1-approvals.md`, `docs/phases/phase-2-status.md`, `docs/adr/008-opd-registration-expiry-policy.md`, `docs/adr/009-opd-queue-policy.md`, `docs/adr/010-opd-interaction-provider.md`
+**Phase:** 2 — OPD Vertical Slices (Phase 3 engineering complete)
+**Status:** **IN PROGRESS** — OPD vertical slices are implemented; live PostgreSQL and browser/axe gates pass. Phase 3 (LAB-001 through LAB-010, slices 3.1–3.7) engineering is complete; independent QA, partial Clinical UAT, and named human sign-off remain outstanding before Phase 3 closure.
+**Evidence:** `docs/phases/phase-1-status.md`, `docs/approvals/phase-1-approvals.md`, `docs/phases/phase-2-status.md`, `docs/phases/phase-3-status.md`, `docs/adr/008-opd-registration-expiry-policy.md`, `docs/adr/009-opd-queue-policy.md`, `docs/adr/010-opd-interaction-provider.md`
+
+Phase 3 (Laboratory) — engineering complete, human gates pending:
+- Slices 3.1–3.7 (LAB-001 through LAB-010): migrations 0019–0025, 21 lab permissions, OpenAPI regenerated, RBAC matrix updated.
+- Full pytest suite: 560 passed, 1 skipped; RBAC matrix 132 passed; mypy --strict 217 files clean; ruff/bandit clean.
+- Pending: independent QA final verdict; Clinical UAT UAT-01…UAT-15 with named clinician; named human sign-off in `docs/approvals/phase-3-approvals.md`.
 
 Phase 2 is limited to the OPD scope in EHP-PHASE-001 §6. Implemented vertical slices are schedules/appointments, visits/queue, consultation, medicine catalogue, prescriptions/safety, and order composer. Evidence and gate status are tracked in `docs/phases/phase-2-status.md` and `docs/qa/phase-2-test-report.md`.
 
