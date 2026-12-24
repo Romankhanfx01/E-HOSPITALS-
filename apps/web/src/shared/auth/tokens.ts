@@ -41,7 +41,7 @@ export function getTokens(): StoredTokens | null {
   return null;
 }
 
-export function setTokens(pair: Schemas["TokenResponse"]): StoredTokens {
+export function setTokens(pair: Schemas["ehospital__modules__identity__api__schemas__TokenResponse"]): StoredTokens {
   memory = {
     accessToken: pair.access_token,
     refreshToken: pair.refresh_token,
