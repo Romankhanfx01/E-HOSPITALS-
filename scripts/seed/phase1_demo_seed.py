@@ -214,6 +214,9 @@ def seed(session: Session) -> dict[str, int]:
             "clinical:prescription_read",
             "clinical:prescription_create",
             "clinical:prescription_finalize",
+            "lab:catalogue_read",
+            "lab:catalogue_manage",
+            "lab:catalogue_approve",
         ),
         ROLE_RECEPTION: (
             "patient:read",
@@ -239,6 +242,7 @@ def seed(session: Session) -> dict[str, int]:
             "clinical:prescription_read",
             "clinical:prescription_create",
             "clinical:prescription_finalize",
+            "lab:catalogue_read",
         ),
         ROLE_AUDITOR: ("audit:read", "organization:read", "patient:read"),
     }
@@ -417,8 +421,34 @@ def seed(session: Session) -> dict[str, int]:
         {"hospital": HOSPITAL_ID, "doctor": USER_DOCTOR},
     )
     counts.update(_seed_phase2_fixtures(session))
+    counts.update(_seed_phase3_fixtures(session))
     session.commit()
     return counts
+
+
+def _seed_phase3_fixtures(session: Session) -> dict[str, int]:
+    """Deterministic synthetic Phase 3.1 laboratory fixtures (no clinical data)."""
+    department_id = _uid("department:lab")
+    session.execute(
+        text(
+            """INSERT INTO ehospital.departments
+               (department_id, hospital_id, branch_id, code, name, department_type,
+                status, head_user_id)
+               VALUES (:id, :hospital, :branch, 'LAB', 'Synthetic Laboratory',
+                       'LABORATORY', 'ACTIVE', :head)
+               ON CONFLICT (department_id) DO UPDATE SET
+                 head_user_id = EXCLUDED.head_user_id,
+                 name = EXCLUDED.name,
+                 status = EXCLUDED.status"""
+        ),
+        {
+            "id": department_id,
+            "hospital": HOSPITAL_ID,
+            "branch": BRANCH_MAIN,
+            "head": USER_ADMIN,
+        },
+    )
+    return {"lab_departments": 1}
 
 
 def _seed_phase2_fixtures(session: Session) -> dict[str, int]:

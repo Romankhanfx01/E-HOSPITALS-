@@ -124,3 +124,25 @@ here.
   In Phase 1 there are no appointment/order services to call it from, so it is exercised by
   unit/BDD tests and enforced at the patient aggregate, **not** wired into any downstream
   clinical workflow. That wiring is out of scope for Phase 1 and is not claimed as complete.
+
+## Phase 3.1 — Laboratory catalogue routes (LAB-001)
+
+| Method | Path | Required permission(s) |
+|---|---|---|
+| GET | `/api/v1/lab/tests` | `lab:catalogue_read` |
+| POST | `/api/v1/lab/tests` | `lab:catalogue_manage` |
+| PATCH | `/api/v1/lab/tests/{lab_test_id}` | `lab:catalogue_manage` |
+| POST | `/api/v1/lab/tests/{lab_test_id}/deactivate` | `lab:catalogue_manage` |
+| GET | `/api/v1/lab/profiles` | `lab:catalogue_read` |
+| POST | `/api/v1/lab/profiles` | `lab:catalogue_manage` |
+| PATCH | `/api/v1/lab/profiles/{lab_profile_id}` | `lab:catalogue_manage` |
+| GET | `/api/v1/lab/parameters` | `lab:catalogue_read` |
+| POST | `/api/v1/lab/parameters` | `lab:catalogue_manage` |
+| GET | `/api/v1/lab/reference-ranges` | `lab:catalogue_read` |
+| POST | `/api/v1/lab/reference-ranges` | `lab:catalogue_manage` |
+| GET | `/api/v1/lab/imports` | `lab:catalogue_read` |
+| POST | `/api/v1/lab/imports` | `lab:catalogue_manage` |
+| POST | `/api/v1/lab/imports/{import_id}/approve` | `lab:catalogue_approve` |
+| POST | `/api/v1/lab/imports/{import_id}/reject` | `lab:catalogue_approve` |
+
+Staged imports require department-head sign-off by a user different from the stager; `approval_note` must be non-blank. Optimistic locking via `version` returns 409 on stale update.
