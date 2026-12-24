@@ -148,6 +148,35 @@ class PgServiceRepository(ServiceRepository):
         )
 
 
+class PgServiceCataloguePort:
+    """Public adapter used by other modules through organization.contracts."""
+
+    def __init__(self, session: Session) -> None:
+        self._services = PgServiceRepository(session)
+        self._prices = PgServicePriceRepository(session)
+
+    def resolve_order_line(
+        self,
+        *,
+        service_id: UUID,
+        hospital_id: UUID,
+        branch_id: UUID,
+        payer_code: str,
+        on_date: date,
+    ) -> tuple[str, str, int]:
+        service = self._services.get(service_id)
+        if (
+            service is None
+            or service.hospital_id != hospital_id
+            or service.status != ServiceStatus.ACTIVE
+        ):
+            raise ValueError("service is not active in the current hospital")
+        price = self._prices.resolve(service_id, branch_id, payer_code, on_date)
+        if price is None:
+            raise ValueError("no effective price exists for the service and branch")
+        return service.code, service.name, int(price.amount * 100)
+
+
 class PgServicePriceRepository(ServicePriceRepository):
     def __init__(self, session: Session) -> None:
         self._session = session
