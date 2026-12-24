@@ -22,7 +22,14 @@ from ehospital.shared.correlation import (
     set_correlation_id,
 )
 from ehospital.shared.db import session_factory
-from ehospital.shared.errors import AppError, error_envelope
+from ehospital.shared.errors import (
+    AppError,
+    ApplicationError,
+    AuthorizationError,
+    ConflictError,
+    NotFoundError,
+    error_envelope,
+)
 from ehospital.shared.logging import bind_log_context, configure_logging
 from ehospital.shared.rate_limit import InMemoryRateLimiter
 
@@ -41,9 +48,10 @@ def create_app() -> FastAPI:
     from ehospital.modules.clinical.api.routes import router as clinical_router
     from ehospital.modules.identity.api.routes import router as identity_router
     from ehospital.modules.lis.api import router as lab_catalogue_router
+    from ehospital.modules.lis.critical_values_api import router as lab_critical_values_router
     from ehospital.modules.lis.orders_api import router as lab_orders_router
-    from ehospital.modules.lis.samples_api import router as lab_samples_router
     from ehospital.modules.lis.results_api import router as lab_results_router
+    from ehospital.modules.lis.samples_api import router as lab_samples_router
     from ehospital.modules.medicine.api import router as medicine_router
     from ehospital.modules.order_composer.api.routes import router as order_router
     from ehospital.modules.organization.api.routes import router as organization_router
@@ -63,6 +71,7 @@ def create_app() -> FastAPI:
     app.include_router(lab_orders_router)
     app.include_router(lab_samples_router)
     app.include_router(lab_results_router)
+    app.include_router(lab_critical_values_router)
 
     @app.middleware("http")
     async def correlation_id_middleware(
@@ -81,6 +90,20 @@ def create_app() -> FastAPI:
     @app.exception_handler(AppError)
     async def app_error_handler(request: Request, exc: AppError) -> JSONResponse:
         return JSONResponse(status_code=exc.status_code, content=error_envelope(exc))
+
+    @app.exception_handler(ApplicationError)
+    async def application_error_handler(request: Request, exc: ApplicationError) -> JSONResponse:
+        # Domain/application errors are mapped to the single stable error envelope.
+        if isinstance(exc, AuthorizationError):
+            code, http_status = "FORBIDDEN", 403
+        elif isinstance(exc, NotFoundError):
+            code, http_status = "NOT_FOUND", 404
+        elif isinstance(exc, ConflictError):
+            code, http_status = "CONFLICT", 409
+        else:
+            code, http_status = "VALIDATION_ERROR", 422
+        error = AppError(code, str(exc) or code, status_code=http_status)
+        return JSONResponse(status_code=http_status, content=error_envelope(error))
 
     @app.exception_handler(IntegrityError)
     async def integrity_error_handler(request: Request, exc: IntegrityError) -> JSONResponse:
