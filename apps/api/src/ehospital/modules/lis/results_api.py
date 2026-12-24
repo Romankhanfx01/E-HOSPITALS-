@@ -114,9 +114,8 @@ def enter_result(
             branch_id=user.branch_id,
             entered_by=user.user_id,
             items=[
-                LabResultItem(
-                    result_item_id=UUID(int=0),  # placeholder, replaced in repo
-                    lab_result_id=UUID(int=0),  # placeholder, replaced in repo
+                LabResultItem.create(
+                    lab_result_id=UUID(int=0),  # replaced by LabResult.create
                     parameter_id=it.parameter_id,
                     value_numeric=it.value_numeric,
                     value_text=it.value_text,
@@ -207,9 +206,8 @@ def amend_result(
         branch_id=user.branch_id,
         version=body.version,
         items=[
-            LabResultItem(
-                result_item_id=UUID(int=0),
-                lab_result_id=UUID(int=0),
+            LabResultItem.create(
+                lab_result_id=UUID(int=0),  # replaced by LabResult.amend
                 parameter_id=it.parameter_id,
                 value_numeric=it.value_numeric,
                 value_text=it.value_text,

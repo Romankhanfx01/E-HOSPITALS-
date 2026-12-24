@@ -57,6 +57,7 @@ select = ["E", "F", "I", "UP", "B"]
 "**/orders_api.py" = ["B008"]
 "**/samples_api.py" = ["B008"]
 "**/results_api.py" = ["B008"]
+"**/critical_values_api.py" = ["B008"]
 
 [tool.mypy]
 python_version = "3.12"

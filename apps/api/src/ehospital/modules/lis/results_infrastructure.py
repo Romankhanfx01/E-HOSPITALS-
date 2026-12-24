@@ -57,8 +57,8 @@ class PgLabResultRepository(LabResultRepository):
                 "INSERT INTO ehospital.lab_results "
                 "(lab_result_id, lab_order_item_id, hospital_id, branch_id, "
                 "version_no, status, entered_by, verified_by, entered_at, "
-                "verified_at, version, created_at, updated_at) "
-                "VALUES (:id, :oi, :h, :b, :vn, :s, :eb, :vb, :ea, :va, :ver, now(), now())"
+                "verified_at, version, updated_at) "
+                "VALUES (:id, :oi, :h, :b, :vn, :s, :eb, :vb, :ea, :va, :ver, now())"
             ),
             {
                 "id": str(result.lab_result_id),

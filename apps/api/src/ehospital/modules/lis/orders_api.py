@@ -6,6 +6,7 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, Query
 from pydantic import BaseModel, Field
+from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from ehospital.modules.identity.contracts import CurrentUser, get_audit_writer, get_db
@@ -21,6 +22,23 @@ router = APIRouter(prefix="/api/v1/lab", tags=["laboratory orders"])
 
 def _svc(db: Session) -> LabOrderService:
     return LabOrderService(PgLabOrderRepository(db))
+
+
+def _resolve_doctor_id(db: Session, user_id: UUID) -> UUID | None:
+    """Map an authenticated user to a doctor_id when one exists.
+
+    lab_orders.ordered_by has a foreign key to doctors(doctor_id), not users(user_id).
+    Lab staff without a doctor record leave ordered_by NULL.
+    """
+    row = db.execute(
+        text(
+            "SELECT d.doctor_id FROM ehospital.doctors d "
+            "JOIN ehospital.staff s ON s.staff_id = d.staff_id "
+            "WHERE s.user_id = :uid LIMIT 1"
+        ),
+        {"uid": str(user_id)},
+    ).fetchone()
+    return UUID(str(row[0])) if row is not None else None
 
 
 class LabOrderItemOut(BaseModel):
@@ -79,7 +97,7 @@ def create_order(
             hospital_id=user.hospital_id,
             branch_id=user.branch_id,
             visit_id=body.visit_id,
-            ordered_by=user.user_id,
+            ordered_by=_resolve_doctor_id(db, user.user_id),
             priority=body.priority,
             test_ids=body.test_ids,
         ),
