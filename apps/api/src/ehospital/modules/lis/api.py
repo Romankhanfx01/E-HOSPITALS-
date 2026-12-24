@@ -28,6 +28,7 @@ from .application import (
     CreateReferenceRange,
     LabCatalogueService,
     StageLabImport,
+    UpdateLabParameter,
     UpdateLabProfile,
     UpdateLabTest,
 )
@@ -122,6 +123,11 @@ class LabParameterRequest(BaseModel):
     data_type: str = Field(default="NUMERIC", max_length=20)
     unit: str | None = Field(default=None, max_length=40)
     decimal_precision: int | None = Field(default=None, ge=0, le=10)
+    delta_check_pct: float | None = Field(default=None, ge=0, le=100)
+
+
+class UpdateLabParameterRequest(BaseModel):
+    delta_check_pct: float | None = Field(default=None, ge=0, le=100)
 
 
 class LabParameterResponse(BaseModel):
@@ -132,6 +138,7 @@ class LabParameterResponse(BaseModel):
     data_type: str
     unit: str | None = None
     decimal_precision: int | None = None
+    delta_check_pct: float | None = None
     status: str
     version: int
 
@@ -255,6 +262,7 @@ def out_parameter(p: LabParameter) -> LabParameterResponse:
         data_type=p.data_type.value,
         unit=p.unit,
         decimal_precision=p.decimal_precision,
+        delta_check_pct=p.delta_check_pct,
         status=p.status.value,
         version=p.version,
     )
@@ -415,6 +423,20 @@ def create_parameter(
     return errors(
         lambda: out_parameter(
             svc.create_parameter(CreateLabParameter(**payload.model_dump()), current.to_actor())
+        )
+    )
+
+
+@router.patch("/parameters/{parameter_id}", response_model=LabParameterResponse)
+def update_parameter(
+    parameter_id: UUID,
+    payload: UpdateLabParameterRequest,
+    current: CurrentUser = Depends(require_permissions("lab:catalogue_manage")),  # noqa: B008
+    svc: LabCatalogueService = Depends(service),  # noqa: B008
+) -> LabParameterResponse:
+    return errors(
+        lambda: out_parameter(
+            svc.update_parameter(UpdateLabParameter(**payload.model_dump()), current.to_actor())
         )
     )
 

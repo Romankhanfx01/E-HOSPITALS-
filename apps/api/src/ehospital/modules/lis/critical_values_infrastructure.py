@@ -128,3 +128,13 @@ class PgLabCriticalValueRepository(LabCriticalValueRepository):
         if cast(Any, res).rowcount == 0:
             raise ConflictError("critical value was modified concurrently; retry")
         return value
+
+    def exists_for_result(self, lab_result_id: UUID, parameter_id: UUID) -> bool:
+        row = self._session.execute(
+            text(
+                "SELECT 1 FROM ehospital.lab_critical_values "
+                "WHERE lab_result_id = :rid AND parameter_id = :pid LIMIT 1"
+            ),
+            {"rid": str(lab_result_id), "pid": str(parameter_id)},
+        ).fetchone()
+        return row is not None

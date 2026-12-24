@@ -14,6 +14,7 @@ from uuid import UUID, uuid4, uuid5
 import psycopg
 import pytest
 from fastapi.testclient import TestClient
+from lab_catalogue import ensure_lab_catalogue
 
 from ehospital.main import create_app
 
@@ -74,6 +75,7 @@ def _bootstrap_result(
     client: TestClient, dsn: str, headers: dict[str, str], branch_id: str
 ) -> tuple[str, str, str]:
     """Create synthetic patient -> visit -> lab order -> lab result; return ids."""
+    ensure_lab_catalogue(client)
     suffix = uuid4().hex[:10]
     lab_test_id = str(
         scalar(dsn, "SELECT lab_test_id FROM ehospital.lab_tests WHERE code = 'SYN-E2E-CBC'")

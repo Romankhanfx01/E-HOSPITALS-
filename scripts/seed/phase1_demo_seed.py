@@ -232,6 +232,10 @@ def seed(session: Session) -> dict[str, int]:
             "lab:qc_manage",
             "lab:qc_resolve",
             "lab:qc_override",
+            "lab:publish_read",
+            "lab:report_read",
+            "lab:notification_read",
+            "lab:critical_escalation_read",
         ),
         ROLE_RECEPTION: (
             "patient:read",
@@ -265,6 +269,10 @@ def seed(session: Session) -> dict[str, int]:
             "lab:critical_read",
             "lab:critical_acknowledge",
             "lab:qc_read",
+            "lab:publish_read",
+            "lab:report_read",
+            "lab:notification_read",
+            "lab:critical_escalation_read",
         ),
         ROLE_AUDITOR: ("audit:read", "organization:read", "patient:read"),
     }

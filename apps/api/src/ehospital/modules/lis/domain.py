@@ -8,7 +8,7 @@ later sub-phases and are intentionally absent.
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import UTC, date, datetime
 from enum import StrEnum
 from typing import Any
@@ -17,6 +17,13 @@ from uuid import UUID, uuid4
 from ehospital.shared.errors import AuthorizationError, ConflictError
 
 _CODE = re.compile(r"^[A-Z0-9][A-Z0-9._-]{0,59}$")
+
+
+def _validate_delta_check_pct(value: float | None) -> None:
+    if value is not None and not 0 <= value <= 100:
+        raise ValueError("delta_check_pct must be between 0 and 100")
+
+
 _LOINC = re.compile(r"^[0-9]{5}-[0-9]$")
 _STAGED_KINDS = frozenset({"test", "parameter", "range", "profile"})
 
@@ -298,6 +305,7 @@ class LabParameter:
     data_type: ParameterDataType = ParameterDataType.NUMERIC
     unit: str | None = None
     decimal_precision: int | None = None
+    delta_check_pct: float | None = None
     status: CatalogueStatus = CatalogueStatus.ACTIVE
     version: int = 1
     created_at: datetime = field(default_factory=lambda: datetime.now(UTC))
@@ -313,6 +321,7 @@ class LabParameter:
         data_type: str = "NUMERIC",
         unit: str | None = None,
         decimal_precision: int | None = None,
+        delta_check_pct: float | None = None,
     ) -> LabParameter:
         dtype = _enum(ParameterDataType, data_type, "data_type")
         if decimal_precision is None and dtype is ParameterDataType.NUMERIC:
@@ -321,6 +330,7 @@ class LabParameter:
             raise ValueError("decimal_precision must be between 0 and 10")
         if dtype is not ParameterDataType.NUMERIC and decimal_precision is not None:
             raise ValueError("decimal_precision applies only to NUMERIC parameters")
+        _validate_delta_check_pct(delta_check_pct)
         return cls(
             id=uuid4(),
             lab_test_id=lab_test_id,
@@ -329,6 +339,20 @@ class LabParameter:
             data_type=dtype,
             unit=_optional_text(unit, "unit", 40),
             decimal_precision=decimal_precision,
+            delta_check_pct=delta_check_pct,
+        )
+
+    @classmethod
+    def with_delta_check(
+        cls, parameter: LabParameter, delta_check_pct: float | None
+    ) -> LabParameter:
+        """Return a new version with a changed delta-check threshold (LAB-004)."""
+        _validate_delta_check_pct(delta_check_pct)
+        return replace(
+            parameter,
+            delta_check_pct=delta_check_pct,
+            version=parameter.version + 1,
+            updated_at=datetime.now(UTC),
         )
 
 
