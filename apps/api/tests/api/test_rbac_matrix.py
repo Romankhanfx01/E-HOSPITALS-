@@ -157,6 +157,7 @@ MATRIX: dict[tuple[str, str], tuple[str, ...]] = {
     ("PATCH", "/api/v1/lab/profiles/{lab_profile_id}"): ("lab:catalogue_manage",),
     ("GET", "/api/v1/lab/parameters"): ("lab:catalogue_read",),
     ("POST", "/api/v1/lab/parameters"): ("lab:catalogue_manage",),
+    ("PATCH", "/api/v1/lab/parameters/{parameter_id}"): ("lab:catalogue_manage",),
     ("GET", "/api/v1/lab/reference-ranges"): ("lab:catalogue_read",),
     ("POST", "/api/v1/lab/reference-ranges"): ("lab:catalogue_manage",),
     ("GET", "/api/v1/lab/imports"): ("lab:catalogue_read",),
@@ -194,6 +195,18 @@ MATRIX: dict[tuple[str, str], tuple[str, ...]] = {
     ("GET", "/api/v1/lab/qc/{qc_record_id}"): ("lab:qc_read",),
     ("POST", "/api/v1/lab/qc/{qc_record_id}/resolve"): ("lab:qc_resolve",),
     ("POST", "/api/v1/lab/qc/{qc_record_id}/override"): ("lab:qc_override",),
+    # Phase 3.6 laboratory reports (LAB-005, LAB-006, LAB-009)
+    ("GET", "/api/v1/lab/reports"): ("lab:report_read",),
+    ("GET", "/api/v1/lab/reports/verify"): ("lab:report_read",),
+    ("GET", "/api/v1/lab/reports/{report_id}"): ("lab:report_read",),
+    ("GET", "/api/v1/lab/reports/{report_id}/pdf"): ("lab:report_read",),
+    ("GET", "/api/v1/lab/published/results"): ("lab:publish_read",),
+    ("GET", "/api/v1/lab/published/reports/{report_id}"): ("lab:publish_read",),
+    # Phase 3.6 laboratory critical alerts (LAB-007, LAB-008)
+    ("GET", "/api/v1/lab/critical/escalations"): ("lab:critical_escalation_read",),
+    ("GET", "/api/v1/lab/critical/{critical_value_id}/deliveries"): ("lab:critical_read",),
+    ("GET", "/api/v1/lab/notifications"): ("lab:notification_read",),
+    ("POST", "/api/v1/lab/notifications/{notification_id}/acknowledge"): ("lab:notification_read",),
 }
 
 PUBLIC = {
