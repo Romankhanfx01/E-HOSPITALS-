@@ -1,4 +1,7 @@
-"""Permission codes are resource:action and are checked server-side."""
+"""Permission codes are resource:action and are checked server-side.
+Reception Phase 2.2 permissions: reception:visit_manage, reception:queue_manage,
+reception:queue_read. Order composer: order:create.
+"""
 
 from __future__ import annotations
 
