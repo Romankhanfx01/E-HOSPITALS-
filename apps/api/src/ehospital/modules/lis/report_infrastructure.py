@@ -62,7 +62,7 @@ class PgLabReportRepository(LabReportRepository):
     def add(self, report: LabReport) -> None:
         self._session.execute(
             text(
-                f"INSERT INTO ehospital.lab_reports ({_REPORT_COLUMNS}, created_at) "
+                "INSERT INTO ehospital.lab_reports (" + _REPORT_COLUMNS + ", created_at) "  # nosec B608 - static column list; bound params
                 "VALUES (:id, :no, :rid, :oi, :oid, :h, :b, :pid, :sid, :vb, :vat, "
                 ":cat, :rat, :am, :ar, :sri, :ac, :ver, now())"
             ),
@@ -91,7 +91,7 @@ class PgLabReportRepository(LabReportRepository):
     def get(self, report_id: UUID, *, hospital_id: UUID, branch_id: UUID) -> LabReport | None:
         row = self._session.execute(
             text(
-                f"SELECT {_REPORT_COLUMNS} FROM ehospital.lab_reports "
+                "SELECT " + _REPORT_COLUMNS + " FROM ehospital.lab_reports "  # nosec B608 - static column list; bound params
                 "WHERE lab_report_id = :id AND hospital_id = :h AND branch_id = :b"
             ),
             {"id": str(report_id), "h": str(hospital_id), "b": str(branch_id)},
@@ -101,7 +101,7 @@ class PgLabReportRepository(LabReportRepository):
     def latest_for_result(self, lab_result_id: UUID) -> LabReport | None:
         row = self._session.execute(
             text(
-                f"SELECT {_REPORT_COLUMNS} FROM ehospital.lab_reports "
+                "SELECT " + _REPORT_COLUMNS + " FROM ehospital.lab_reports "  # nosec B608 - static column list; bound params
                 "WHERE lab_result_id = :rid ORDER BY reported_at DESC, version DESC LIMIT 1"
             ),
             {"rid": str(lab_result_id)},
@@ -111,7 +111,7 @@ class PgLabReportRepository(LabReportRepository):
     def latest_for_order_item(self, lab_order_item_id: UUID) -> LabReport | None:
         row = self._session.execute(
             text(
-                f"SELECT {_REPORT_COLUMNS} FROM ehospital.lab_reports "
+                "SELECT " + _REPORT_COLUMNS + " FROM ehospital.lab_reports "  # nosec B608 - static column list; bound params
                 "WHERE lab_order_item_id = :oi ORDER BY reported_at DESC, version DESC LIMIT 1"
             ),
             {"oi": str(lab_order_item_id)},
@@ -123,7 +123,7 @@ class PgLabReportRepository(LabReportRepository):
     ) -> LabReport | None:
         row = self._session.execute(
             text(
-                f"SELECT {_REPORT_COLUMNS} FROM ehospital.lab_reports "
+                "SELECT " + _REPORT_COLUMNS + " FROM ehospital.lab_reports "  # nosec B608 - static column list; bound params
                 "WHERE authenticity_code = :code AND hospital_id = :h AND branch_id = :b "
                 "ORDER BY reported_at DESC LIMIT 1"
             ),
@@ -136,7 +136,7 @@ class PgLabReportRepository(LabReportRepository):
     ) -> list[LabReport]:
         rows = self._session.execute(
             text(
-                f"SELECT {_REPORT_COLUMNS} FROM ehospital.lab_reports "
+                "SELECT " + _REPORT_COLUMNS + " FROM ehospital.lab_reports "  # nosec B608 - static column list; bound params
                 "WHERE lab_result_id = :rid AND hospital_id = :h AND branch_id = :b "
                 "ORDER BY reported_at DESC, version DESC"
             ),
@@ -147,7 +147,7 @@ class PgLabReportRepository(LabReportRepository):
     def list_for_hospital(self, *, hospital_id: UUID, branch_id: UUID) -> list[LabReport]:
         rows = self._session.execute(
             text(
-                f"SELECT {_REPORT_COLUMNS} FROM ehospital.lab_reports "
+                "SELECT " + _REPORT_COLUMNS + " FROM ehospital.lab_reports "  # nosec B608 - static column list; bound params
                 "WHERE hospital_id = :h AND branch_id = :b ORDER BY reported_at DESC"
             ),
             {"h": str(hospital_id), "b": str(branch_id)},
