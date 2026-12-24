@@ -20,7 +20,7 @@ _COLUMNS = (
     "resolution_note, resolved_by, resolved_at, override_reason, overridden_by, "
     "overridden_at, version"
 )
-_SELECT = f"SELECT {_COLUMNS} FROM ehospital.lab_qc_records"
+_SELECT = f"SELECT {_COLUMNS} FROM ehospital.lab_qc_records"  # nosec B608 - static column list; bound params
 
 
 class PgQcRecordRepository(QcRecordRepository):
