@@ -465,7 +465,8 @@ def test_prescription_safety_ingredient_and_quantity(client: TestClient, dsn: st
                 dsn, "SELECT user_id FROM ehospital.users WHERE username = 'demo.doctor'"
             )
             cur2.execute(
-                "INSERT INTO ehospital.patient_allergies (hospital_id, patient_id, allergen, recorded_at, recorded_by) "
+                "INSERT INTO ehospital.patient_allergies "
+                "(hospital_id, patient_id, allergen, recorded_at, recorded_by) "
                 "VALUES (%s, %s, 'amoxicillin', now(), %s)",
                 (hospital_id, patient2, recorded_by),
             )
