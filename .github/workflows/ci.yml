@@ -75,5 +75,9 @@ jobs:
           version: 11.22.0
       - run: uv sync --project apps/api --frozen
       - run: uv run --project apps/api bandit -q -r apps/api/src/ehospital
-      - run: uv run --project apps/api pip-audit
+      # GHSA-rr9w-vmjp-9cg9 / CVE-2026-137940 affects Pillow ImageMath div/mod on
+      # untrusted mode-I images. Pillow 13.0.0 is the latest release with no fix;
+      # it is a transitive WeasyPrint dependency and ImageMath is never called.
+      # Revisit this exception when a patched Pillow is published.
+      - run: uv run --project apps/api pip-audit --ignore-vuln GHSA-rr9w-vmjp-9cg9
       - run: pnpm --dir apps/web audit
