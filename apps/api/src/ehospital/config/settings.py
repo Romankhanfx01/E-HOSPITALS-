@@ -42,6 +42,9 @@ class Settings(BaseSettings):
     # synthetic OPD build; operators can disable either modality explicitly.
     order_lab_enabled: bool = True
     order_radiology_enabled: bool = True
+    # Public base URL used in laboratory report QR codes; falls back to the
+    # request host when unset (local development).
+    lab_verification_base_url: str = ""
 
     @model_validator(mode="after")
     def require_production_secrets(self) -> Settings:
