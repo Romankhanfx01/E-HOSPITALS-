@@ -588,6 +588,20 @@
         "title": "BreakGlassResponse",
         "type": "object"
       },
+      "CancelOrderRequest": {
+        "properties": {
+          "version": {
+            "minimum": 1.0,
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version"
+        ],
+        "title": "CancelOrderRequest",
+        "type": "object"
+      },
       "ChangePasswordRequest": {
         "properties": {
           "current_password": {
@@ -835,6 +849,35 @@
           "expected_version"
         ],
         "title": "ConsultationUpdateRequest",
+        "type": "object"
+      },
+      "CreateLabOrderRequest": {
+        "properties": {
+          "priority": {
+            "default": "ROUTINE",
+            "title": "Priority",
+            "type": "string"
+          },
+          "test_ids": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Test Ids",
+            "type": "array"
+          },
+          "visit_id": {
+            "format": "uuid",
+            "title": "Visit Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "visit_id",
+          "test_ids"
+        ],
+        "title": "CreateLabOrderRequest",
         "type": "object"
       },
       "CreateUserRequest": {
@@ -2009,6 +2052,99 @@
           "version"
         ],
         "title": "LabImportResponse",
+        "type": "object"
+      },
+      "LabOrderItemOut": {
+        "properties": {
+          "lab_order_item_id": {
+            "format": "uuid",
+            "title": "Lab Order Item Id",
+            "type": "string"
+          },
+          "lab_test_id": {
+            "format": "uuid",
+            "title": "Lab Test Id",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "lab_order_item_id",
+          "lab_test_id",
+          "status"
+        ],
+        "title": "LabOrderItemOut",
+        "type": "object"
+      },
+      "LabOrderOut": {
+        "properties": {
+          "branch_id": {
+            "format": "uuid",
+            "title": "Branch Id",
+            "type": "string"
+          },
+          "hospital_id": {
+            "format": "uuid",
+            "title": "Hospital Id",
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/LabOrderItemOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "lab_order_id": {
+            "format": "uuid",
+            "title": "Lab Order Id",
+            "type": "string"
+          },
+          "ordered_by": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ordered By"
+          },
+          "priority": {
+            "title": "Priority",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          },
+          "visit_id": {
+            "format": "uuid",
+            "title": "Visit Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "lab_order_id",
+          "hospital_id",
+          "branch_id",
+          "visit_id",
+          "ordered_by",
+          "priority",
+          "status",
+          "version",
+          "items"
+        ],
+        "title": "LabOrderOut",
         "type": "object"
       },
       "LabParameterRequest": {
@@ -6918,6 +7054,188 @@
         "summary": "Reject Import",
         "tags": [
           "laboratory catalogue"
+        ]
+      }
+    },
+    "/api/v1/lab/orders": {
+      "get": {
+        "operationId": "list_orders_api_v1_lab_orders_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "visit_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Visit Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/LabOrderOut"
+                  },
+                  "title": "Response List Orders Api V1 Lab Orders Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Orders",
+        "tags": [
+          "laboratory orders"
+        ]
+      },
+      "post": {
+        "operationId": "create_order_api_v1_lab_orders_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateLabOrderRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LabOrderOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Order",
+        "tags": [
+          "laboratory orders"
+        ]
+      }
+    },
+    "/api/v1/lab/orders/{order_id}": {
+      "get": {
+        "operationId": "get_order_api_v1_lab_orders__order_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "order_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Order Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LabOrderOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Order",
+        "tags": [
+          "laboratory orders"
+        ]
+      }
+    },
+    "/api/v1/lab/orders/{order_id}/cancel": {
+      "post": {
+        "operationId": "cancel_order_api_v1_lab_orders__order_id__cancel_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "order_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Order Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CancelOrderRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LabOrderOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Cancel Order",
+        "tags": [
+          "laboratory orders"
         ]
       }
     },
