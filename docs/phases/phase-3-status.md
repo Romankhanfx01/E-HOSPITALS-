@@ -9,7 +9,7 @@
 | 3.4 Results | LAB-004..006, LAB-008 | `0022_lab_results` | `lab_results`, `lab_result_items` (ALTER/backfill of starter schema) |
 | 3.5 Critical values | LAB-007 | `0023_lab_critical_values` | `lab_critical_values` |
 | 3.6 Quality control | LAB-010 | `0024_lab_qc_records` | `lab_qc_records` |
-| 3.6 Reports & alerts | LAB-005, LAB-006, LAB-009 | `0025_lab_reporting_and_safety` | `lab_reports`, `lab_notifications`, `lab_alert_deliveries` |
+| 3.7 Reports & alerts | LAB-005, LAB-006, LAB-009 | `0025_lab_reporting_and_safety` | `lab_reports`, `lab_notifications`, `lab_alert_deliveries` |
 ### 3.1 Catalogue (LAB-001)
 - LOINC coding (`^[0-9]{5}-[0-9]$`); service-catalogue-linked authoritative pricing via `service_id`; age/sex effective-dated reference ranges.
 - Staged catalogue import with department-head sign-off by a different user than the stager, non-blank `approval_note`, optimistic locking, transactional range closing.
@@ -35,7 +35,7 @@
 - `QcVerificationGate` (`PgQcVerificationGate`) joins `lab_order_items` to tenant-scoped `lab_qc_records`: any `OUT_OF_RANGE` QC for the affected test blocks `LabResultService.verify` with `ConflictError` → 409 `CONFLICT` until resolved or manager-overridden with reason. Where no applicable QC exists, verification is not blocked.
 - 5 routes (`POST /api/v1/lab/qc`, `GET /api/v1/lab/qc`, `GET /api/v1/lab/qc/{id}`, `POST /api/v1/lab/qc/{id}/resolve`, `POST /api/v1/lab/qc/{id}/override`); permissions `lab:qc_read/manage/resolve/override`.
 - Mutating routes append hash-chained `AuditEvent` rows (`lab:qc:record`, `lab:qc:resolve`, `lab:qc:override`); `:override` requires a non-blank reason at the audit boundary.
-### 3.6 Reports & alerts (LAB-005, LAB-006, LAB-009)
+### 3.7 Reports & alerts (LAB-005, LAB-006, LAB-009)
 - PDF report rendering (pure-Python `reportlab` + `qrcode`): hospital header, patient/MRN, order/sample IDs, collection/report times, ranges/flags, verifier name, authenticity code, QR (`?code=`), Code128 `report_no`, amendment reason (truncated 110 chars).
 - HMAC-derived `authenticity_code` on `lab_reports`; QR encodes verification URL + code; Code128 encodes `report_no`.
 - Publish views: `GET /published/results` and `GET /published/reports/{id}` (verified/amended results only; drafts invisible); permission `lab:publish_read`.
@@ -49,12 +49,12 @@
 - OpenAPI contract regenerated (`packages/api-contract/openapi.json`) and `scripts/check_openapi.py` passes.
 - Seed `scripts/seed/phase1_demo_seed.py` grants all 21 lab permissions to `ROLE_ADMIN` and the required subset to `ROLE_DOCTOR` (`lab:qc_read` only); re-run idempotently on `ehospital_test`.
 ## Automated evidence (PostgreSQL `ehospital_test`)
-- Full pytest: **540 passed, 1 skipped, 38 warnings in 68.73s**.
+- Full pytest: **560 passed, 1 skipped, 38 warnings in 223.79s**.
 - 3.4 results integration tests (`test_phase3_4_results_postgres.py`): LAB-004 auto H/L/delta flagging; LAB-005 draft visibility/publish views; LAB-006 verifier identity; LAB-008 amendment reason/original/marker/re-notification; LAB-009 PDF QR/barcode.
 - 3.6 integration tests (`test_phase3_6_qc_postgres.py`): **3 passed** — in-range allows verification, out-of-range blocks with 409 `CONFLICT`, resolve and manager override (mandatory reason) unblock verification, hash-chained audit (`lab:qc:record/resolve/override`), wrong status 422 `VALIDATION_ERROR`, stale version 409 `CONFLICT`, duplicate daily run 409, RBAC 403, cross-branch tenancy via annex user.
 - 3.5 integration tests (`test_phase3_5_critical_values_postgres.py`): **3 passed** — create→acknowledge→resolve with hash-chained audit, wrong-status 422 `VALIDATION_ERROR`, stale version 409 `CONFLICT`, RBAC 403, cross-branch tenancy via annex user.
-- RBAC matrix (`test_rbac_matrix.py`): **122 passed** (16 catalogue + 26 orders/samples/results/critical/QC/routes mapped; OpenAPI sync enforced).
-- `ruff check` and `ruff format --check` clean; `mypy --strict` clean (206 source files); `lint-imports` 3 contracts kept, 0 broken.
+- RBAC matrix (`test_rbac_matrix.py`): **132 passed** (16 catalogue + 26 orders/samples/results/critical/QC/routes mapped; OpenAPI sync enforced).
+- `ruff check` and `ruff format --check` clean; `mypy --strict` clean (217 source files); `lint-imports` 3 contracts kept, 0 broken.
 ## Outstanding gates
 - Independent QA final verdict.
 - Partial Clinical UAT and named human/domain-owner approval. AI does not sign human approval.
