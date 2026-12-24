@@ -56,8 +56,9 @@ class PgAlertDeliveryRepository(AlertDeliveryRepository):
     def add(self, delivery: AlertDelivery) -> None:
         self._session.execute(
             text(
-                f"INSERT INTO ehospital.lab_critical_alert_deliveries "
-                f"({_DELIVERY_COLUMNS}, created_at) VALUES (:id, :cv, :h, :b, :ch, :ruid, "
+                "INSERT INTO ehospital.lab_critical_alert_deliveries ("  # nosec B608 - static column list; bound params
+                + _DELIVERY_COLUMNS
+                + ", created_at) VALUES (:id, :cv, :h, :b, :ch, :ruid, "
                 ":rname, :rcontact, :st, :da, :detail, now())"
             ),
             {
@@ -80,7 +81,7 @@ class PgAlertDeliveryRepository(AlertDeliveryRepository):
     ) -> list[AlertDelivery]:
         rows = self._session.execute(
             text(
-                f"SELECT {_DELIVERY_COLUMNS} FROM ehospital.lab_critical_alert_deliveries "
+                "SELECT " + _DELIVERY_COLUMNS + " FROM ehospital.lab_critical_alert_deliveries "  # nosec B608 - static column list; bound params
                 "WHERE critical_value_id = :cv AND hospital_id = :h AND branch_id = :b "
                 "ORDER BY delivered_at DESC"
             ),
@@ -114,7 +115,7 @@ class PgLabNotificationRepository(LabNotificationRepository):
     def add(self, notification: LabNotification) -> None:
         self._session.execute(
             text(
-                f"INSERT INTO ehospital.lab_notifications ({_NOTIFICATION_COLUMNS}) "
+                "INSERT INTO ehospital.lab_notifications (" + _NOTIFICATION_COLUMNS + ") "  # nosec B608 - static column list; bound params
                 "VALUES (:id, :h, :b, :ruid, :kind, :etype, :eid, :title, :body, :ab, :aa, now())"
             ),
             {
@@ -137,7 +138,7 @@ class PgLabNotificationRepository(LabNotificationRepository):
     ) -> LabNotification | None:
         row = self._session.execute(
             text(
-                f"SELECT {_NOTIFICATION_COLUMNS} FROM ehospital.lab_notifications "
+                "SELECT " + _NOTIFICATION_COLUMNS + " FROM ehospital.lab_notifications "  # nosec B608 - static column list; bound params
                 "WHERE notification_id = :id AND hospital_id = :h AND branch_id = :b"
             ),
             {"id": str(notification_id), "h": str(hospital_id), "b": str(branch_id)},
@@ -149,7 +150,7 @@ class PgLabNotificationRepository(LabNotificationRepository):
     ) -> list[LabNotification]:
         rows = self._session.execute(
             text(
-                f"SELECT {_NOTIFICATION_COLUMNS} FROM ehospital.lab_notifications "
+                "SELECT " + _NOTIFICATION_COLUMNS + " FROM ehospital.lab_notifications "  # nosec B608 - static column list; bound params
                 "WHERE hospital_id = :h AND branch_id = :b AND recipient_user_id = :ruid "
                 "ORDER BY created_at DESC"
             ),
