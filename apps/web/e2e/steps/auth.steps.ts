@@ -30,7 +30,7 @@ const USER = {
   branch_id: "44444444-4444-4444-4444-444444444444",
   has_totp: false,
   roles: ["receptionist"],
-  permissions: ["patient:read"],
+  permissions: ["patient:read", "reception:appointment_manage"],
   departments: ["Reception"],
   last_login_at: null,
   created_at: "2026-01-01T00:00:00Z",
