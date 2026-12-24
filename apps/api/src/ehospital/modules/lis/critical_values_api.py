@@ -14,6 +14,12 @@ from ehospital.modules.organization.api.dependencies import require_permissions
 from ehospital.shared.audit import AuditEvent, AuditWriter
 from ehospital.shared.correlation import get_correlation_id
 
+from .critical_alerts_application import CriticalAlertService
+from .critical_alerts_infrastructure import (
+    PgAlertDeliveryRepository,
+    PgLabNotificationRepository,
+    PgRecipientLookup,
+)
 from .critical_values_application import (
     CreateLabCriticalValue,
     LabCriticalValueService,
@@ -128,6 +134,12 @@ def create_critical_value(
             unit=unit,
         )
     )
+    CriticalAlertService(
+        deliveries=PgAlertDeliveryRepository(db),
+        notifications=PgLabNotificationRepository(db),
+        recipients=PgRecipientLookup(db),
+        critical_repo=PgLabCriticalValueRepository(db),
+    ).dispatch_critical(value, actor_id=user.user_id)
     _append_audit(
         audit,
         action="lab:critical:create",
