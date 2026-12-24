@@ -88,9 +88,7 @@ def test_lab_profile_and_parameter_validation() -> None:
         lab_test_id=TEST_ID, code="glu", name="Glucose", data_type="NUMERIC"
     )
     assert numeric.decimal_precision == 2
-    text = LabParameter.create(
-        lab_test_id=TEST_ID, code="note", name="Comment", data_type="TEXT"
-    )
+    text = LabParameter.create(lab_test_id=TEST_ID, code="note", name="Comment", data_type="TEXT")
     assert text.decimal_precision is None
     with pytest.raises(ValueError, match="only to NUMERIC"):
         LabParameter.create(

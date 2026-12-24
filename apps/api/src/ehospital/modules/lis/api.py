@@ -201,8 +201,10 @@ def errors[T](fn: Callable[[], T]) -> T:
     except ValueError as e:
         raise AppError("VALIDATION_ERROR", str(e), 422) from e
     except (NotFoundError, ConflictError, AuthorizationError) as e:
-        code = "FORBIDDEN" if isinstance(e, AuthorizationError) else (
-            "NOT_FOUND" if isinstance(e, NotFoundError) else "CONFLICT"
+        code = (
+            "FORBIDDEN"
+            if isinstance(e, AuthorizationError)
+            else ("NOT_FOUND" if isinstance(e, NotFoundError) else "CONFLICT")
         )
         status = 403 if code == "FORBIDDEN" else (404 if code == "NOT_FOUND" else 409)
         raise AppError(code, str(e), status) from e
@@ -310,7 +312,9 @@ def create_test(
     current: CurrentUser = Depends(require_permissions("lab:catalogue_manage")),  # noqa: B008
     svc: LabCatalogueService = Depends(service),  # noqa: B008
 ) -> LabTestResponse:
-    return errors(lambda: out_test(svc.create_test(CreateLabTest(**payload.model_dump()), current.to_actor())))  # noqa: E501
+    return errors(
+        lambda: out_test(svc.create_test(CreateLabTest(**payload.model_dump()), current.to_actor()))
+    )  # noqa: E501
 
 
 @router.patch("/tests/{lab_test_id}", response_model=LabTestResponse)
@@ -359,9 +363,7 @@ def create_profile(
     data = payload.model_dump()
     data["test_ids"] = tuple(payload.test_ids)
     return errors(
-        lambda: out_profile(
-            svc.create_profile(CreateLabProfile(**data), current.to_actor())
-        )
+        lambda: out_profile(svc.create_profile(CreateLabProfile(**data), current.to_actor()))
     )
 
 
@@ -374,7 +376,9 @@ def update_profile(
 ) -> LabProfileResponse:
     data = payload.model_dump(exclude={"version", "test_ids"}, exclude_unset=True)
     test_ids = (
-        tuple(payload.test_ids) if payload.test_ids is not None and "test_ids" in payload.model_fields_set else None  # noqa: E501
+        tuple(payload.test_ids)
+        if payload.test_ids is not None and "test_ids" in payload.model_fields_set
+        else None  # noqa: E501
     )
     return errors(
         lambda: out_profile(
@@ -397,7 +401,9 @@ def list_parameters(
     svc: LabCatalogueService = Depends(service),  # noqa: B008
     lab_test_id: UUID | None = None,
 ) -> list[LabParameterResponse]:
-    return [out_parameter(x) for x in svc.list_parameters(current.to_actor(), lab_test_id=lab_test_id)]  # noqa: E501
+    return [
+        out_parameter(x) for x in svc.list_parameters(current.to_actor(), lab_test_id=lab_test_id)
+    ]  # noqa: E501
 
 
 @router.post("/parameters", response_model=LabParameterResponse, status_code=201)
@@ -465,9 +471,7 @@ def stage_import(
 ) -> LabImportResponse:
     return errors(
         lambda: out_import(
-            svc.stage_import(
-                StageLabImport(**payload.model_dump()), current.to_actor()
-            )
+            svc.stage_import(StageLabImport(**payload.model_dump()), current.to_actor())
         )
     )
 

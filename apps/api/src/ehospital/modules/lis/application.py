@@ -137,7 +137,9 @@ class LabCatalogueService(AuditedService):
         self.require(actor, "lab:catalogue_read")
         return self._repo.list_profiles(actor.hospital_id, query=query, status=status)
 
-    def list_parameters(self, actor: ActingUser, *, lab_test_id: UUID | None = None) -> Sequence[LabParameter]:  # noqa: E501
+    def list_parameters(
+        self, actor: ActingUser, *, lab_test_id: UUID | None = None
+    ) -> Sequence[LabParameter]:  # noqa: E501
         self.require(actor, "lab:catalogue_read")
         if lab_test_id is not None:
             self._must_test(actor.hospital_id, lab_test_id)
@@ -189,7 +191,15 @@ class LabCatalogueService(AuditedService):
                 "preparation_instructions": cmd.preparation_instructions,
                 "expected_tat_minutes": cmd.expected_tat_minutes,
             }.items()
-            if v is not None or k in {"specimen_type", "loinc_code", "specimen_quantity", "container", "preparation_instructions"}  # noqa: E501
+            if v is not None
+            or k
+            in {
+                "specimen_type",
+                "loinc_code",
+                "specimen_quantity",
+                "container",
+                "preparation_instructions",
+            }  # noqa: E501
         }
         existing.update(**changes)
         self._repo.save_test(existing, expected_version=cmd.expected_version)
@@ -249,7 +259,11 @@ class LabCatalogueService(AuditedService):
             if v is not None or k in {"loinc_code", "specimen_type"}
         }
         existing.update(**changes)
-        test_ids = self._resolve_test_ids(actor.hospital_id, cmd.test_ids) if cmd.test_ids is not None else None  # noqa: E501
+        test_ids = (
+            self._resolve_test_ids(actor.hospital_id, cmd.test_ids)
+            if cmd.test_ids is not None
+            else None
+        )  # noqa: E501
         self._repo.save_profile(
             existing,
             expected_version=cmd.expected_version,
@@ -355,9 +369,7 @@ class LabCatalogueService(AuditedService):
         record = self._must_import(actor.hospital_id, import_id)
         self._must_be_department_head(actor, record.department_id)
         before: dict[str, object] = {"status": record.status.value, "version": record.version}
-        record.reject(
-            actor_user_id=actor.user_id, reason=reason, expected_version=expected_version
-        )
+        record.reject(actor_user_id=actor.user_id, reason=reason, expected_version=expected_version)
         self._repo.save_import(record, expected_version=expected_version)
         self.audit(
             actor,
@@ -419,9 +431,7 @@ class LabCatalogueService(AuditedService):
             )
             raise AuthorizationError("Only the department head may sign off this import")
 
-    def _resolve_test_ids(
-        self, hospital_id: UUID, test_ids: Sequence[UUID]
-    ) -> tuple[UUID, ...]:
+    def _resolve_test_ids(self, hospital_id: UUID, test_ids: Sequence[UUID]) -> tuple[UUID, ...]:
         resolved: list[UUID] = []
         seen: set[UUID] = set()
         for test_id in test_ids:
@@ -481,9 +491,7 @@ class LabCatalogueService(AuditedService):
         self._repo.add_reference_range(window)
         return window
 
-    def _apply_import(
-        self, actor: ActingUser, payload: list[dict[str, Any]]
-    ) -> dict[str, int]:
+    def _apply_import(self, actor: ActingUser, payload: list[dict[str, Any]]) -> dict[str, int]:
         test_by_code: dict[str, UUID] = {}
         parameter_by_code: dict[tuple[UUID, str], UUID] = {}
         applied = {"tests": 0, "parameters": 0, "ranges": 0, "profiles": 0}
@@ -531,9 +539,7 @@ class LabCatalogueService(AuditedService):
                 elif kind == "parameter":
                     test_id = resolve_test(fields)
                     data = {
-                        k: v
-                        for k, v in fields.items()
-                        if k not in {"test_code", "lab_test_id"}
+                        k: v for k, v in fields.items() if k not in {"test_code", "lab_test_id"}
                     }
                     created_param = self._add_parameter(
                         actor.hospital_id,

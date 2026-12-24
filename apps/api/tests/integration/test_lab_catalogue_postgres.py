@@ -107,6 +107,7 @@ def clean_lab_catalogue(dsn: str) -> object:
 
 # ---------------------------------------------------------------- schema -----
 
+
 @pytest.mark.integration
 def test_migration_0019_schema_contract(dsn: str) -> None:
     with psycopg.connect(dsn) as conn:
@@ -123,9 +124,16 @@ def test_migration_0019_schema_contract(dsn: str) -> None:
             )
             test_cols = {row[0] for row in cur.fetchall()}
             for col in (
-                "category", "loinc_code", "specimen_quantity", "container",
-                "preparation_instructions", "expected_tat_minutes", "service_id",
-                "created_at", "updated_at", "version",
+                "category",
+                "loinc_code",
+                "specimen_quantity",
+                "container",
+                "preparation_instructions",
+                "expected_tat_minutes",
+                "service_id",
+                "created_at",
+                "updated_at",
+                "version",
             ):
                 assert col in test_cols, f"missing lab_tests column: {col}"
 
@@ -164,14 +172,13 @@ def test_migration_0019_schema_contract(dsn: str) -> None:
             assert cur.fetchone() is not None
 
             # Department-head link on lab department
-            cur.execute(
-                "SELECT head_user_id FROM ehospital.departments WHERE code = 'LAB'"
-            )
+            cur.execute("SELECT head_user_id FROM ehospital.departments WHERE code = 'LAB'")
             row = cur.fetchone()
             assert row is not None and row[0] is not None
 
 
 # ------------------------------------------------------------- error -------
+
 
 @pytest.mark.integration
 def test_error_envelope_and_correlation(client: TestClient, dsn: str) -> None:
@@ -199,6 +206,7 @@ def test_error_envelope_and_correlation(client: TestClient, dsn: str) -> None:
 
 # ------------------------------------------------------------- tenant -------
 
+
 @pytest.mark.integration
 def test_tenant_scoping_hospital_isolation(client: TestClient, dsn: str) -> None:
     assert dsn
@@ -223,12 +231,8 @@ def test_tenant_scoping_hospital_isolation(client: TestClient, dsn: str) -> None
     assert any(t["id"] == test_id for t in listed.json())
 
     # The test belongs to the demo hospital (hospital_id matches seed)
-    hospital_id = scalar(
-        dsn, "SELECT hospital_id FROM ehospital.hospitals WHERE code = 'DEMO'"
-    )
-    cur_sql = (
-        "SELECT hospital_id FROM ehospital.lab_tests WHERE lab_test_id = %s"
-    )
+    hospital_id = scalar(dsn, "SELECT hospital_id FROM ehospital.hospitals WHERE code = 'DEMO'")
+    cur_sql = "SELECT hospital_id FROM ehospital.lab_tests WHERE lab_test_id = %s"
     with psycopg.connect(dsn) as conn:
         with conn.cursor() as cur:
             cur.execute(cur_sql, (test_id,))
@@ -236,6 +240,7 @@ def test_tenant_scoping_hospital_isolation(client: TestClient, dsn: str) -> None
 
 
 # ------------------------------------------------------------- RBAC ---------
+
 
 @pytest.mark.integration
 def test_rbac_denial_and_audit(client: TestClient, dsn: str) -> None:
@@ -296,6 +301,7 @@ def test_rbac_denial_and_audit(client: TestClient, dsn: str) -> None:
 
 
 # ------------------------------------------------------------- CRUD ----------
+
 
 @pytest.mark.integration
 def test_create_update_deactivate_lab_test(client: TestClient, dsn: str) -> None:
@@ -361,6 +367,7 @@ def test_create_update_deactivate_lab_test(client: TestClient, dsn: str) -> None
 
 # ------------------------------------------------------------- profiles ------
 
+
 @pytest.mark.integration
 def test_lab_profile_and_parameter(client: TestClient, dsn: str) -> None:
     assert dsn
@@ -425,14 +432,13 @@ def test_lab_profile_and_parameter(client: TestClient, dsn: str) -> None:
     param_id = param["id"]
 
     # List parameters
-    listed = client.get(
-        f"/api/v1/lab/parameters?lab_test_id={test_id}", headers=admin
-    )
+    listed = client.get(f"/api/v1/lab/parameters?lab_test_id={test_id}", headers=admin)
     assert listed.status_code == 200
     assert any(p["id"] == param_id for p in listed.json())
 
 
 # ------------------------------------------------------------- ranges -------
+
 
 @pytest.mark.integration
 def test_effective_dated_reference_ranges_and_prior_band_closing(
@@ -550,10 +556,11 @@ def test_effective_dated_reference_ranges_and_prior_band_closing(
 
 # ------------------------------------------------------------- imports ------
 
+
 @pytest.mark.integration
 def test_staged_import_approval_separation_of_duties(client: TestClient, dsn: str) -> None:
     assert dsn
-    admin = login(client, "demo.admin")   # can stage AND approve
+    admin = login(client, "demo.admin")  # can stage AND approve
     doctor = login(client, "demo.doctor")  # can read only
 
     department_id = scalar(
@@ -703,6 +710,7 @@ def test_atomic_apply_reject_import(client: TestClient, dsn: str) -> None:
 
 # -------------------------------------------------------------- LOINC --------
 
+
 @pytest.mark.integration
 def test_loinc_validation(client: TestClient, dsn: str) -> None:
     assert dsn
@@ -737,6 +745,7 @@ def test_loinc_validation(client: TestClient, dsn: str) -> None:
 
 
 # ------------------------------------------------------------- catalogue -----
+
 
 @pytest.mark.integration
 def test_full_catalogue_flow(client: TestClient, dsn: str) -> None:

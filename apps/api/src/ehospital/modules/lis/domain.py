@@ -106,11 +106,7 @@ def _age_band(age_min_days: int | None, age_max_days: int | None) -> tuple[int |
         raise ValueError("age_min_days must be non-negative")
     if age_max_days is not None and age_max_days < 0:
         raise ValueError("age_max_days must be non-negative")
-    if (
-        age_min_days is not None
-        and age_max_days is not None
-        and age_max_days < age_min_days
-    ):
+    if age_min_days is not None and age_max_days is not None and age_max_days < age_min_days:
         raise ValueError("age_max_days must be >= age_min_days")
     return age_min_days, age_max_days
 
@@ -204,7 +200,9 @@ class LabTest:
             changes["category"] = _enum(LabCategory, changes["category"], "category")
         for key in ("specimen_type", "specimen_quantity", "container", "preparation_instructions"):
             if key in changes:
-                changes[key] = _optional_text(changes[key], key, 2000 if key == "preparation_instructions" else 80)  # noqa: E501
+                changes[key] = _optional_text(
+                    changes[key], key, 2000 if key == "preparation_instructions" else 80
+                )  # noqa: E501
         if "loinc_code" in changes:
             changes["loinc_code"] = _loinc(changes["loinc_code"])
         if "expected_tat_minutes" in changes:
@@ -370,7 +368,11 @@ class ReferenceRange:
         _age_band(age_min_days, age_max_days)
         _check_bounds(low_value, high_value, "reference")
         _check_bounds(critical_low, critical_high, "critical")
-        normalized_sex = None if sex is None or sex.strip().upper() == "ANY" else _enum(RangeSex, sex, "sex").value  # noqa: E501
+        normalized_sex = (
+            None
+            if sex is None or sex.strip().upper() == "ANY"
+            else _enum(RangeSex, sex, "sex").value
+        )  # noqa: E501
         return cls(
             id=uuid4(),
             parameter_id=parameter_id,
