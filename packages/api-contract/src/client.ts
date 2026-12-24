@@ -30,7 +30,7 @@ export interface ApiClientConfig {
   fetchFn?: typeof fetch;
   getAccessToken?: () => string | null;
   getRefreshToken?: () => string | null;
-  onTokens?: (tokens: Schemas["TokenResponse"]) => void;
+  onTokens?: (tokens: Schemas["ehospital__modules__identity__api__schemas__TokenResponse"]) => void;
   onAuthLost?: () => void;
 }
 
@@ -96,11 +96,11 @@ export class ApiClient {
     return { method: "POST", body: JSON.stringify(body) };
   }
 
-  login(body: Schemas["LoginRequest"]): Promise<Schemas["TokenResponse"]> {
+  login(body: Schemas["LoginRequest"]): Promise<Schemas["ehospital__modules__identity__api__schemas__TokenResponse"]> {
     return this.raw("/api/v1/auth/login", this.json(body));
   }
 
-  refresh(body: Schemas["RefreshRequest"]): Promise<Schemas["TokenResponse"]> {
+  refresh(body: Schemas["RefreshRequest"]): Promise<Schemas["ehospital__modules__identity__api__schemas__TokenResponse"]> {
     return this.raw("/api/v1/auth/refresh", this.json(body));
   }
 
@@ -208,5 +208,87 @@ export class ApiClient {
 
   getPatientTimeline(patientId: string): Promise<Schemas["PatientTimelineResponse"]> {
     return this.request(this.patientPath("/api/v1/patients/{patient_id}/timeline", patientId));
+  }
+
+  createOrder(
+    body: Schemas["OrderCreateRequest"],
+    idempotencyKey: string,
+  ): Promise<Schemas["OrderResponse"]> {
+    return this.request("/api/v1/orders", {
+      ...this.json(body),
+      headers: { "Idempotency-Key": idempotencyKey },
+    });
+  }
+
+  listAppointments(params: {
+    fromAt?: string;
+    toAt?: string;
+  } = {}): Promise<Schemas["AppointmentListResponse"]> {
+    const query = new URLSearchParams();
+    if (params.fromAt) query.set("from_at", params.fromAt);
+    if (params.toAt) query.set("to_at", params.toAt);
+    const suffix = query.toString() ? `?${query.toString()}` : "";
+    return this.request(`/api/v1/reception/appointments${suffix}` as ApiPath);
+  }
+
+  createAppointment(
+    body: Schemas["AppointmentCreateRequest"],
+  ): Promise<Schemas["AppointmentResponse"]> {
+    return this.request("/api/v1/reception/appointments", this.json(body));
+  }
+
+  cancelAppointment(
+    appointmentId: string,
+    body: Schemas["AppointmentActionRequest"],
+  ): Promise<Schemas["AppointmentResponse"]> {
+    return this.request(
+      `/api/v1/reception/appointments/${encodeURIComponent(appointmentId)}/cancel` as ApiPath,
+      this.json(body),
+    );
+  }
+
+  listMedicines(params: { q?: string; status?: string; branch_id?: string }): Promise<Schemas["MedicineResponse"][]> {
+    const query = new URLSearchParams();
+    if (params.q) query.set("q", params.q);
+    if (params.status) query.set("status", params.status);
+    if (params.branch_id) query.set("branch_id", params.branch_id);
+    const suffix = query.toString() ? `?${query.toString()}` : "";
+    return this.request(`/api/v1/medicines${suffix}` as ApiPath);
+  }
+
+  /* Reception / visits — REC-04 */
+  checkInVisit(body: Schemas["VisitCreateRequest"]): Promise<Schemas["VisitResponse"]> {
+    return this.request("/api/v1/reception/visits", this.json(body));
+  }
+
+  /* Clinical / consultations — OPD-01 */
+  listConsultations(params: { visitId?: string } = {}): Promise<Schemas["ConsultationResponse"][]> {
+    const query = new URLSearchParams();
+    if (params.visitId) query.set("visit_id", params.visitId);
+    const suffix = query.toString() ? `?${query.toString()}` : "";
+    return this.request(`/api/v1/clinical/consultations${suffix}` as ApiPath);
+  }
+
+  createConsultation(body: Schemas["ConsultationCreateRequest"]): Promise<Schemas["ConsultationResponse"]> {
+    return this.request("/api/v1/clinical/consultations", this.json(body));
+  }
+
+  finalizeConsultation(consultationId: string): Promise<Schemas["ConsultationResponse"]> {
+    return this.request(
+      `/api/v1/clinical/consultations/${encodeURIComponent(consultationId)}/finalize` as ApiPath,
+      { method: "POST" },
+    );
+  }
+
+  /* Clinical / prescriptions — OPD-02 */
+  createPrescription(body: Schemas["PrescriptionCreateRequest"]): Promise<Schemas["PrescriptionResponse"]> {
+    return this.request("/api/v1/clinical/prescriptions", this.json(body));
+  }
+
+  finalizePrescription(prescriptionId: string): Promise<Schemas["PrescriptionResponse"]> {
+    return this.request(
+      `/api/v1/clinical/prescriptions/${encodeURIComponent(prescriptionId)}/finalize` as ApiPath,
+      { method: "POST" },
+    );
   }
 }
