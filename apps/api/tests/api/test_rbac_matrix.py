@@ -91,6 +91,62 @@ MATRIX: dict[tuple[str, str], tuple[str, ...]] = {
     ("POST", "/api/v1/users/{user_id}/unlock"): ("user:manage",),
     ("PUT", "/api/v1/organization/hospital/settings"): ("organization:manage",),
     ("PUT", "/api/v1/roles/{role_id}/permissions"): ("role:manage",),
+    # Phase 2 OPD routes
+    ("GET", "/api/v1/reception/appointments"): ("reception:appointment_manage",),
+    ("POST", "/api/v1/reception/appointments"): ("reception:appointment_manage",),
+    (
+        "POST",
+        "/api/v1/reception/appointments/{appointment_id}/cancel",
+    ): ("reception:appointment_manage",),
+    (
+        "POST",
+        "/api/v1/reception/appointments/{appointment_id}/no-show",
+    ): ("reception:appointment_manage",),
+    (
+        "POST",
+        "/api/v1/reception/appointments/{appointment_id}/reschedule",
+    ): ("reception:appointment_manage",),
+    ("POST", "/api/v1/reception/visits"): ("reception:visit_manage",),
+    ("GET", "/api/v1/reception/queue"): ("reception:queue_read",),
+    ("POST", "/api/v1/reception/queue/tokens"): ("reception:queue_manage",),
+    (
+        "POST",
+        "/api/v1/reception/queue/tokens/{token_id}/transition",
+    ): ("reception:queue_manage",),
+    ("GET", "/api/v1/clinical/consultations"): ("clinical:consultation_view",),
+    ("POST", "/api/v1/clinical/consultations"): ("clinical:consultation_manage",),
+    ("PATCH", "/api/v1/clinical/consultations/{consultation_id}"): (
+        "clinical:consultation_manage",
+    ),
+    (
+        "POST",
+        "/api/v1/clinical/consultations/{consultation_id}/vitals",
+    ): ("clinical:consultation_manage",),
+    (
+        "POST",
+        "/api/v1/clinical/consultations/{consultation_id}/diagnoses",
+    ): ("clinical:consultation_manage",),
+    (
+        "POST",
+        "/api/v1/clinical/consultations/{consultation_id}/finalize",
+    ): ("clinical:consultation_finalize",),
+    (
+        "POST",
+        "/api/v1/clinical/consultations/{consultation_id}/addenda",
+    ): ("clinical:consultation_addendum",),
+    ("POST", "/api/v1/clinical/prescriptions"): ("clinical:prescription_create",),
+    (
+        "POST",
+        "/api/v1/clinical/prescriptions/{prescription_id}/finalize",
+    ): ("clinical:prescription_finalize",),
+    ("GET", "/api/v1/medicines"): ("medicine:read",),
+    ("POST", "/api/v1/medicines"): ("medicine:manage",),
+    ("PATCH", "/api/v1/medicines/{medicine_id}"): ("medicine:manage",),
+    (
+        "POST",
+        "/api/v1/medicines/{medicine_id}/deactivate",
+    ): ("medicine:manage",),
+    ("POST", "/api/v1/orders"): ("order:create",),
 }
 
 PUBLIC = {
