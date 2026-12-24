@@ -148,7 +148,7 @@ export function AppRoutes(): React.JSX.Element {
         <Route
           path="consultations/:consultationId/prescriptions/new"
           element={
-            <PermissionGate permission="clinical:prescription_manage">
+            <PermissionGate permission="clinical:prescription_create">
               <PrescriptionScreen />
             </PermissionGate>
           }
