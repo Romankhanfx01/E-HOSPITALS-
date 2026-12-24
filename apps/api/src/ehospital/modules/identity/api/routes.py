@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import ipaddress
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, Request
@@ -89,7 +90,15 @@ def auth_error(exc: AuthenticationError) -> AppError:
 
 def _client_ip(request: Request) -> str | None:
     # Starlette resolves X-Forwarded-For when uvicorn runs with proxy headers.
-    return request.client.host if request.client else None
+    host = request.client.host if request.client else None
+    if host is None:
+        return None
+    try:
+        ipaddress.ip_address(host)
+    except ValueError:
+        # Non-IP host (e.g. TestClient's "testclient"); do not cast to inet.
+        return None
+    return host
 
 
 def _user_response(user: User, roles: list[str] | None = None) -> UserResponse:
