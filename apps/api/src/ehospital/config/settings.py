@@ -38,6 +38,10 @@ class Settings(BaseSettings):
     # with a 12-hour absolute session lifetime.
     session_idle_timeout_minutes: int = Field(default=30, ge=10, le=60)
     session_absolute_hours: int = Field(default=12, ge=1, le=24)
+    # Order composer modality flags (Phase 2.6). Enabled by default for the
+    # synthetic OPD build; operators can disable either modality explicitly.
+    order_lab_enabled: bool = True
+    order_radiology_enabled: bool = True
 
     @model_validator(mode="after")
     def require_production_secrets(self) -> Settings:
