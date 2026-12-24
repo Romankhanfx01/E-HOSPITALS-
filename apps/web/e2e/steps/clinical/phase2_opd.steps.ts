@@ -9,7 +9,6 @@ import { createBdd } from "playwright-bdd";
 
 const { Given, When, Then } = createBdd();
 
-const VALID_PATIENT_ID = "aaaaaaaa-0000-4000-8000-000000000001";
 const INVALID_PATIENT_ID = "not-a-uuid";
 const VALID_VISIT_ID = "bbbbbbbb-0000-4000-8000-000000000001";
 const INVALID_CONSULTATION_ID = "not-a-uuid";
