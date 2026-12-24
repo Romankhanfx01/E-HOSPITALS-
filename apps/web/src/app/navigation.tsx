@@ -1,4 +1,4 @@
-import { Building2, LayoutDashboard, Search, ShieldCheck } from "lucide-react";
+import { Building2, CalendarDays, ClipboardList, LayoutDashboard, Search, ShieldCheck, Pill, User, Stethoscope, FileText } from "lucide-react";
 import type { ReactNode } from "react";
 
 /** Navigation is config, not business logic: permissions come from /auth/me. */
@@ -18,6 +18,48 @@ export const NAV_ITEMS: readonly NavItem[] = [
     to: "/patients",
     icon: <Search size={18} />,
     permission: "patient:read",
+  },
+  {
+    id: "MED-01",
+    label: "Medicine catalogue",
+    to: "/medicines",
+    icon: <Pill size={18} />,
+    permission: "medicine:read",
+  },
+  {
+    id: "REC-03",
+    label: "Appointment calendar",
+    to: "/appointments",
+    icon: <CalendarDays size={18} />,
+    permission: "reception:appointment_manage",
+  },
+  {
+    id: "REC-04",
+    label: "Visit check-in",
+    to: "/visits/new",
+    icon: <User size={18} />,
+    permission: "reception:visit_manage",
+  },
+  {
+    id: "ORD-01",
+    label: "Order composer",
+    to: "/orders/new",
+    icon: <ClipboardList size={18} />,
+    permission: "order:create",
+  },
+  {
+    id: "OPD-01",
+    label: "Consultation",
+    to: "/consultations/new",
+    icon: <Stethoscope size={18} />,
+    permission: "clinical:consultation_manage",
+  },
+  {
+    id: "OPD-02",
+    label: "Prescription",
+    to: "/consultations/:consultationId/prescriptions/new",
+    icon: <FileText size={18} />,
+    permission: "clinical:prescription_manage",
   },
   {
     id: "ADM-01",
