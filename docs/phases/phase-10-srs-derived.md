@@ -1,6 +1,6 @@
 # Phase 10 (proposed) — SRS-derived remaining scope
 
-**Status:** PROPOSED — NOT AUTHORIZED. This document creates no phase and starts no work. It is a reference map derived from the SRS catalog. `EHP-PHASE-001` is unchanged, and phase numbers 0–9 are not renumbered. Muhammad's acceptance, priority decisions and TBD decisions are required before any slice starts.
+**Status:** HUMAN-ACCEPTED REFERENCE MAP — 2026-12-25. Approved by Muhammad as the proposed Phase 10 document and 10.1–10.6 order, as a reference map only. This creates no phase and starts no work; it authorizes no implementation. SRS ID acceptance/priority, TBD-01–12 decisions, and named-role sign-off remain open. `EHP-PHASE-001` is unchanged, and phase numbers 0–9 are not renumbered. If the SRS is later rejected or reprioritized, this file must be updated or archived with a reason.
 
 **Source:** `docs/source/ehospital-features-srs-requirement-list.md` — EHC-SRS-001 v0.1, dated 24 Dec 2026. It captures features of eHospital.com.pk, a separate product by Megasoft IT Solutions, Islamabad. It is not an approved SRS for this project and does not authorize implementation.
 
@@ -132,6 +132,6 @@ Each sub-phase would follow the EHP-PHASE-001 universal Definition of Done and i
 
 ## 9. Next actions
 
-- **Human:** review the SRS and this map; decide acceptance/priority/Phase 10; resolve TBDs; sign off with name and date.
+- **Human (2026-12-25):** approved the proposed Phase 10 document and 10.1–10.6 order as a reference map. Still required: accept/reprioritize the 76 SRS IDs; resolve or explicitly defer TBD-01–12; clarify the numbering collision with the EHP plan; record named-role sign-off with dates. No implementation follows until those are recorded.
 - **AI (only after explicit approval):** expand accepted IDs into a full SRS section with acceptance criteria; slice into sub-phases; add the `FR-` mapping; update status and traceability. No merge or implementation without the stated approval.
 - **Separate, not part of this document:** PR #8 (Phase 3 closure docs) is awaiting the human merge; Phase 2/3 independent QA, Clinical UAT and named sign-off remain outstanding.
