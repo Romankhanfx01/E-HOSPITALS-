@@ -1,12 +1,12 @@
 # Current Phase
 
-**Phase:** 1 — Foundation (SRS §5.1 / EHP-PHASE-001 §5)
-**Sub-phase:** 1.7 — Gate hardening audit
-**Exit gate:** demo + security review (RBAC matrix green, branch isolation green, no Critical/High findings)
-**Status:** **PENDING / NOT CLOSED** — backend/PostgreSQL evidence, patient-search performance, the complete browser journey, static/security/dependency gates, and per-file Git commits are green; named domain-owner approvals and human demo/security sign-off remain unresolved.
-**Evidence:** `docs/phases/phase-1-status.md`, `docs/security/phase-1-rbac-matrix.md`, `docs/qa/phase-1-test-report.md`
+**Phase:** 2 — OPD (SRS §5.1 / EHP-PHASE-001 §6)
+**Sub-phase:** 2.1–2.6 — OPD vertical slices
+**Exit gate:** partial Clinical UAT
+**Status:** **IN PROGRESS** — OPD slices are implemented; live PostgreSQL and browser/axe gates pass. Release remains blocked pending independent QA, partial Clinical UAT, and named human sign-off.
+**Evidence:** `docs/phases/phase-1-status.md`, `docs/approvals/phase-1-approvals.md`, `docs/phases/phase-2-status.md`, `docs/adr/008-opd-registration-expiry-policy.md`, `docs/adr/009-opd-queue-policy.md`, `docs/adr/010-opd-interaction-provider.md`
 
-Phase 2 remains paused. Its ADRs and status document are planning artifacts only and do not authorize implementation.
+Phase 2 is limited to the OPD scope in EHP-PHASE-001 §6. Implemented vertical slices are schedules/appointments, visits/queue, consultation, medicine catalogue, prescriptions/safety, and order composer. Evidence and gate status are tracked in `docs/phases/phase-2-status.md` and `docs/qa/phase-2-test-report.md`.
 
 ## Completed
 
