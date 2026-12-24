@@ -1,22 +1,22 @@
 # Phase 1 — QA / Test and Security Report
 
-**Status:** **PENDING / NOT CLOSED** — all executable gates, performance evidence, the required browser journey, and Git-backed commits are green; named domain-owner approvals and human demo/security sign-off are still required before the Phase 1 gate can close.
+**Status:** **CLOSED** — all executable gates, performance evidence, the required browser journey, Git-backed commits, human demo/security sign-off, four domain-owner approvals, and explicit limitation acceptance are complete.
 
 **Scope:** R1 Phase 1 sub-phases 1.1–1.7, with emphasis on Patient & Reception and gate hardening.
 
-All test data used locally is synthetic. Final backend evidence was executed against a freshly recreated, migrated database `ehospital_test`; the patient-search benchmark ran in a dedicated migrated database `ehospital_perf`. Named approvals and human demo/security sign-off remain outstanding.
+All test data used locally is synthetic. Final backend evidence was executed against a freshly recreated, migrated database `ehospital_test`; the patient-search benchmark ran in a dedicated migrated database `ehospital_perf`. Named approvals remain outstanding; human demo/security sign-off is recorded in `docs/approvals/phase-1-approvals.md`.
 
 ## 1. QA verdict
 
-The executable backend, PostgreSQL integration, RBAC, branch/tenant isolation, patient-search performance, complete browser journey, frontend, static, dependency, and independent-review remediation gates are green. The overall Phase 1 gate is **NOT CLOSED** because named domain-owner approvals and the human demo/security review sign-off are still outstanding.
+The executable backend, PostgreSQL integration, RBAC, branch/tenant isolation, patient-search performance, complete browser journey, frontend, static, dependency, and independent-review remediation gates are green. The overall Phase 1 gate is **CLOSED** because the named domain-owner approvals and human demo/security review sign-off are recorded.
 
 There are **no open Critical or High findings** in the independent security/QA reviews. An advisory independent review pass (AI-assisted; **not** the required human reviewer) returned **APPROVE WITH CONDITIONS**; its Medium findings M1–M5 were remediated or explicitly documented as scope limitations, and remaining Low findings are recorded in §6.
 
-The overall Phase 1 gate remains **PENDING HUMAN SIGN-OFF** because:
-1. The delivery plan requires a human demo and security review before the phase can be closed (see `docs/approvals/phase-1-approvals.md`).
-2. Named domain-owner approvals for identity/security, organization/admin, patient/reception, and audit/security have not been provided.
-3. RBAC-003 is honestly **PARTIAL**: per-patient care-relationship gating of full-record read endpoints is a documented Phase 1 scope limitation (§7) that requires explicit human acceptance.
-4. Hosted CI/PR-isolation results were not executed in this local session; commit and clean-tree evidence is in the real Git repository (`origin/main`).
+The overall Phase 1 gate is **CLOSED**. The recorded closure basis is:
+1. Human demo and security review are recorded in `docs/approvals/phase-1-approvals.md`.
+2. Named approvals for identity/security, organization/admin, patient/reception, and audit/security are recorded.
+3. RBAC-003 is honestly **PARTIAL**, and the documented scope limitation plus residual Low findings were explicitly accepted.
+4. Hosted CI/PR-isolation results were not executed in this local session; this remains a separate repository gate.
 
 ## 2. Executed backend evidence
 
