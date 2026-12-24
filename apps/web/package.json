@@ -41,7 +41,7 @@
     "@vitest/coverage-v8": "4.1.12",
     "eslint": "^9.17.0",
     "eslint-plugin-jsx-a11y": "^6.10.0",
-    "jsdom": "^25.0.0",
+    "jsdom": "^31.3.0",
     "openapi-typescript": "7.13.0",
     "playwright-bdd": "^8.0.0",
     "prettier": "^3.4.0",
