@@ -87,6 +87,13 @@ class CreateLabParameter:
     data_type: str = "NUMERIC"
     unit: str | None = None
     decimal_precision: int | None = None
+    delta_check_pct: float | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class UpdateLabParameter:
+    parameter_id: UUID
+    delta_check_pct: float | None
 
 
 @dataclass(frozen=True, slots=True)
@@ -290,6 +297,22 @@ class LabCatalogueService(AuditedService):
             after=self._parameter_dict(parameter),
         )
         return parameter
+
+    def update_parameter(self, cmd: UpdateLabParameter, actor: ActingUser) -> LabParameter:
+        """Change a parameter's delta-check threshold, creating a new version (LAB-004)."""
+        self.require(actor, "lab:catalogue_manage")
+        existing = self._must_parameter(actor.hospital_id, cmd.parameter_id)
+        updated = LabParameter.with_delta_check(existing, cmd.delta_check_pct)
+        self._repo.update_parameter(updated)
+        self.audit(
+            actor,
+            "lab:parameter_update",
+            "lab_parameters",
+            updated.id,
+            before=self._parameter_dict(existing),
+            after=self._parameter_dict(updated),
+        )
+        return updated
 
     def create_reference_range(
         self, cmd: CreateReferenceRange, actor: ActingUser
@@ -613,6 +636,7 @@ class LabCatalogueService(AuditedService):
             "data_type": parameter.data_type.value,
             "unit": parameter.unit,
             "decimal_precision": parameter.decimal_precision,
+            "delta_check_pct": parameter.delta_check_pct,
         }
 
     @staticmethod
