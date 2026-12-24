@@ -449,6 +449,24 @@ class PgLabCatalogueRepository(LabCatalogueRepository):
         ).all()
         return [self._to_parameter(r) for r in rows]
 
+    def update_parameter(self, parameter: LabParameter) -> None:
+        try:
+            self._session.execute(
+                text(
+                    "UPDATE ehospital.lab_parameters "
+                    "SET delta_check_pct = :delta, version = :version, updated_at = :updated_at "
+                    "WHERE parameter_id = :id"
+                ),
+                {
+                    "delta": parameter.delta_check_pct,
+                    "version": parameter.version,
+                    "updated_at": parameter.updated_at,
+                    "id": parameter.id,
+                },
+            )
+        except IntegrityError as exc:
+            raise ConflictError("Parameter code already exists for this lab test") from exc
+
     def add_parameter(self, parameter: LabParameter) -> None:
         try:
             self._session.execute(
