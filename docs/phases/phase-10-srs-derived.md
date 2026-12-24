@@ -1,10 +1,10 @@
-# Phase 10 (proposed) — SRS-derived remaining scope
+# Phase 10 (confirmed) — SRS-derived remaining scope
 
-**Status:** HUMAN-ACCEPTED REFERENCE MAP — 2026-12-25. Approved by Muhammad as the proposed Phase 10 document and 10.1–10.6 order, as a reference map only. This creates no phase and starts no work; it authorizes no implementation. SRS ID acceptance/priority, TBD-01–12 decisions, and named-role sign-off remain open. `EHP-PHASE-001` is unchanged, and phase numbers 0–9 are not renumbered. If the SRS is later rejected or reprioritized, this file must be updated or archived with a reason.
+**Status:** HUMAN-CONFIRMED — 2026-12-25 (chat; PR #9 merged as commit `79f153e`). Muhammad confirmed the proposed Phase 10 document and the 10.1–10.6 order as a reference/phase plan only. This creates no phase and starts no work; it authorizes no implementation. SRS ID acceptance/priority, TBD-01–12 decisions, and named-role sign-off remain open. `EHP-PHASE-001` is unchanged, and phase numbers 0–9 are not renumbered. If the SRS is later rejected or reprioritized, this file must be updated or archived with a reason.
 
 **Source:** `docs/source/ehospital-features-srs-requirement-list.md` — EHC-SRS-001 v0.1, dated 24 Dec 2026. It captures features of eHospital.com.pk, a separate product by Megasoft IT Solutions, Islamabad. It is not an approved SRS for this project and does not authorize implementation.
 
-**Position in the phase sequence:** last. Proposed as Phase 10, after Phase 9 (Phase 2 scope, which needs separate approval). If Muhammad rejects the proposal, this file remains a reference map and no Phase 10 exists.
+**Position in the phase sequence:** last. Confirmed as Phase 10 on 2026-12-25, after Phase 9 (Phase 2 scope, which needs separate approval). It remains a reference/phase plan; confirmation does not authorize implementation, and the SRS ID/TBD decisions below are still required before any slice.
 
 ## 1. Purpose and authority
 
@@ -28,10 +28,11 @@
 | Phase 0 | Gate decisions recorded 18 Dec 2026; sub-phase 1.1 authorized. Formal named-role signatures still to be collected. |
 | Phase 1 | Formally closed: demo + security review, human sign-off, named domain-owner approvals and limitation acceptance recorded. |
 | Phase 2 (OPD) | In progress. All automated execution gates are green; independent QA verdict, partial Clinical UAT and named human sign-off remain outstanding. |
-| Phase 3 (Laboratory) | 3.1–3.7 engineering complete (LAB-001 through LAB-010); 3.7 merged. Automated gates are green. Independent QA, Clinical UAT and named sign-off remain outstanding. The header of `phase-3-status.md` still reads 3.1–3.6, which is stale. |
+| Phase 3 (Laboratory) | 3.1–3.7 engineering complete (LAB-001 through LAB-010); 3.7 merged. Automated gates are green. Independent QA, Clinical UAT and named sign-off remain outstanding. The `phase-3-status.md` header was updated to 3.1–3.7. |
 | Phases 4–8 | No Phase 4–8 work is recorded in the repository. |
 | Phase 9 | Phase 2 scope (portal, mobile, interfaces, multi-branch): separate approval, not started in Release 1. |
-| `docs/phases/current.md` | Stale: still says Phase 3.1 in progress. Not updated unless asked. |
+| Phase 10 | Confirmed 2026-12-25 as a reference/phase plan only (PR #9, commit `79f153e`). No implementation started; 76 SRS IDs, TBD-01–12, and named sign-off remain open. |
+| `docs/phases/current.md` | Updated 2026-12-25: Phase 3.1–3.7 engineering complete, Phase 2 in progress, Phase 10 confirmed as a reference plan only. |
 
 **Code reality (this project):**
 
@@ -69,9 +70,9 @@
 | ACC — Accounts | FR-ACC-001–005 | 5 (2/1/2) | M3, C3, D1 | Phase 6 (billing, payments, approvals, cashier shifts), Phase 7 (reports/audit), Phase 8 (migration/acceptance) | No dedicated ACC module. Doctor shares, Partners and accurate reports are claimed/TBD-gated. Proposed 10.3. |
 | RPT — Reports & HR | FR-RPT-001–004 | 4 (1/3/0) | C3, M1, D1 | Phase 7 (reports), Phase 8 (acceptance), Phase 9 (analytics) | No dedicated RPT module. HR records and salaries are not in the plan's report scope; report catalogue is TBD-10. Proposed 10.4. |
 
-## 4. Proposed Phase 10 sub-phases (not authorized)
+## 4. Confirmed Phase 10 sub-phases (implementation not authorized)
 
-Each sub-phase would follow the EHP-PHASE-001 universal Definition of Done and its own exit gate. No slice starts until its TBDs are decided and Muhammad approves the phase.
+Each sub-phase follows the EHP-PHASE-001 universal Definition of Done and its own exit gate. No slice starts until the remaining TBD decisions and SRS ID acceptance are recorded; this confirmation does not itself authorize implementation.
 
 | Proposed sub-phase | SRS IDs | Why it is in Phase 10 | Entry decisions | Exit evidence |
 |---|---|---|---|---|
@@ -103,19 +104,19 @@ Each sub-phase would follow the EHP-PHASE-001 universal Definition of Done and i
 
 **Numbering warning:** the EHP plan uses its own TBD numbers for different topics (for example plan TBD-04 lab two-person verification, TBD-05 doctor registration-expiry, TBD-06 MRN format). Do not treat SRS TBD-04/05/06 as the same items. Use the topic, not the number.
 
-## 6. What would happen only after explicit approval
+## 6. What happens after confirmation
 
-1. Muhammad reviews the SRS and this map: accept, reject or reprioritize IDs; decide Phase 10 yes/no; resolve or explicitly defer TBD-01–12.
-2. On approval, expand accepted IDs into a full SRS section with acceptance criteria, then slice them into sub-phases using the universal DoD.
+1. Phase 10 and the 10.1–10.6 order were confirmed on 2026-12-25. Remaining: accept, reject or reprioritize the 76 SRS IDs; resolve or explicitly defer TBD-01–12; clarify the numbering collision with the EHP plan; record named-role sign-off with dates.
+2. After those decisions, expand accepted IDs into a full SRS section with acceptance criteria, then slice them into sub-phases using the universal DoD.
 3. Add an `FR-` mapping to the traceability matrix only after acceptance; keep the existing project-ID rows and their caveats.
-4. Implement nothing before that approval. No AI signature, no fabricated UAT results, no fabricated approvals.
+4. Implement nothing until those decisions and named sign-off are recorded. No AI signature, no fabricated UAT results, no fabricated approvals.
 
 **Definition of Done for any 10.x slice:** migration applied and reversible/forward-fixable; domain and application tests; RBAC, hospital/branch scope and audit negative tests; OpenAPI and frontend client regenerated and compiling; UI loading/empty/error/permission states and keyboard/accessibility checks; lint, types, architecture rules and security scans clean; module README updated; phase status updated with evidence; traceability row added. No TODO without an ADR or open-question entry.
 
 ## 7. Decisions required from Muhammad
 
 1. Accept, reject or reprioritize the 76 SRS IDs — or confirm the SRS is reference-only for this project.
-2. Approve, modify or reject the proposed Phase 10 and its 10.1–10.6 order.
+2. Phase 10 and its 10.1–10.6 order were confirmed on 2026-12-25; confirm the accepted SRS ID list and the TBD-01–12 decisions or explicit deferrals.
 3. Resolve or explicitly defer SRS TBD-01–12; clarify the numbering collision with the EHP plan.
 4. Confirm how IPD, AES, ACC and RPT gaps map to this project's own SRS/EHP plan, especially where the plan has no phase.
 5. Decide integrations and the no-gateway position: WhatsApp API type, SMS, payment, analyser, PACS/DICOM, HL7/FHIR.
@@ -124,7 +125,7 @@ Each sub-phase would follow the EHP-PHASE-001 universal Definition of Done and i
 
 ## 8. Evidence and limitations of this document
 
-- This document is derived from a draft catalog (EHC-SRS-001 v0.1) of a separate product. It is not a new SRS baseline and not an approved scope.
+- This document is derived from a draft catalog (EHC-SRS-001 v0.1) of a separate product. It is now a confirmed reference/phase plan on `main` (commit `79f153e`, PR #9), not a new SRS baseline and not an approved implementation scope. Confirmation covers the phase plan and sub-phase order only; it does not approve the SRS, authorize code, or replace human sign-off.
 - It does not claim that any SRS requirement is implemented in this project. It records current project reality and gaps only.
 - It does not invent UAT results, signatures, dates or decisions. The Phase 3 approvals file remains an unsigned template.
 - It does not modify `EHP-PHASE-001`, the traceability matrix, or any implementation.
