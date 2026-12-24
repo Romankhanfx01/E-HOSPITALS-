@@ -1,6 +1,31 @@
 {
   "components": {
     "schemas": {
+      "AcknowledgeBody": {
+        "properties": {
+          "acknowledged_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Acknowledged Note"
+          },
+          "version": {
+            "minimum": 1.0,
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version"
+        ],
+        "title": "AcknowledgeBody",
+        "type": "object"
+      },
       "AddendumCreateRequest": {
         "properties": {
           "reason": {
@@ -1990,6 +2015,172 @@
           "settings"
         ],
         "title": "HospitalSettingsUpdateRequest",
+        "type": "object"
+      },
+      "LabCriticalValueOut": {
+        "properties": {
+          "acknowledged_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Acknowledged At"
+          },
+          "acknowledged_by": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Acknowledged By"
+          },
+          "acknowledged_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Acknowledged Note"
+          },
+          "branch_id": {
+            "format": "uuid",
+            "title": "Branch Id",
+            "type": "string"
+          },
+          "critical_value_id": {
+            "format": "uuid",
+            "title": "Critical Value Id",
+            "type": "string"
+          },
+          "hospital_id": {
+            "format": "uuid",
+            "title": "Hospital Id",
+            "type": "string"
+          },
+          "lab_order_item_id": {
+            "format": "uuid",
+            "title": "Lab Order Item Id",
+            "type": "string"
+          },
+          "lab_result_id": {
+            "format": "uuid",
+            "title": "Lab Result Id",
+            "type": "string"
+          },
+          "parameter_id": {
+            "format": "uuid",
+            "title": "Parameter Id",
+            "type": "string"
+          },
+          "resolved_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolved At"
+          },
+          "resolved_by": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolved By"
+          },
+          "resolved_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolved Note"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit"
+          },
+          "value_numeric": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value Numeric"
+          },
+          "value_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value Text"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "critical_value_id",
+          "lab_result_id",
+          "lab_order_item_id",
+          "hospital_id",
+          "branch_id",
+          "parameter_id",
+          "value_numeric",
+          "value_text",
+          "unit",
+          "status",
+          "acknowledged_by",
+          "acknowledged_at",
+          "acknowledged_note",
+          "resolved_by",
+          "resolved_at",
+          "resolved_note",
+          "version"
+        ],
+        "title": "LabCriticalValueOut",
         "type": "object"
       },
       "LabImportDecisionRequest": {
@@ -4883,6 +5074,31 @@
         "title": "ResetPasswordRequest",
         "type": "object"
       },
+      "ResolveBody": {
+        "properties": {
+          "resolved_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolved Note"
+          },
+          "version": {
+            "minimum": 1.0,
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version"
+        ],
+        "title": "ResolveBody",
+        "type": "object"
+      },
       "ResultItemRequest": {
         "properties": {
           "abnormal_flag": {
@@ -7290,6 +7506,291 @@
         "summary": "Finalize Prescription",
         "tags": [
           "clinical"
+        ]
+      }
+    },
+    "/api/v1/lab/critical": {
+      "post": {
+        "operationId": "create_critical_value_api_v1_lab_critical_post",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lab_result_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Lab Result Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lab_order_item_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Lab Order Item Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "parameter_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Parameter Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "value_numeric",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Value Numeric"
+            }
+          },
+          {
+            "in": "query",
+            "name": "value_text",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Value Text"
+            }
+          },
+          {
+            "in": "query",
+            "name": "unit",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Unit"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LabCriticalValueOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Critical Value",
+        "tags": [
+          "laboratory critical values"
+        ]
+      }
+    },
+    "/api/v1/lab/critical/unacknowledged": {
+      "get": {
+        "operationId": "list_unacknowledged_critical_values_api_v1_lab_critical_unacknowledged_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/LabCriticalValueOut"
+                  },
+                  "title": "Response List Unacknowledged Critical Values Api V1 Lab Critical Unacknowledged Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Unacknowledged Critical Values",
+        "tags": [
+          "laboratory critical values"
+        ]
+      }
+    },
+    "/api/v1/lab/critical/{critical_value_id}": {
+      "get": {
+        "operationId": "get_critical_value_api_v1_lab_critical__critical_value_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "critical_value_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Critical Value Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LabCriticalValueOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Critical Value",
+        "tags": [
+          "laboratory critical values"
+        ]
+      }
+    },
+    "/api/v1/lab/critical/{critical_value_id}/acknowledge": {
+      "post": {
+        "operationId": "acknowledge_critical_value_api_v1_lab_critical__critical_value_id__acknowledge_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "critical_value_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Critical Value Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AcknowledgeBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LabCriticalValueOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Acknowledge Critical Value",
+        "tags": [
+          "laboratory critical values"
+        ]
+      }
+    },
+    "/api/v1/lab/critical/{critical_value_id}/resolve": {
+      "post": {
+        "operationId": "resolve_critical_value_api_v1_lab_critical__critical_value_id__resolve_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "critical_value_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Critical Value Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResolveBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LabCriticalValueOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Resolve Critical Value",
+        "tags": [
+          "laboratory critical values"
         ]
       }
     },
