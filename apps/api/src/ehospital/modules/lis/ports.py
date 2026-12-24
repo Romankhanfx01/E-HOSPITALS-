@@ -85,6 +85,9 @@ class LabCatalogueRepository(ABC):
     def add_parameter(self, parameter: LabParameter) -> None: ...
 
     @abstractmethod
+    def update_parameter(self, parameter: LabParameter) -> None: ...
+
+    @abstractmethod
     def list_ranges(self, parameter_id: UUID) -> list[ReferenceRange]: ...
 
     @abstractmethod
