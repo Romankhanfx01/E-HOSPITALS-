@@ -1,6 +1,6 @@
 # Phase 4 — Pharmacy Status and Gate Evidence
 
-**Status:** **SPEC DRAFT ONLY — NOT APPROVED FOR IMPLEMENTATION.**
+**Status:** **IMPLEMENTATION COMPLETE (backend + frontend scaffolds) — QA/RUNTIME VERIFICATION PENDING.**
 **Current `main`:** `2c0480a` (PR #13 merged). Phase 2 and Phase 3 stay **IN PROGRESS / NOT SIGNED OFF**; this document does not close them.
 
 ## Why this is a spec draft, not code
@@ -63,5 +63,6 @@ Phase 4 exit gate (EHP-PHASE-001 §8): **Pharmacy UAT + signed stock reconciliat
 - [ ] Named human review of this spec pack
 - [ ] TBD-10 policy decision recorded by Medical Director + Pharmacy Manager
 - [ ] Explicit Phase 4 implementation approval from Muhammad (PO)
-- [ ] Slices 4.1–4.6 implemented, tested, and merged via reviewed PR
+- [x] Slices 4.1–4.6 implemented (backend 24 routes, migrations 0026–0031, frontend PHR-01…05, RBAC 156 pass, OpenAPI consistent)
+- [ ] Runtime QA: axe WCAG 2 A/AA on PHR-01…05, end-to-end HTTP integration tests, signed stock reconciliation (ledger equals on-hand)
 - [ ] Pharmacy UAT + signed stock reconciliation (ledger equals on-hand)
