@@ -177,3 +177,180 @@ class PostgresBillingRepository:
         if row is None:
             raise ValueError("version conflict or already deleted")
         return dict(row)
+
+
+    def create_invoice(
+        self,
+        *,
+        hospital_id: UUID,
+        branch_id: UUID,
+        patient_id: UUID | None,
+        invoice_type: str,
+        currency: str,
+        created_by: UUID,
+    ) -> dict[str, Any]:
+        row = self._s.execute(
+            text(
+                """
+                INSERT INTO ehospital.invoices
+                  (hospital_id, branch_id, patient_id, invoice_type, currency, created_by, updated_by)
+                VALUES (:h, :b, :p, :t, :c, :cb, :cb)
+                RETURNING invoice_id, hospital_id, branch_id, patient_id, invoice_type, status,
+                          total_minor, discount_minor, tax_minor, amount_paid_minor, currency,
+                          version, created_by, created_at, updated_at
+                """
+            ),
+            {"h": hospital_id, "b": branch_id, "p": patient_id, "t": invoice_type, "c": currency, "cb": created_by},
+        ).mappings().first()
+        assert row is not None
+        return dict(row)
+
+    def add_invoice_item(
+        self,
+        *,
+        invoice_id: UUID,
+        charge_event_id: UUID | None,
+        description: str,
+        quantity: int,
+        unit_price_minor: int,
+        amount_minor: int,
+        tax_minor: int,
+    ) -> dict[str, Any]:
+        row = self._s.execute(
+            text(
+                """
+                INSERT INTO ehospital.invoice_items
+                  (invoice_id, charge_event_id, description, quantity, unit_price_minor, amount_minor, tax_minor)
+                VALUES (:inv, :ce, :d, :q, :up, :am, :tx)
+                RETURNING invoice_item_id, invoice_id, charge_event_id, description, quantity,
+                          unit_price_minor, amount_minor, tax_minor, created_at
+                """
+            ),
+            {"inv": invoice_id, "ce": charge_event_id, "d": description, "q": quantity, "up": unit_price_minor, "am": amount_minor, "tx": tax_minor},
+        ).mappings().first()
+        assert row is not None
+        self._s.execute(
+            text(
+                """
+                UPDATE ehospital.invoices
+                SET total_minor = (SELECT COALESCE(SUM(amount_minor),0) FROM ehospital.invoice_items WHERE invoice_id = :inv),
+                    tax_minor = (SELECT COALESCE(SUM(tax_minor),0) FROM ehospital.invoice_items WHERE invoice_id = :inv),
+                    updated_at = now()
+                WHERE invoice_id = :inv
+                """
+            ),
+            {"inv": invoice_id},
+        )
+        return dict(row)
+
+    def list_invoices(
+        self,
+        *,
+        hospital_id: UUID,
+        branch_id: UUID | None = None,
+        status: str | None = None,
+        offset: int = 0,
+        limit: int = 50,
+    ) -> tuple[list[dict[str, Any]], int]:
+        where = ["hospital_id = :h", "deleted_at IS NULL"]
+        params: dict[str, Any] = {"h": hospital_id, "off": offset, "lim": limit}
+        if branch_id is not None:
+            where.append("branch_id = :b")
+            params["b"] = branch_id
+        if status is not None:
+            where.append("status = :st")
+            params["st"] = status
+        w = " AND ".join(where)
+        total = self._s.execute(text(f"SELECT count(*) FROM ehospital.invoices WHERE {w}"), params).scalar_one()
+        rows = self._s.execute(
+            text(f"""
+                SELECT invoice_id, hospital_id, branch_id, patient_id, invoice_type, status,
+                       total_minor, discount_minor, tax_minor, amount_paid_minor, currency,
+                       version, created_by, created_at, updated_at
+                FROM ehospital.invoices WHERE {w}
+                ORDER BY created_at DESC OFFSET :off LIMIT :lim
+            """),
+            params,
+        ).mappings().all()
+        return [dict(r) for r in rows], int(total)
+
+    def get_invoice(self, invoice_id: UUID, *, hospital_id: UUID) -> dict[str, Any] | None:
+        row = self._s.execute(
+            text(
+                """
+                SELECT invoice_id, hospital_id, branch_id, patient_id, invoice_type, status,
+                       total_minor, discount_minor, tax_minor, amount_paid_minor, currency,
+                       version, created_by, created_at, updated_at, deleted_at
+                FROM ehospital.invoices
+                WHERE invoice_id = :id AND hospital_id = :h
+                """
+            ),
+            {"id": invoice_id, "h": hospital_id},
+        ).mappings().first()
+        return dict(row) if row else None
+
+    def get_invoice_items(self, invoice_id: UUID) -> list[dict[str, Any]]:
+        rows = self._s.execute(
+            text(
+                """
+                SELECT invoice_item_id, invoice_id, charge_event_id, description, quantity,
+                       unit_price_minor, amount_minor, tax_minor, created_at
+                FROM ehospital.invoice_items WHERE invoice_id = :inv
+                ORDER BY created_at
+                """
+            ),
+            {"inv": invoice_id},
+        ).mappings().all()
+        return [dict(r) for r in rows]
+
+    def issue_invoice(
+        self,
+        invoice_id: UUID,
+        *,
+        hospital_id: UUID,
+        expected_version: int,
+        issued_by: UUID,
+    ) -> dict[str, Any]:
+        row = self._s.execute(
+            text(
+                """
+                UPDATE ehospital.invoices
+                SET status = 'ISSUED', version = version + 1, updated_at = now(), updated_by = :u
+                WHERE invoice_id = :id AND hospital_id = :h AND version = :ev
+                  AND deleted_at IS NULL AND status = 'DRAFT'
+                RETURNING invoice_id, hospital_id, branch_id, patient_id, invoice_type, status,
+                          total_minor, discount_minor, tax_minor, amount_paid_minor, currency,
+                          version, created_by, created_at, updated_at
+                """
+            ),
+            {"id": invoice_id, "h": hospital_id, "ev": expected_version, "u": issued_by},
+        ).mappings().first()
+        if row is None:
+            raise ValueError("version conflict or not draft")
+        return dict(row)
+
+    def void_invoice(
+        self,
+        invoice_id: UUID,
+        *,
+        hospital_id: UUID,
+        expected_version: int,
+        voided_by: UUID,
+    ) -> dict[str, Any]:
+        row = self._s.execute(
+            text(
+                """
+                UPDATE ehospital.invoices
+                SET status = 'VOID', deleted_at = now(), deleted_by = :u,
+                    version = version + 1, updated_at = now(), updated_by = :u
+                WHERE invoice_id = :id AND hospital_id = :h AND version = :ev AND deleted_at IS NULL
+                RETURNING invoice_id, hospital_id, branch_id, patient_id, invoice_type, status,
+                          total_minor, discount_minor, tax_minor, amount_paid_minor, currency,
+                          version, created_by, created_at, updated_at, deleted_at, deleted_by
+                """
+            ),
+            {"id": invoice_id, "h": hospital_id, "ev": expected_version, "u": voided_by},
+        ).mappings().first()
+        if row is None:
+            raise ValueError("version conflict or already deleted")
+        return dict(row)
