@@ -1,15 +1,17 @@
 # Current Phase
 
 **Phase:** 2 — OPD Vertical Slices (Phase 3 engineering complete)
-**Status:** **IN PROGRESS** — OPD vertical slices are implemented; live PostgreSQL and browser/axe gates pass. Phase 3 (LAB-001 through LAB-010, slices 3.1–3.7) engineering is complete; independent QA, partial Clinical UAT, and named human sign-off remain outstanding before Phase 3 closure.
-**Evidence:** `docs/phases/phase-1-status.md`, `docs/approvals/phase-1-approvals.md`, `docs/phases/phase-2-status.md`, `docs/phases/phase-3-status.md`, `docs/adr/008-opd-registration-expiry-policy.md`, `docs/adr/009-opd-queue-policy.md`, `docs/adr/010-opd-interaction-provider.md`
+**Status:** **IN PROGRESS** — OPD vertical slices are implemented; live PostgreSQL, CI and browser/axe gates pass (`main` at `5e01739`, PR #12 merged). Phase 3 (LAB-001 through LAB-010, slices 3.1–3.7) engineering is complete. Independent QA, partial Clinical UAT, and named human sign-off remain outstanding before Phase 2 and Phase 3 closure.
+**Evidence:** `docs/phases/phase-1-status.md`, `docs/approvals/phase-1-approvals.md`, `docs/phases/phase-2-status.md`, `docs/qa/phase-2-test-report.md`, `docs/phases/phase-3-status.md`, `docs/qa/phase-3-test-report.md`, `docs/approvals/phase-2-approvals.md`, `docs/approvals/phase-3-approvals.md`, `docs/adr/008-opd-registration-expiry-policy.md`, `docs/adr/009-opd-queue-policy.md`, `docs/adr/010-opd-interaction-provider.md`
 
 Phase 3 (Laboratory) — engineering complete, human gates pending:
 - Slices 3.1–3.7 (LAB-001 through LAB-010): migrations 0019–0025, 21 lab permissions, OpenAPI regenerated, RBAC matrix updated.
-- Full pytest suite: 560 passed, 1 skipped; RBAC matrix 132 passed; mypy --strict 217 files clean; ruff/bandit clean.
+- Latest full pytest suite at head `0025`: **561 passed, 1 skipped**; RBAC matrix 132 passed; mypy --strict 217 files clean; ruff/bandit clean. (The `560 passed, 1 skipped` figure in the Phase 3 QA report is the earlier PR #7 recorded run.)
 - Pending: independent QA final verdict; Clinical UAT UAT-01…UAT-15 with named clinician; named human sign-off in `docs/approvals/phase-3-approvals.md`.
 
-Phase 2 is limited to the OPD scope in EHP-PHASE-001 §6. Implemented vertical slices are schedules/appointments, visits/queue, consultation, medicine catalogue, prescriptions/safety, and order composer. Evidence and gate status are tracked in `docs/phases/phase-2-status.md` and `docs/qa/phase-2-test-report.md`.
+Phase 2 is limited to the OPD scope in EHP-PHASE-001 §6. Implemented vertical slices are schedules/appointments, visits/queue, consultation, medicine catalogue, prescriptions/safety, and order composer. Evidence and gate status are tracked in `docs/phases/phase-2-status.md` and `docs/qa/phase-2-test-report.md`. PR #12 (`5e01739`) fixed nullable `DoctorResponse.credential_expiry`, the synthetic seed, OpenAPI drift, and collapsed-sidebar `aria-label`; Playwright MCP live E2E **12/12 passed** and axe-core **0 violations** at 1280×720 and 1047×467; CI 3/3 SUCCESS on both PR #12 and `main`. Pending: independent QA final verdict, partial Clinical UAT (`docs/qa/phase-2-clinical-uat.md`), and named human sign-off (`docs/approvals/phase-2-approvals.md`).
+
+*Historical sub-phase sections below preserve their as-of evidence and are not rewritten to later totals.*
 
 ## Completed
 
