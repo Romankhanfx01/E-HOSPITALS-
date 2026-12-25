@@ -8,7 +8,7 @@
 - **Databases:** `ehospital` and `ehospital_test`, both at Alembic head `0025`
 - **API:** Native on `127.0.0.1:8000` with `DATABASE_URL`, `JWT_SECRET_KEY`, `SECRET_KEY`
 - **Frontend:** `pnpm dev` on `http://localhost:5173`
-- **E2E browser:** Chromium headless shell via `E2E_CHROMIUM_PATH`, real demo credentials (`demo.reception`, `demo.doctor` / `DemoPass123!`) against the live API
+- **E2E browser:** Connected Playwright MCP Chromium at 1280×720 (BDD Desktop Chrome); real demo credentials (`demo.reception`, `demo.doctor` / `DemoPass123!`) against the live API for Phase 2 OPD scenarios, and the same synthetic route fixtures as the BDD step definitions for Phase 1/auth journeys
 
 ## Executed evidence — all green
 
@@ -24,7 +24,9 @@
 | Frontend vitest | **72 passed** | `pnpm test` |
 | `git diff --check` | PASS | No whitespace/conflict markers |
 | Live browser E2E (Playwright BDD) | **7/7 Phase 2 OPD scenarios passed** | REC-03 (1), REC-04 (2), OPD-01 (2), OPD-02 (2) — all against live API with real credentials |
-| Live browser E2E re-run (after Chromium headless-shell repair) | PENDING | 12 earlier failures were an environment defect (missing `chromium_headless_shell-1208`), not application defects; re-run in progress |
+| Live browser E2E re-run (Playwright MCP, 12 scenarios) | **12/12 passed, 0 failures** | `browser_run_code` at 1280×720; AUTH-01, AUTH-04, REC-01, REC-001+REC-002, REC-002, REC-03, REC-04 (2), OPD-01 (2), OPD-02 (2) |
+| Accessibility (axe-core 4.14.1, WCAG 2 A/AA) | **0 violations** | Verified at 1280×720 across 12 scenarios and at narrow 1047×467 on `/dashboard` after `aria-label` fix in `AppShell.tsx` |
+| OpenAPI contract consistency | PASS | `uv run --project apps/api python scripts/check_openapi.py` → `OpenAPI contract is consistent.` (EXIT=0) after regenerating `packages/api-contract/openapi.json` |
 
 ### Live API probe details
 
@@ -33,11 +35,9 @@ The probe (`scripts/probe_api.py`) runs 30 read-only/negative checks against the
 1. **`GET /api/v1/organization/doctors` returned 422.** `DoctorResponse.credential_expiry` was a non-nullable `date` while the DB column is nullable. The response schema now declares `date | None`, and the deterministic seed sets `credential_expiry='2027-12-31'` on the synthetic doctor (`SYN-DOC-001`) instead of leaving it NULL. The seed now sets `credential_expiry='2027-12-31'`, and a regression test (`test_doctor_response_accepts_null_credential_expiry`) pins the nullable response schema.
 2. **`GET /api/v1/reception/appointments` returned 403 for `demo.admin`.** This was correct RBAC, not an application bug: the RBAC matrix requires `reception:appointment_manage`, which admin does not hold. The probe now uses `demo.reception` for the positive case and asserts that `demo.doctor` receives a `FORBIDDEN` envelope with `correlation_id`.
 
-### Remaining gate evidence
-
 ### Live browser E2E details
 
-All scenarios ran in Chromium headless shell against the live API with real demo user credentials:
+All Phase 2 scenarios ran in Chromium against the live API with real demo user credentials:
 
 ```
 @screen-REC-03: OPD appointment calendar — 1 passed
@@ -51,6 +51,12 @@ All scenarios ran in Chromium headless shell against the live API with real demo
   - A prescriber can open a prescription composer
   - Submitting requires valid patient and prescriber ids
 ```
+
+### Playwright MCP 12-scenario re-run (2026-12-25)
+
+The local Playwright CLI suite could not launch because its `chromium_headless_shell-1208` extraction was incomplete (an environment defect, not an application defect); per user direction the CLI install was skipped and the connected Playwright MCP was used instead. First MCP run at the default 1047×467 viewport returned 7 PASS / 5 FAIL: `AUTH-01` could not find the accessible name `Patient registry`, and axe-core flagged `link-name` on 3–4 sidebar links. Root cause: `@media (max-width: 1279px)` in `apps/web/src/shared/design/tokens.css` sets `.sidebar__link span { display: none; }`, removing the link text from the accessibility tree. Fix: added `aria-label={item.label}` to `NavLink` in `apps/web/src/app/AppShell.tsx`. Re-run at 1280×720: **12/12 PASS, 0 failures, 0 axe violations**. Narrow-viewport recheck at 1047×467 on `/dashboard`: **0 axe violations, 23 passes**, all six sidebar links exposing accessible names.
+
+Cosmetic gap noted, not blocking: `GET /favicon.ico` returns 404 (2 console entries). No live SMS/email/WhatsApp gateway is assumed; critical-value SMS/`CALL_LOG` deliveries remain `PENDING`.
 
 ## Remaining gate evidence
 
