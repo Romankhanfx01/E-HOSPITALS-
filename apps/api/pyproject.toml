@@ -64,6 +64,7 @@ select = ["E", "F", "I", "UP", "B"]
 "**/report_api.py" = ["B008"]
 "**/qc_api.py" = ["B008"]
 "**/pharmacy/api.py" = ["B008"]
+"**/radiology/api.py" = ["B008"]
 
 [tool.mypy]
 python_version = "3.12"
