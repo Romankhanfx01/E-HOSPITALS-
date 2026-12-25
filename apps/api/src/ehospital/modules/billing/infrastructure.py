@@ -736,3 +736,140 @@ class PostgresBillingRepository:
             params,
         ).mappings().all()
         return [dict(r) for r in rows]
+
+
+    def open_shift(
+        self,
+        *,
+        hospital_id: UUID,
+        branch_id: UUID,
+        cashier_id: UUID,
+        opening_float_minor: int,
+        currency: str,
+        opened_by: UUID,
+    ) -> dict[str, Any]:
+        row = self._s.execute(
+            text(
+                """
+                INSERT INTO ehospital.cashier_shifts
+                  (hospital_id, branch_id, cashier_id, opening_float_minor, currency, created_by, updated_by)
+                VALUES (:h, :b, :c, :of, :cur, :cb, :cb)
+                RETURNING shift_id, hospital_id, branch_id, cashier_id, opening_float_minor,
+                          closing_float_minor, expected_closing_minor, variance_minor, status,
+                          currency, opened_at, closed_at, version, created_at, updated_at
+                """
+            ),
+            {"h": hospital_id, "b": branch_id, "c": cashier_id, "of": opening_float_minor,
+             "cur": currency, "cb": opened_by},
+        ).mappings().first()
+        assert row is not None
+        return dict(row)
+
+    def list_shifts(
+        self,
+        *,
+        hospital_id: UUID,
+        branch_id: UUID | None = None,
+        cashier_id: UUID | None = None,
+        status: str | None = None,
+        offset: int = 0,
+        limit: int = 50,
+    ) -> tuple[list[dict[str, Any]], int]:
+        where = ["hospital_id = :h", "deleted_at IS NULL"]
+        params: dict[str, Any] = {"h": hospital_id, "off": offset, "lim": limit}
+        if branch_id is not None:
+            where.append("branch_id = :b")
+            params["b"] = branch_id
+        if cashier_id is not None:
+            where.append("cashier_id = :c")
+            params["c"] = cashier_id
+        if status is not None:
+            where.append("status = :st")
+            params["st"] = status
+        w = " AND ".join(where)
+        total = self._s.execute(
+            text(f"SELECT count(*) FROM ehospital.cashier_shifts WHERE {w}"), params
+        ).scalar_one()
+        rows = self._s.execute(
+            text(f"""
+                SELECT shift_id, hospital_id, branch_id, cashier_id, opening_float_minor,
+                       closing_float_minor, expected_closing_minor, variance_minor, status,
+                       currency, opened_at, closed_at, version, created_at, updated_at
+                FROM ehospital.cashier_shifts WHERE {w}
+                ORDER BY created_at DESC OFFSET :off LIMIT :lim
+            """),
+            params,
+        ).mappings().all()
+        return [dict(r) for r in rows], int(total)
+
+    def get_shift(self, shift_id: UUID, *, hospital_id: UUID) -> dict[str, Any] | None:
+        row = self._s.execute(
+            text(
+                """
+                SELECT shift_id, hospital_id, branch_id, cashier_id, opening_float_minor,
+                       closing_float_minor, expected_closing_minor, variance_minor, status,
+                       currency, opened_at, closed_at, version, created_at, updated_at, deleted_at
+                FROM ehospital.cashier_shifts
+                WHERE shift_id = :id AND hospital_id = :h
+                """
+            ),
+            {"id": shift_id, "h": hospital_id},
+        ).mappings().first()
+        return dict(row) if row else None
+
+    def close_shift(
+        self,
+        shift_id: UUID,
+        *,
+        hospital_id: UUID,
+        expected_version: int,
+        closing_float_minor: int | None,
+        closed_by: UUID,
+    ) -> dict[str, Any]:
+        row = self._s.execute(
+            text(
+                """
+                UPDATE ehospital.cashier_shifts
+                SET status = 'CLOSED', closing_float_minor = :cf,
+                    closed_at = now(), version = version + 1,
+                    updated_at = now(), updated_by = :cb
+                WHERE shift_id = :id AND hospital_id = :h AND version = :ev
+                  AND deleted_at IS NULL AND status = 'OPEN'
+                RETURNING shift_id, hospital_id, branch_id, cashier_id, opening_float_minor,
+                          closing_float_minor, expected_closing_minor, variance_minor, status,
+                          currency, opened_at, closed_at, version, created_at, updated_at
+                """
+            ),
+            {"id": shift_id, "h": hospital_id, "ev": expected_version,
+             "cf": closing_float_minor, "cb": closed_by},
+        ).mappings().first()
+        if row is None:
+            raise ValueError("version conflict or not open")
+        return dict(row)
+
+    def reconcile_shift(
+        self,
+        shift_id: UUID,
+        *,
+        hospital_id: UUID,
+        expected_version: int,
+        reconciled_by: UUID,
+    ) -> dict[str, Any]:
+        row = self._s.execute(
+            text(
+                """
+                UPDATE ehospital.cashier_shifts
+                SET status = 'RECONCILED', version = version + 1,
+                    updated_at = now(), updated_by = :rb
+                WHERE shift_id = :id AND hospital_id = :h AND version = :ev
+                  AND deleted_at IS NULL AND status = 'CLOSED'
+                RETURNING shift_id, hospital_id, branch_id, cashier_id, opening_float_minor,
+                          closing_float_minor, expected_closing_minor, variance_minor, status,
+                          currency, opened_at, closed_at, version, created_at, updated_at
+                """
+            ),
+            {"id": shift_id, "h": hospital_id, "ev": expected_version, "rb": reconciled_by},
+        ).mappings().first()
+        if row is None:
+            raise ValueError("version conflict or not closed")
+        return dict(row)
