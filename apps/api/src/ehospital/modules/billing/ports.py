@@ -52,3 +52,59 @@ class BillingRepository(Protocol):
         expected_version: int,
         deleted_by: UUID,
     ) -> dict[str, Any]: ...
+
+class InvoiceRepository(Protocol):
+    def create_invoice(
+        self,
+        *,
+        hospital_id: UUID,
+        branch_id: UUID,
+        patient_id: UUID | None,
+        invoice_type: str,
+        currency: str,
+        created_by: UUID,
+    ) -> dict[str, Any]: ...
+
+    def add_invoice_item(
+        self,
+        *,
+        invoice_id: UUID,
+        charge_event_id: UUID | None,
+        description: str,
+        quantity: int,
+        unit_price_minor: int,
+        amount_minor: int,
+        tax_minor: int,
+    ) -> dict[str, Any]: ...
+
+    def list_invoices(
+        self,
+        *,
+        hospital_id: UUID,
+        branch_id: UUID | None = None,
+        status: str | None = None,
+        offset: int = 0,
+        limit: int = 50,
+    ) -> tuple[list[dict[str, Any]], int]: ...
+
+    def get_invoice(self, invoice_id: UUID, *, hospital_id: UUID) -> dict[str, Any] | None: ...
+
+    def get_invoice_items(self, invoice_id: UUID) -> list[dict[str, Any]]: ...
+
+    def issue_invoice(
+        self,
+        invoice_id: UUID,
+        *,
+        hospital_id: UUID,
+        expected_version: int,
+        issued_by: UUID,
+    ) -> dict[str, Any]: ...
+
+    def void_invoice(
+        self,
+        invoice_id: UUID,
+        *,
+        hospital_id: UUID,
+        expected_version: int,
+        voided_by: UUID,
+    ) -> dict[str, Any]: ...
