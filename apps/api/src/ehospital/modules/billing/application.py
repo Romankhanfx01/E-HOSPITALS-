@@ -103,3 +103,96 @@ class BillingService:
         except ValueError as exc:
             raise AppError("BILL_VERSION_CONFLICT", str(exc), 409) from exc
         return cast(dict[str, Any], result)
+
+
+    def create_invoice(
+        self,
+        *,
+        hospital_id: UUID,
+        branch_id: UUID,
+        patient_id: UUID | None,
+        invoice_type: str = "CONSOLIDATED",
+        currency: str = "PKR",
+        actor: UUID,
+    ) -> dict[str, Any]:
+        return cast(dict[str, Any], self._repo.create_invoice(
+            hospital_id=hospital_id,
+            branch_id=branch_id,
+            patient_id=patient_id,
+            invoice_type=invoice_type,
+            currency=currency,
+            created_by=actor,
+        ))
+
+    def add_invoice_item(
+        self,
+        *,
+        invoice_id: UUID,
+        charge_event_id: UUID | None = None,
+        description: str,
+        quantity: int = 1,
+        unit_price_minor: int = 0,
+        amount_minor: int = 0,
+        tax_minor: int = 0,
+    ) -> dict[str, Any]:
+        return cast(dict[str, Any], self._repo.add_invoice_item(
+            invoice_id=invoice_id,
+            charge_event_id=charge_event_id,
+            description=description,
+            quantity=quantity,
+            unit_price_minor=unit_price_minor,
+            amount_minor=amount_minor,
+            tax_minor=tax_minor,
+        ))
+
+    def list_invoices(
+        self,
+        *,
+        hospital_id: UUID,
+        branch_id: UUID | None = None,
+        status: str | None = None,
+        offset: int = 0,
+        limit: int = 50,
+    ) -> tuple[list[dict[str, Any]], int]:
+        rows, total = self._repo.list_invoices(
+            hospital_id=hospital_id, branch_id=branch_id, status=status, offset=offset, limit=limit
+        )
+        return cast(list[dict[str, Any]], rows), int(total)
+
+    def get_invoice(self, invoice_id: UUID, *, hospital_id: UUID) -> dict[str, Any] | None:
+        inv = self._repo.get_invoice(invoice_id, hospital_id=hospital_id)
+        if inv is None:
+            return None
+        items = self._repo.get_invoice_items(invoice_id)
+        inv["items"] = items
+        return cast(dict[str, Any], inv)
+
+    def issue_invoice(
+        self,
+        invoice_id: UUID,
+        *,
+        hospital_id: UUID,
+        expected_version: int,
+        actor: UUID,
+    ) -> dict[str, Any]:
+        try:
+            return cast(dict[str, Any], self._repo.issue_invoice(
+                invoice_id, hospital_id=hospital_id, expected_version=expected_version, issued_by=actor
+            ))
+        except ValueError as exc:
+            raise AppError("BILL_VERSION_CONFLICT", str(exc), 409) from exc
+
+    def void_invoice(
+        self,
+        invoice_id: UUID,
+        *,
+        hospital_id: UUID,
+        expected_version: int,
+        actor: UUID,
+    ) -> dict[str, Any]:
+        try:
+            return cast(dict[str, Any], self._repo.void_invoice(
+                invoice_id, hospital_id=hospital_id, expected_version=expected_version, voided_by=actor
+            ))
+        except ValueError as exc:
+            raise AppError("BILL_VERSION_CONFLICT", str(exc), 409) from exc
