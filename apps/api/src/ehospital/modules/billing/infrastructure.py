@@ -547,3 +547,192 @@ class PostgresBillingRepository:
         if row is None:
             raise ValueError("version conflict or insufficient balance")
         return dict(row)
+
+
+    def create_approval_request(
+        self,
+        *,
+        hospital_id: UUID,
+        branch_id: UUID,
+        request_type: str,
+        entity_type: str,
+        entity_id: UUID | None,
+        requested_amount_minor: int | None,
+        reason: str | None,
+        requested_by: UUID,
+    ) -> dict[str, Any]:
+        row = self._s.execute(
+            text(
+                """
+                INSERT INTO ehospital.approval_requests
+                  (hospital_id, branch_id, request_type, entity_type, entity_id,
+                   requested_amount_minor, reason, requested_by, status, version)
+                VALUES (:h, :b, :rt, :et, :eid, :ram, :rsn, :rb, 'PENDING', 1)
+                RETURNING approval_request_id, hospital_id, branch_id, request_type, entity_type,
+                          entity_id, requested_amount_minor, status, requested_by, approved_by,
+                          rejected_by, reason, decision_note, version, created_at, updated_at
+                """
+            ),
+            {"h": hospital_id, "b": branch_id, "rt": request_type, "et": entity_type, "eid": entity_id,
+             "ram": requested_amount_minor, "rsn": reason, "rb": requested_by},
+        ).mappings().first()
+        assert row is not None
+        return dict(row)
+
+    def list_approval_requests(
+        self,
+        *,
+        hospital_id: UUID,
+        branch_id: UUID | None = None,
+        status: str | None = None,
+        offset: int = 0,
+        limit: int = 50,
+    ) -> tuple[list[dict[str, Any]], int]:
+        where = ["hospital_id = :h", "deleted_at IS NULL"]
+        params: dict[str, Any] = {"h": hospital_id, "off": offset, "lim": limit}
+        if branch_id is not None:
+            where.append("branch_id = :b")
+            params["b"] = branch_id
+        if status is not None:
+            where.append("status = :st")
+            params["st"] = status
+        w = " AND ".join(where)
+        total = self._s.execute(
+            text(f"SELECT count(*) FROM ehospital.approval_requests WHERE {w}"), params
+        ).scalar_one()
+        rows = self._s.execute(
+            text(f"""
+                SELECT approval_request_id, hospital_id, branch_id, request_type, entity_type,
+                       entity_id, requested_amount_minor, status, requested_by, approved_by,
+                       rejected_by, reason, decision_note, version, created_at, updated_at, decided_at
+                FROM ehospital.approval_requests WHERE {w}
+                ORDER BY created_at DESC OFFSET :off LIMIT :lim
+            """),
+            params,
+        ).mappings().all()
+        return [dict(r) for r in rows], int(total)
+
+    def get_approval_request(self, approval_request_id: UUID, *, hospital_id: UUID) -> dict[str, Any] | None:
+        row = self._s.execute(
+            text(
+                """
+                SELECT approval_request_id, hospital_id, branch_id, request_type, entity_type,
+                       entity_id, requested_amount_minor, status, requested_by, approved_by,
+                       rejected_by, reason, decision_note, version, created_at, updated_at, decided_at,
+                       deleted_at
+                FROM ehospital.approval_requests
+                WHERE approval_request_id = :id AND hospital_id = :h
+                """
+            ),
+            {"id": approval_request_id, "h": hospital_id},
+        ).mappings().first()
+        return dict(row) if row else None
+
+    def approve_approval_request(
+        self,
+        approval_request_id: UUID,
+        *,
+        hospital_id: UUID,
+        expected_version: int,
+        decided_by: UUID,
+        decision_note: str | None,
+    ) -> dict[str, Any]:
+        row = self._s.execute(
+            text(
+                """
+                UPDATE ehospital.approval_requests
+                SET status = 'APPROVED', approved_by = :db, decision_note = :dn,
+                    decided_at = now(), version = version + 1, updated_at = now(), updated_by = :db
+                WHERE approval_request_id = :id AND hospital_id = :h AND version = :ev
+                  AND deleted_at IS NULL AND status = 'PENDING'
+                RETURNING approval_request_id, hospital_id, branch_id, request_type, entity_type,
+                          entity_id, requested_amount_minor, status, requested_by, approved_by,
+                          rejected_by, reason, decision_note, version, created_at, updated_at, decided_at
+                """
+            ),
+            {"id": approval_request_id, "h": hospital_id, "ev": expected_version,
+             "db": decided_by, "dn": decision_note},
+        ).mappings().first()
+        if row is None:
+            raise ValueError("version conflict or not pending")
+        return dict(row)
+
+    def reject_approval_request(
+        self,
+        approval_request_id: UUID,
+        *,
+        hospital_id: UUID,
+        expected_version: int,
+        decided_by: UUID,
+        decision_note: str | None,
+    ) -> dict[str, Any]:
+        row = self._s.execute(
+            text(
+                """
+                UPDATE ehospital.approval_requests
+                SET status = 'REJECTED', rejected_by = :db, decision_note = :dn,
+                    decided_at = now(), version = version + 1, updated_at = now(), updated_by = :db
+                WHERE approval_request_id = :id AND hospital_id = :h AND version = :ev
+                  AND deleted_at IS NULL AND status = 'PENDING'
+                RETURNING approval_request_id, hospital_id, branch_id, request_type, entity_type,
+                          entity_id, requested_amount_minor, status, requested_by, approved_by,
+                          rejected_by, reason, decision_note, version, created_at, updated_at, decided_at
+                """
+            ),
+            {"id": approval_request_id, "h": hospital_id, "ev": expected_version,
+             "db": decided_by, "dn": decision_note},
+        ).mappings().first()
+        if row is None:
+            raise ValueError("version conflict or not pending")
+        return dict(row)
+
+    def cancel_approval_request(
+        self,
+        approval_request_id: UUID,
+        *,
+        hospital_id: UUID,
+        expected_version: int,
+        decided_by: UUID,
+    ) -> dict[str, Any]:
+        row = self._s.execute(
+            text(
+                """
+                UPDATE ehospital.approval_requests
+                SET status = 'CANCELLED', rejected_by = :db,
+                    version = version + 1, updated_at = now(), updated_by = :db
+                WHERE approval_request_id = :id AND hospital_id = :h AND version = :ev
+                  AND deleted_at IS NULL AND status = 'PENDING'
+                RETURNING approval_request_id, hospital_id, branch_id, request_type, entity_type,
+                          entity_id, requested_amount_minor, status, requested_by, approved_by,
+                          rejected_by, reason, decision_note, version, created_at, updated_at, decided_at
+                """
+            ),
+            {"id": approval_request_id, "h": hospital_id, "ev": expected_version,
+             "db": decided_by},
+        ).mappings().first()
+        if row is None:
+            raise ValueError("version conflict or not pending")
+        return dict(row)
+
+    def list_approval_matrix(
+        self,
+        *,
+        hospital_id: UUID,
+        request_type: str | None = None,
+    ) -> list[dict[str, Any]]:
+        where = ["hospital_id = :h", "is_active = true"]
+        params: dict[str, Any] = {"h": hospital_id}
+        if request_type is not None:
+            where.append("request_type = :rt")
+            params["rt"] = request_type
+        w = " AND ".join(where)
+        rows = self._s.execute(
+            text(f"""
+                SELECT matrix_id, hospital_id, request_type, min_amount_minor, max_amount_minor,
+                       required_role, is_active, created_at, updated_at
+                FROM ehospital.approval_matrix WHERE {w}
+                ORDER BY request_type, min_amount_minor
+            """),
+            params,
+        ).mappings().all()
+        return [dict(r) for r in rows]
