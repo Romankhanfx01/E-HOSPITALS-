@@ -56,7 +56,7 @@ All Phase 2 scenarios ran in Chromium against the live API with real demo user c
 
 The local Playwright CLI suite could not launch because its `chromium_headless_shell-1208` extraction was incomplete (an environment defect, not an application defect); per user direction the CLI install was skipped and the connected Playwright MCP was used instead. First MCP run at the default 1047×467 viewport returned 7 PASS / 5 FAIL: `AUTH-01` could not find the accessible name `Patient registry`, and axe-core flagged `link-name` on 3–4 sidebar links. Root cause: `@media (max-width: 1279px)` in `apps/web/src/shared/design/tokens.css` sets `.sidebar__link span { display: none; }`, removing the link text from the accessibility tree. Fix: added `aria-label={item.label}` to `NavLink` in `apps/web/src/app/AppShell.tsx`. Re-run at 1280×720: **12/12 PASS, 0 failures, 0 axe violations**. Narrow-viewport recheck at 1047×467 on `/dashboard`: **0 axe violations, 23 passes**, all six sidebar links exposing accessible names.
 
-Cosmetic gap noted, not blocking: `GET /favicon.ico` returns 404 (2 console entries). No live SMS/email/WhatsApp gateway is assumed; critical-value SMS/`CALL_LOG` deliveries remain `PENDING`.
+Cosmetic console gap resolved: added `apps/web/public/favicon.svg` and `<link rel="icon" ...>` in `apps/web/index.html`; `/login` and `/dashboard` now show **0 console errors and 0 HTTP ≥400 responses**, and the 12-scenario MCP E2E re-run stayed **12/12 PASS**. No live SMS/email/WhatsApp gateway is assumed; critical-value SMS/`CALL_LOG` deliveries remain `PENDING`.
 
 ## Remaining gate evidence
 
