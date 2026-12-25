@@ -108,3 +108,69 @@ class InvoiceRepository(Protocol):
         expected_version: int,
         voided_by: UUID,
     ) -> dict[str, Any]: ...
+
+
+class PaymentRepository(Protocol):
+    def create_payment(
+        self,
+        *,
+        hospital_id: UUID,
+        branch_id: UUID,
+        invoice_id: UUID | None,
+        patient_id: UUID | None,
+        amount_minor: int,
+        payment_method: str,
+        payment_type: str,
+        status: str,
+        reference_no: str | None,
+        currency: str,
+        idempotency_key: str | None,
+        created_by: UUID,
+    ) -> dict[str, Any]: ...
+
+    def list_payments(
+        self,
+        *,
+        hospital_id: UUID,
+        branch_id: UUID | None = None,
+        invoice_id: UUID | None = None,
+        offset: int = 0,
+        limit: int = 50,
+    ) -> tuple[list[dict[str, Any]], int]: ...
+
+    def get_payment(self, payment_id: UUID, *, hospital_id: UUID) -> dict[str, Any] | None: ...
+
+
+class AdvanceRepository(Protocol):
+    def create_advance(
+        self,
+        *,
+        hospital_id: UUID,
+        branch_id: UUID,
+        patient_id: UUID,
+        amount_minor: int,
+        currency: str,
+        created_by: UUID,
+    ) -> dict[str, Any]: ...
+
+    def list_advances(
+        self,
+        *,
+        hospital_id: UUID,
+        branch_id: UUID | None = None,
+        patient_id: UUID | None = None,
+        offset: int = 0,
+        limit: int = 50,
+    ) -> tuple[list[dict[str, Any]], int]: ...
+
+    def get_advance(self, advance_id: UUID, *, hospital_id: UUID) -> dict[str, Any] | None: ...
+
+    def consume_advance(
+        self,
+        advance_id: UUID,
+        *,
+        hospital_id: UUID,
+        amount_minor: int,
+        expected_version: int,
+        consumed_by: UUID,
+    ) -> dict[str, Any]: ...
