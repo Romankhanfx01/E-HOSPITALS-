@@ -248,3 +248,150 @@ def void_invoice(
         expected_version=body.expected_version,
         actor=user.user_id,
     )
+
+
+class CreatePaymentRequest(BaseModel):
+    branch_id: UUID | None = None
+    invoice_id: UUID | None = None
+    patient_id: UUID | None = None
+    amount_minor: int = Field(ge=1)
+    payment_method: str = Field(default="CASH", pattern="^(CASH|CARD|BANK_TRANSFER|ADVANCE|REFUND)$")
+    payment_type: str = Field(default="PAYMENT", pattern="^(PAYMENT|ADVANCE|REFUND)$")
+    status: str = Field(default="COMPLETED", pattern="^(PENDING|COMPLETED|FAILED|REFUNDED)$")
+    reference_no: str | None = None
+    currency: str = Field(default="PKR", min_length=1, max_length=8)
+    idempotency_key: str | None = None
+
+
+class CreateAdvanceRequest(BaseModel):
+    branch_id: UUID | None = None
+    patient_id: UUID
+    amount_minor: int = Field(ge=1)
+    currency: str = Field(default="PKR", min_length=1, max_length=8)
+
+
+class ConsumeAdvanceRequest(BaseModel):
+    amount_minor: int = Field(ge=1)
+    expected_version: int = Field(ge=1)
+
+
+@router.post("/payments", status_code=201)
+def create_payment(
+    body: CreatePaymentRequest,
+    db: Session = Depends(get_db),
+    user: CurrentUser = Depends(require_permissions("billing:manage")),
+) -> dict[str, Any]:
+    branch_id = body.branch_id or user.branch_id
+    return _svc(db).create_payment(
+        hospital_id=user.hospital_id,
+        branch_id=branch_id,
+        invoice_id=body.invoice_id,
+        patient_id=body.patient_id,
+        amount_minor=body.amount_minor,
+        payment_method=body.payment_method,
+        payment_type=body.payment_type,
+        status=body.status,
+        reference_no=body.reference_no,
+        currency=body.currency,
+        idempotency_key=body.idempotency_key,
+        actor=user.user_id,
+    )
+
+
+@router.get("/payments")
+def list_payments(
+    branch_id: UUID | None = None,
+    invoice_id: UUID | None = None,
+    offset: int = 0,
+    limit: int = 50,
+    db: Session = Depends(get_db),
+    user: CurrentUser = Depends(require_permissions("billing:read")),
+) -> dict[str, Any]:
+    bid = branch_id or user.branch_id
+    items, total = _svc(db).list_payments(
+        hospital_id=user.hospital_id,
+        branch_id=bid,
+        invoice_id=invoice_id,
+        offset=offset,
+        limit=limit,
+    )
+    return {"items": items, "total": total}
+
+
+@router.get("/payments/{payment_id}")
+def get_payment(
+    payment_id: UUID,
+    db: Session = Depends(get_db),
+    user: CurrentUser = Depends(require_permissions("billing:read")),
+) -> dict[str, Any]:
+    item = _svc(db).get_payment(payment_id, hospital_id=user.hospital_id)
+    if item is None:
+        from fastapi import HTTPException
+        raise HTTPException(status_code=404, detail="payment not found")
+    return item
+
+
+@router.post("/advances", status_code=201)
+def create_advance(
+    body: CreateAdvanceRequest,
+    db: Session = Depends(get_db),
+    user: CurrentUser = Depends(require_permissions("billing:manage")),
+) -> dict[str, Any]:
+    branch_id = body.branch_id or user.branch_id
+    return _svc(db).create_advance(
+        hospital_id=user.hospital_id,
+        branch_id=branch_id,
+        patient_id=body.patient_id,
+        amount_minor=body.amount_minor,
+        currency=body.currency,
+        actor=user.user_id,
+    )
+
+
+@router.get("/advances")
+def list_advances(
+    branch_id: UUID | None = None,
+    patient_id: UUID | None = None,
+    offset: int = 0,
+    limit: int = 50,
+    db: Session = Depends(get_db),
+    user: CurrentUser = Depends(require_permissions("billing:read")),
+) -> dict[str, Any]:
+    bid = branch_id or user.branch_id
+    items, total = _svc(db).list_advances(
+        hospital_id=user.hospital_id,
+        branch_id=bid,
+        patient_id=patient_id,
+        offset=offset,
+        limit=limit,
+    )
+    return {"items": items, "total": total}
+
+
+@router.get("/advances/{advance_id}")
+def get_advance(
+    advance_id: UUID,
+    db: Session = Depends(get_db),
+    user: CurrentUser = Depends(require_permissions("billing:read")),
+) -> dict[str, Any]:
+    item = _svc(db).get_advance(advance_id, hospital_id=user.hospital_id)
+    if item is None:
+        from fastapi import HTTPException
+        raise HTTPException(status_code=404, detail="advance not found")
+    return item
+
+
+@router.post("/advances/{advance_id}/consume")
+def consume_advance(
+    advance_id: UUID,
+    body: ConsumeAdvanceRequest,
+    db: Session = Depends(get_db),
+    user: CurrentUser = Depends(require_permissions("billing:manage")),
+) -> dict[str, Any]:
+    return _svc(db).consume_advance(
+        advance_id,
+        hospital_id=user.hospital_id,
+        amount_minor=body.amount_minor,
+        expected_version=body.expected_version,
+        actor=user.user_id,
+    )
