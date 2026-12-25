@@ -130,3 +130,121 @@ def void_charge(
         expected_version=body.expected_version,
         actor=user.user_id,
     )
+
+
+class CreateInvoiceRequest(BaseModel):
+    branch_id: UUID | None = None
+    patient_id: UUID | None = None
+    invoice_type: str = Field(default="CONSOLIDATED", pattern="^(CONSOLIDATED|DEPARTMENT)$")
+    currency: str = Field(default="PKR", min_length=1, max_length=8)
+
+
+class AddItemRequest(BaseModel):
+    charge_event_id: UUID | None = None
+    description: str = Field(min_length=1, max_length=255)
+    quantity: int = Field(default=1, ge=1)
+    unit_price_minor: int = Field(default=0, ge=0)
+    amount_minor: int = Field(default=0, ge=0)
+    tax_minor: int = Field(default=0, ge=0)
+
+
+class IssueRequest(BaseModel):
+    expected_version: int = Field(ge=1)
+
+
+@router.post("/invoices", status_code=201)
+def create_invoice(
+    body: CreateInvoiceRequest,
+    db: Session = Depends(get_db),
+    user: CurrentUser = Depends(require_permissions("billing:manage")),
+) -> dict[str, Any]:
+    branch_id = body.branch_id or user.branch_id
+    return _svc(db).create_invoice(
+        hospital_id=user.hospital_id,
+        branch_id=branch_id,
+        patient_id=body.patient_id,
+        invoice_type=body.invoice_type,
+        currency=body.currency,
+        actor=user.user_id,
+    )
+
+
+@router.get("/invoices")
+def list_invoices(
+    branch_id: UUID | None = None,
+    status: str | None = None,
+    offset: int = 0,
+    limit: int = 50,
+    db: Session = Depends(get_db),
+    user: CurrentUser = Depends(require_permissions("billing:read")),
+) -> dict[str, Any]:
+    bid = branch_id or user.branch_id
+    items, total = _svc(db).list_invoices(
+        hospital_id=user.hospital_id,
+        branch_id=bid,
+        status=status,
+        offset=offset,
+        limit=limit,
+    )
+    return {"items": items, "total": total}
+
+
+@router.get("/invoices/{invoice_id}")
+def get_invoice(
+    invoice_id: UUID,
+    db: Session = Depends(get_db),
+    user: CurrentUser = Depends(require_permissions("billing:read")),
+) -> dict[str, Any]:
+    item = _svc(db).get_invoice(invoice_id, hospital_id=user.hospital_id)
+    if item is None:
+        from fastapi import HTTPException
+        raise HTTPException(status_code=404, detail="invoice not found")
+    return item
+
+
+@router.post("/invoices/{invoice_id}/items", status_code=201)
+def add_invoice_item(
+    invoice_id: UUID,
+    body: AddItemRequest,
+    db: Session = Depends(get_db),
+    user: CurrentUser = Depends(require_permissions("billing:manage")),
+) -> dict[str, Any]:
+    return _svc(db).add_invoice_item(
+        invoice_id=invoice_id,
+        charge_event_id=body.charge_event_id,
+        description=body.description,
+        quantity=body.quantity,
+        unit_price_minor=body.unit_price_minor,
+        amount_minor=body.amount_minor,
+        tax_minor=body.tax_minor,
+    )
+
+
+@router.post("/invoices/{invoice_id}/issue")
+def issue_invoice(
+    invoice_id: UUID,
+    body: IssueRequest,
+    db: Session = Depends(get_db),
+    user: CurrentUser = Depends(require_permissions("billing:manage")),
+) -> dict[str, Any]:
+    return _svc(db).issue_invoice(
+        invoice_id,
+        hospital_id=user.hospital_id,
+        expected_version=body.expected_version,
+        actor=user.user_id,
+    )
+
+
+@router.delete("/invoices/{invoice_id}")
+def void_invoice(
+    invoice_id: UUID,
+    body: VoidRequest,
+    db: Session = Depends(get_db),
+    user: CurrentUser = Depends(require_permissions("billing:manage")),
+) -> dict[str, Any]:
+    return _svc(db).void_invoice(
+        invoice_id,
+        hospital_id=user.hospital_id,
+        expected_version=body.expected_version,
+        actor=user.user_id,
+    )
