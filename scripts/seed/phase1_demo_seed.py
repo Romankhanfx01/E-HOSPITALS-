@@ -259,6 +259,22 @@ def seed(session: Session) -> dict[str, int]:
             "lab:report_read",
             "lab:notification_read",
             "lab:critical_escalation_read",
+            "pharmacy:stock_read",
+            "pharmacy:stock_manage",
+            "pharmacy:stock_approve",
+            "pharmacy:purchase_read",
+            "pharmacy:purchase_manage",
+            "pharmacy:dispense_read",
+            "pharmacy:dispense_manage",
+            "pharmacy:dispense_verify",
+            "pharmacy:sale_read",
+            "pharmacy:sale_manage",
+            "pharmacy:return_read",
+            "pharmacy:return_manage",
+            "pharmacy:controlled_read",
+            "pharmacy:controlled_manage",
+            "pharmacy:controlled_approve",
+            "pharmacy:alert_read",
         ),
         ROLE_RECEPTION: (
             "patient:read",
@@ -475,8 +491,93 @@ def seed(session: Session) -> dict[str, int]:
     )
     counts.update(_seed_phase2_fixtures(session))
     counts.update(_seed_phase3_fixtures(session))
+    counts.update(_seed_phase4_fixtures(session))
     session.commit()
     return counts
+
+
+def _seed_phase4_fixtures(session: Session) -> dict[str, int]:
+    """Deterministic synthetic Phase 4 pharmacy fixtures (no clinical data)."""
+    unit_id = _uid("unit:tablet")
+    session.execute(
+        text(
+            """INSERT INTO ehospital.medicine_units
+               (unit_id, hospital_id, code, name, created_by)
+               VALUES (:id, :hospital, 'TAB', 'Tablet', :actor) ON CONFLICT DO NOTHING"""
+        ),
+        {"id": unit_id, "hospital": HOSPITAL_ID, "actor": USER_ADMIN},
+    )
+    for code in ("SYN-MED-001", "SYN-MED-002", "SYN-MED-003", "SYN-MED-004"):
+        session.execute(
+            text(
+                "UPDATE ehospital.medicines SET unit_id = :unit WHERE hospital_id = :hospital "
+                "AND code = :code AND unit_id IS NULL"
+            ),
+            {"unit": unit_id, "hospital": HOSPITAL_ID, "code": code},
+        )
+    controlled_medicine = _uid("medicine:SYN-MED-005")
+    session.execute(
+        text(
+            """INSERT INTO ehospital.medicines
+               (medicine_id, hospital_id, code, generic_name, brand_name, strength,
+                dosage_form, active_ingredient, unit, unit_id, storage_class,
+                prescription_only, controlled, controlled_drug, status, version)
+               VALUES (:id, :hospital, 'SYN-MED-005', 'Morphine', 'Morphine 10 mg',
+                       '10 mg', 'TABLET', 'morphine', 'TAB', :unit, 'CONTROLLED',
+                       true, true, true, 'ACTIVE', 1)
+               ON CONFLICT DO NOTHING"""
+        ),
+        {"id": controlled_medicine, "hospital": HOSPITAL_ID, "unit": unit_id},
+    )
+    for code, prescription_only in (
+        ("SYN-MED-002", True),
+        ("SYN-MED-005", True),
+    ):
+        session.execute(
+            text(
+                "UPDATE ehospital.medicines SET prescription_only = true "
+                "WHERE hospital_id = :hospital AND code = :code"
+            ),
+            {"hospital": HOSPITAL_ID, "code": code},
+        )
+    batches = (
+        ("SYN-BATCH-PARA-1", "SYN-MED-001", "2028-06-30", "20"),
+        ("SYN-BATCH-PARA-2", "SYN-MED-001", "2028-12-31", "15"),
+        ("SYN-BATCH-AMOX-1", "SYN-MED-002", "2028-09-30", "12"),
+    )
+    for batch_no, med_code, expiry, qty in batches:
+        session.execute(
+            text(
+                """INSERT INTO ehospital.medicine_batches
+                   (batch_id, hospital_id, branch_id, medicine_id, batch_no, expiry_date,
+                    quantity_on_hand, unit_cost, status, created_by, updated_by)
+                   VALUES (:id, :hospital, :branch,
+                     (SELECT medicine_id FROM ehospital.medicines
+                       WHERE hospital_id = :hospital AND code = :code),
+                     :batch_no, CAST(:expiry AS date), :qty, 1.0000, 'AVAILABLE', :actor, :actor)
+                   ON CONFLICT DO NOTHING"""
+            ),
+            {
+                "id": _uid(f"batch:{batch_no}"),
+                "hospital": HOSPITAL_ID,
+                "branch": BRANCH_MAIN,
+                "code": med_code,
+                "batch_no": batch_no,
+                "expiry": expiry,
+                "qty": qty,
+                "actor": USER_ADMIN,
+            },
+        )
+    for branch in (BRANCH_MAIN, BRANCH_ANNEX):
+        session.execute(
+            text(
+                """INSERT INTO ehospital.pharmacy_alert_config
+                   (hospital_id, branch_id, low_stock_threshold, near_expiry_days, updated_by)
+                   VALUES (:hospital, :branch, 10, 90, :actor) ON CONFLICT DO NOTHING"""
+            ),
+            {"hospital": HOSPITAL_ID, "branch": branch, "actor": USER_ADMIN},
+        )
+    return {"medicine_units": 1, "controlled_medicines": 1, "synthetic_batches": len(batches)}
 
 
 def _seed_phase3_fixtures(session: Session) -> dict[str, int]:
