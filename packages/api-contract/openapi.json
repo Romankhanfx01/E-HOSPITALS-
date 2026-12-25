@@ -26,6 +26,28 @@
         "title": "AcknowledgeBody",
         "type": "object"
       },
+      "AddUnitRequest": {
+        "properties": {
+          "code": {
+            "maxLength": 40,
+            "minLength": 1,
+            "title": "Code",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "name"
+        ],
+        "title": "AddUnitRequest",
+        "type": "object"
+      },
       "AddendumCreateRequest": {
         "properties": {
           "reason": {
@@ -1003,6 +1025,152 @@
         "title": "ConsultationUpdateRequest",
         "type": "object"
       },
+      "ControlledEntryRequest": {
+        "properties": {
+          "discrepancy_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Discrepancy Note"
+          },
+          "medicine_id": {
+            "format": "uuid",
+            "title": "Medicine Id",
+            "type": "string"
+          },
+          "movement_type": {
+            "pattern": "^(RECEIPT|ISSUE|ADJUSTMENT)$",
+            "title": "Movement Type",
+            "type": "string"
+          },
+          "patient_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Patient Id"
+          },
+          "prescription_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prescription Id"
+          },
+          "quantity_in": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Quantity In"
+          },
+          "quantity_out": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Quantity Out"
+          },
+          "signer_one_id": {
+            "format": "uuid",
+            "title": "Signer One Id",
+            "type": "string"
+          },
+          "signer_two_id": {
+            "format": "uuid",
+            "title": "Signer Two Id",
+            "type": "string"
+          },
+          "source_id": {
+            "format": "uuid",
+            "title": "Source Id",
+            "type": "string"
+          },
+          "source_type": {
+            "maxLength": 50,
+            "minLength": 1,
+            "title": "Source Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "medicine_id",
+          "movement_type",
+          "quantity_in",
+          "quantity_out",
+          "source_type",
+          "source_id",
+          "signer_one_id",
+          "signer_two_id"
+        ],
+        "title": "ControlledEntryRequest",
+        "type": "object"
+      },
+      "CorrectionRequest": {
+        "properties": {
+          "approver_id": {
+            "format": "uuid",
+            "title": "Approver Id",
+            "type": "string"
+          },
+          "quantity": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Quantity"
+          },
+          "reason": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          },
+          "stock_transaction_id": {
+            "format": "uuid",
+            "title": "Stock Transaction Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "stock_transaction_id",
+          "quantity",
+          "reason",
+          "approver_id"
+        ],
+        "title": "CorrectionRequest",
+        "type": "object"
+      },
       "CreateLabOrderRequest": {
         "properties": {
           "priority": {
@@ -1426,6 +1594,114 @@
           "is_primary"
         ],
         "title": "DiagnosisResponse",
+        "type": "object"
+      },
+      "DispenseItemRequest": {
+        "properties": {
+          "batch_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Batch Id"
+          },
+          "prescription_item_id": {
+            "format": "uuid",
+            "title": "Prescription Item Id",
+            "type": "string"
+          },
+          "quantity": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Quantity"
+          }
+        },
+        "required": [
+          "prescription_item_id",
+          "quantity"
+        ],
+        "title": "DispenseItemRequest",
+        "type": "object"
+      },
+      "DispenseRequest": {
+        "properties": {
+          "allergy_override_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Allergy Override Reason"
+          },
+          "controlled_second_signer_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Controlled Second Signer Id"
+          },
+          "fefo_override_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fefo Override Reason"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/DispenseItemRequest"
+            },
+            "minItems": 1,
+            "title": "Items",
+            "type": "array"
+          },
+          "prescription_id": {
+            "format": "uuid",
+            "title": "Prescription Id",
+            "type": "string"
+          },
+          "verified_by": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verified By"
+          }
+        },
+        "required": [
+          "prescription_id",
+          "items"
+        ],
+        "title": "DispenseRequest",
         "type": "object"
       },
       "DoctorCreateRequest": {
@@ -5371,6 +5647,102 @@
         "title": "PrescriptionResponse",
         "type": "object"
       },
+      "PurchaseItemRequest": {
+        "properties": {
+          "batch_no": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Batch No",
+            "type": "string"
+          },
+          "expiry_date": {
+            "format": "date",
+            "title": "Expiry Date",
+            "type": "string"
+          },
+          "medicine_id": {
+            "format": "uuid",
+            "title": "Medicine Id",
+            "type": "string"
+          },
+          "quantity": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Quantity"
+          },
+          "unit_cost": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Unit Cost"
+          }
+        },
+        "required": [
+          "medicine_id",
+          "batch_no",
+          "expiry_date",
+          "quantity",
+          "unit_cost"
+        ],
+        "title": "PurchaseItemRequest",
+        "type": "object"
+      },
+      "PurchaseRequest": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PurchaseItemRequest"
+            },
+            "minItems": 1,
+            "title": "Items",
+            "type": "array"
+          },
+          "purchase_no": {
+            "maxLength": 60,
+            "minLength": 1,
+            "title": "Purchase No",
+            "type": "string"
+          },
+          "second_signer_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Second Signer Id"
+          },
+          "supplier_name": {
+            "maxLength": 180,
+            "minLength": 1,
+            "title": "Supplier Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "purchase_no",
+          "supplier_name",
+          "items"
+        ],
+        "title": "PurchaseRequest",
+        "type": "object"
+      },
       "QcRecordOut": {
         "properties": {
           "accepted_max": {
@@ -5523,6 +5895,27 @@
           "version"
         ],
         "title": "QcRecordOut",
+        "type": "object"
+      },
+      "QuarantineRequest": {
+        "properties": {
+          "batch_id": {
+            "format": "uuid",
+            "title": "Batch Id",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "batch_id",
+          "reason"
+        ],
+        "title": "QuarantineRequest",
         "type": "object"
       },
       "RecollectBody": {
@@ -6029,6 +6422,27 @@
         "title": "ResetPasswordRequest",
         "type": "object"
       },
+      "ResolveReturnRequest": {
+        "properties": {
+          "reason": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          },
+          "resolution": {
+            "pattern": "^(RESTOCKED|WRITTEN_OFF)$",
+            "title": "Resolution",
+            "type": "string"
+          }
+        },
+        "required": [
+          "resolution",
+          "reason"
+        ],
+        "title": "ResolveReturnRequest",
+        "type": "object"
+      },
       "ResultItemRequest": {
         "properties": {
           "abnormal_flag": {
@@ -6096,6 +6510,46 @@
           "parameter_id"
         ],
         "title": "ResultItemRequest",
+        "type": "object"
+      },
+      "ReturnRequest": {
+        "properties": {
+          "quantity": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Quantity"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          },
+          "sale_id": {
+            "format": "uuid",
+            "title": "Sale Id",
+            "type": "string"
+          },
+          "sale_item_id": {
+            "format": "uuid",
+            "title": "Sale Item Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "sale_id",
+          "sale_item_id",
+          "quantity",
+          "reason"
+        ],
+        "title": "ReturnRequest",
         "type": "object"
       },
       "RoleRequest": {
@@ -6184,6 +6638,99 @@
           "permissions"
         ],
         "title": "RoleResponse",
+        "type": "object"
+      },
+      "SaleItemRequest": {
+        "properties": {
+          "medicine_id": {
+            "format": "uuid",
+            "title": "Medicine Id",
+            "type": "string"
+          },
+          "quantity": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Quantity"
+          },
+          "unit_price": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Unit Price"
+          }
+        },
+        "required": [
+          "medicine_id",
+          "quantity",
+          "unit_price"
+        ],
+        "title": "SaleItemRequest",
+        "type": "object"
+      },
+      "SaleRequest": {
+        "properties": {
+          "idempotency_key": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Idempotency Key",
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/SaleItemRequest"
+            },
+            "minItems": 1,
+            "title": "Items",
+            "type": "array"
+          },
+          "patient_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Patient Id"
+          },
+          "payment_method": {
+            "default": "CASH",
+            "title": "Payment Method",
+            "type": "string"
+          },
+          "prescription_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prescription Id"
+          }
+        },
+        "required": [
+          "items",
+          "idempotency_key"
+        ],
+        "title": "SaleRequest",
         "type": "object"
       },
       "ServiceCreateRequest": {
@@ -7111,6 +7658,53 @@
           }
         },
         "title": "UpdateLabParameterRequest",
+        "type": "object"
+      },
+      "UpdateMedicineRequest": {
+        "properties": {
+          "controlled": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Controlled"
+          },
+          "prescription_only": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prescription Only"
+          },
+          "storage_class": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Storage Class"
+          },
+          "version": {
+            "minimum": 1.0,
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version"
+        ],
+        "title": "UpdateMedicineRequest",
         "type": "object"
       },
       "UserResponse": {
@@ -13284,6 +13878,965 @@
         "summary": "List Permissions",
         "tags": [
           "identity"
+        ]
+      }
+    },
+    "/api/v1/pharmacy/alerts": {
+      "get": {
+        "operationId": "alerts_api_v1_pharmacy_alerts_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "title": "Response Alerts Api V1 Pharmacy Alerts Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Alerts",
+        "tags": [
+          "pharmacy"
+        ]
+      }
+    },
+    "/api/v1/pharmacy/batches": {
+      "get": {
+        "operationId": "list_batches_api_v1_pharmacy_batches_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "medicine_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Medicine Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "title": "Response List Batches Api V1 Pharmacy Batches Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Batches",
+        "tags": [
+          "pharmacy"
+        ]
+      }
+    },
+    "/api/v1/pharmacy/batches/quarantine": {
+      "post": {
+        "operationId": "quarantine_batch_api_v1_pharmacy_batches_quarantine_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuarantineRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Quarantine Batch Api V1 Pharmacy Batches Quarantine Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Quarantine Batch",
+        "tags": [
+          "pharmacy"
+        ]
+      }
+    },
+    "/api/v1/pharmacy/controlled-drug-register": {
+      "get": {
+        "operationId": "controlled_register_api_v1_pharmacy_controlled_drug_register_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "medicine_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Medicine Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "title": "Response Controlled Register Api V1 Pharmacy Controlled Drug Register Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Controlled Register",
+        "tags": [
+          "pharmacy"
+        ]
+      }
+    },
+    "/api/v1/pharmacy/controlled-drug-register/entries": {
+      "post": {
+        "operationId": "controlled_entry_api_v1_pharmacy_controlled_drug_register_entries_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ControlledEntryRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Controlled Entry Api V1 Pharmacy Controlled Drug Register Entries Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Controlled Entry",
+        "tags": [
+          "pharmacy"
+        ]
+      }
+    },
+    "/api/v1/pharmacy/dispensings": {
+      "post": {
+        "operationId": "dispense_api_v1_pharmacy_dispensings_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DispenseRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Dispense Api V1 Pharmacy Dispensings Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Dispense",
+        "tags": [
+          "pharmacy"
+        ]
+      }
+    },
+    "/api/v1/pharmacy/dispensings/queue": {
+      "get": {
+        "operationId": "dispensing_queue_api_v1_pharmacy_dispensings_queue_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "title": "Response Dispensing Queue Api V1 Pharmacy Dispensings Queue Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Dispensing Queue",
+        "tags": [
+          "pharmacy"
+        ]
+      }
+    },
+    "/api/v1/pharmacy/dispensings/{dispensing_id}": {
+      "get": {
+        "operationId": "get_dispensing_api_v1_pharmacy_dispensings__dispensing_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dispensing_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Dispensing Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "additionalProperties": true,
+                      "type": "object"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Response Get Dispensing Api V1 Pharmacy Dispensings  Dispensing Id  Get"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Dispensing",
+        "tags": [
+          "pharmacy"
+        ]
+      }
+    },
+    "/api/v1/pharmacy/medicine-units": {
+      "get": {
+        "operationId": "list_units_api_v1_pharmacy_medicine_units_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "title": "Response List Units Api V1 Pharmacy Medicine Units Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Units",
+        "tags": [
+          "pharmacy"
+        ]
+      },
+      "post": {
+        "operationId": "add_unit_api_v1_pharmacy_medicine_units_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddUnitRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Add Unit Api V1 Pharmacy Medicine Units Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Add Unit",
+        "tags": [
+          "pharmacy"
+        ]
+      }
+    },
+    "/api/v1/pharmacy/medicines": {
+      "get": {
+        "operationId": "list_medicines_api_v1_pharmacy_medicines_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "title": "Response List Medicines Api V1 Pharmacy Medicines Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Medicines",
+        "tags": [
+          "pharmacy"
+        ]
+      }
+    },
+    "/api/v1/pharmacy/medicines/{medicine_id}": {
+      "patch": {
+        "operationId": "update_medicine_api_v1_pharmacy_medicines__medicine_id__patch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "medicine_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Medicine Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateMedicineRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Update Medicine Api V1 Pharmacy Medicines  Medicine Id  Patch",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Update Medicine",
+        "tags": [
+          "pharmacy"
+        ]
+      }
+    },
+    "/api/v1/pharmacy/purchases": {
+      "get": {
+        "operationId": "list_purchases_api_v1_pharmacy_purchases_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "title": "Response List Purchases Api V1 Pharmacy Purchases Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Purchases",
+        "tags": [
+          "pharmacy"
+        ]
+      },
+      "post": {
+        "operationId": "create_purchase_api_v1_pharmacy_purchases_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PurchaseRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Create Purchase Api V1 Pharmacy Purchases Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Purchase",
+        "tags": [
+          "pharmacy"
+        ]
+      }
+    },
+    "/api/v1/pharmacy/returns": {
+      "get": {
+        "operationId": "list_returns_api_v1_pharmacy_returns_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "title": "Response List Returns Api V1 Pharmacy Returns Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Returns",
+        "tags": [
+          "pharmacy"
+        ]
+      },
+      "post": {
+        "operationId": "record_return_api_v1_pharmacy_returns_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReturnRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Record Return Api V1 Pharmacy Returns Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Record Return",
+        "tags": [
+          "pharmacy"
+        ]
+      }
+    },
+    "/api/v1/pharmacy/returns/{return_id}/resolve": {
+      "post": {
+        "operationId": "resolve_return_api_v1_pharmacy_returns__return_id__resolve_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "return_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Return Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResolveReturnRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Resolve Return Api V1 Pharmacy Returns  Return Id  Resolve Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Resolve Return",
+        "tags": [
+          "pharmacy"
+        ]
+      }
+    },
+    "/api/v1/pharmacy/sales": {
+      "get": {
+        "operationId": "list_sales_api_v1_pharmacy_sales_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "title": "Response List Sales Api V1 Pharmacy Sales Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Sales",
+        "tags": [
+          "pharmacy"
+        ]
+      },
+      "post": {
+        "operationId": "create_sale_api_v1_pharmacy_sales_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Create Sale Api V1 Pharmacy Sales Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Sale",
+        "tags": [
+          "pharmacy"
+        ]
+      }
+    },
+    "/api/v1/pharmacy/sales/{sale_id}/labels": {
+      "get": {
+        "operationId": "sale_labels_api_v1_pharmacy_sales__sale_id__labels_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sale_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Sale Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "title": "Response Sale Labels Api V1 Pharmacy Sales  Sale Id  Labels Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Sale Labels",
+        "tags": [
+          "pharmacy"
+        ]
+      }
+    },
+    "/api/v1/pharmacy/sales/{sale_id}/receipt": {
+      "get": {
+        "operationId": "sale_receipt_api_v1_pharmacy_sales__sale_id__receipt_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sale_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Sale Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Sale Receipt Api V1 Pharmacy Sales  Sale Id  Receipt Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Sale Receipt",
+        "tags": [
+          "pharmacy"
+        ]
+      }
+    },
+    "/api/v1/pharmacy/stock": {
+      "get": {
+        "operationId": "stock_summary_api_v1_pharmacy_stock_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "title": "Response Stock Summary Api V1 Pharmacy Stock Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Stock Summary",
+        "tags": [
+          "pharmacy"
+        ]
+      }
+    },
+    "/api/v1/pharmacy/stock/corrections": {
+      "post": {
+        "operationId": "correct_stock_api_v1_pharmacy_stock_corrections_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CorrectionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Correct Stock Api V1 Pharmacy Stock Corrections Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Correct Stock",
+        "tags": [
+          "pharmacy"
+        ]
+      }
+    },
+    "/api/v1/pharmacy/stock/transactions": {
+      "get": {
+        "operationId": "list_stock_transactions_api_v1_pharmacy_stock_transactions_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 100,
+              "maximum": 500,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "title": "Response List Stock Transactions Api V1 Pharmacy Stock Transactions Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Stock Transactions",
+        "tags": [
+          "pharmacy"
         ]
       }
     },
