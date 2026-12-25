@@ -234,7 +234,6 @@ MATRIX: dict[tuple[str, str], tuple[str, ...]] = {
     ("GET", "/api/v1/pharmacy/controlled-drug-register"): ("pharmacy:controlled_read",),
     ("POST", "/api/v1/pharmacy/controlled-drug-register/entries"): ("pharmacy:controlled_manage",),
     ("GET", "/api/v1/pharmacy/alerts"): ("pharmacy:alert_read",),
-
 }
 
 PUBLIC = {
