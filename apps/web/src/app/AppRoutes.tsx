@@ -12,6 +12,11 @@ import { PatientSearchScreen } from "../features/patient/screens/PatientSearchSc
 import { AppointmentCalendarScreen } from "../features/reception/screens/AppointmentCalendarScreen";
 import { OrderComposerScreen } from "../features/orders/screens/OrderComposerScreen";
 import { MedicineCatalogueScreen } from "../features/medicine/screens/MedicineCatalogueScreen";
+import { PharmacyStockScreen } from "../features/pharmacy/screens/PharmacyStockScreen";
+import { PharmacyDispensingScreen } from "../features/pharmacy/screens/PharmacyDispensingScreen";
+import { PharmacyPosScreen } from "../features/pharmacy/screens/PharmacyPosScreen";
+import { PharmacyReturnsScreen } from "../features/pharmacy/screens/PharmacyReturnsScreen";
+import { PharmacyControlledDrugsScreen } from "../features/pharmacy/screens/PharmacyControlledDrugsScreen";
 import { VisitScreen } from "../features/reception/screens/VisitScreen";
 import { ConsultationScreen } from "../features/clinical/screens/ConsultationScreen";
 import { PrescriptionScreen } from "../features/clinical/screens/PrescriptionScreen";
@@ -96,6 +101,26 @@ export function AppRoutes(): React.JSX.Element {
         <Route
           path="medicines"
           element={<PermissionGate permission="medicine:read"><MedicineCatalogueScreen /></PermissionGate>}
+        />
+        <Route
+          path="pharmacy/stock"
+          element={<PermissionGate permission="pharmacy:stock_read"><PharmacyStockScreen /></PermissionGate>}
+        />
+        <Route
+          path="pharmacy/dispensing"
+          element={<PermissionGate permission="pharmacy:dispense_read"><PharmacyDispensingScreen /></PermissionGate>}
+        />
+        <Route
+          path="pharmacy/pos"
+          element={<PermissionGate permission="pharmacy:sale_manage"><PharmacyPosScreen /></PermissionGate>}
+        />
+        <Route
+          path="pharmacy/returns"
+          element={<PermissionGate permission="pharmacy:return_read"><PharmacyReturnsScreen /></PermissionGate>}
+        />
+        <Route
+          path="pharmacy/controlled"
+          element={<PermissionGate permission="pharmacy:controlled_read"><PharmacyControlledDrugsScreen /></PermissionGate>}
         />
         <Route
           path="appointments"
