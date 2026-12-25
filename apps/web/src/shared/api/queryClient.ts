@@ -13,6 +13,14 @@ export const queryKeys = {
     detail: (patientId: string) => ["patients", "detail", patientId] as const,
     timeline: (patientId: string) => ["patients", "timeline", patientId] as const,
   },
+  pharmacy: {
+    all: ["pharmacy"] as const,
+    stock: ["pharmacy", "stock"] as const,
+    dispensingQueue: ["pharmacy", "dispensing-queue"] as const,
+    sales: ["pharmacy", "sales"] as const,
+    returns: ["pharmacy", "returns"] as const,
+    controlled: ["pharmacy", "controlled-drug-register"] as const,
+  },
 };
 
 export function createQueryClient(): QueryClient {
