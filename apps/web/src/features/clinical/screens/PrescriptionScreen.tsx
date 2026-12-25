@@ -12,7 +12,6 @@ const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}
 
 function blankItem(): Schemas["PrescriptionItemRequest"] {
   return {
-    active_ingredient: "",
     dose: "",
     medicine_id: "",
     prescribed_quantity: "",
@@ -95,7 +94,6 @@ export function PrescriptionScreen(): React.JSX.Element {
         prescriber_id: prescriberId,
         valid_from: validFrom,
         items: items.map((item) => ({
-          active_ingredient: item.active_ingredient.trim(),
           dose: item.dose.trim(),
           duration_days: item.duration_days,
           frequency: item.frequency ?? null,
