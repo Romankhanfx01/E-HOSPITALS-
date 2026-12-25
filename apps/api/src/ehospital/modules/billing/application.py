@@ -300,3 +300,108 @@ class BillingService:
             ))
         except ValueError as exc:
             raise AppError("BILL_VERSION_CONFLICT", str(exc), 409) from exc
+
+
+    def create_approval_request(
+        self,
+        *,
+        hospital_id: UUID,
+        branch_id: UUID,
+        request_type: str,
+        entity_type: str,
+        entity_id: UUID | None = None,
+        requested_amount_minor: int | None = None,
+        reason: str | None = None,
+        actor: UUID,
+    ) -> dict[str, Any]:
+        return cast(dict[str, Any], self._repo.create_approval_request(
+            hospital_id=hospital_id,
+            branch_id=branch_id,
+            request_type=request_type,
+            entity_type=entity_type,
+            entity_id=entity_id,
+            requested_amount_minor=requested_amount_minor,
+            reason=reason,
+            requested_by=actor,
+        ))
+
+    def list_approval_requests(
+        self,
+        *,
+        hospital_id: UUID,
+        branch_id: UUID | None = None,
+        status: str | None = None,
+        offset: int = 0,
+        limit: int = 50,
+    ) -> tuple[list[dict[str, Any]], int]:
+        rows, total = self._repo.list_approval_requests(
+            hospital_id=hospital_id, branch_id=branch_id, status=status,
+            offset=offset, limit=limit,
+        )
+        return cast(list[dict[str, Any]], rows), int(total)
+
+    def get_approval_request(self, approval_request_id: UUID, *, hospital_id: UUID) -> dict[str, Any] | None:
+        r = self._repo.get_approval_request(approval_request_id, hospital_id=hospital_id)
+        return cast(dict[str, Any], r) if r is not None else None
+
+    def approve_approval_request(
+        self,
+        approval_request_id: UUID,
+        *,
+        hospital_id: UUID,
+        expected_version: int,
+        actor: UUID,
+        decision_note: str | None = None,
+    ) -> dict[str, Any]:
+        try:
+            return cast(dict[str, Any], self._repo.approve_approval_request(
+                approval_request_id, hospital_id=hospital_id,
+                expected_version=expected_version, decided_by=actor,
+                decision_note=decision_note,
+            ))
+        except ValueError as exc:
+            raise AppError("BILL_VERSION_CONFLICT", str(exc), 409) from exc
+
+    def reject_approval_request(
+        self,
+        approval_request_id: UUID,
+        *,
+        hospital_id: UUID,
+        expected_version: int,
+        actor: UUID,
+        decision_note: str | None = None,
+    ) -> dict[str, Any]:
+        try:
+            return cast(dict[str, Any], self._repo.reject_approval_request(
+                approval_request_id, hospital_id=hospital_id,
+                expected_version=expected_version, decided_by=actor,
+                decision_note=decision_note,
+            ))
+        except ValueError as exc:
+            raise AppError("BILL_VERSION_CONFLICT", str(exc), 409) from exc
+
+    def cancel_approval_request(
+        self,
+        approval_request_id: UUID,
+        *,
+        hospital_id: UUID,
+        expected_version: int,
+        actor: UUID,
+    ) -> dict[str, Any]:
+        try:
+            return cast(dict[str, Any], self._repo.cancel_approval_request(
+                approval_request_id, hospital_id=hospital_id,
+                expected_version=expected_version, decided_by=actor,
+            ))
+        except ValueError as exc:
+            raise AppError("BILL_VERSION_CONFLICT", str(exc), 409) from exc
+
+    def list_approval_matrix(
+        self,
+        *,
+        hospital_id: UUID,
+        request_type: str | None = None,
+    ) -> list[dict[str, Any]]:
+        return cast(list[dict[str, Any]], self._repo.list_approval_matrix(
+            hospital_id=hospital_id, request_type=request_type,
+        ))
