@@ -72,7 +72,8 @@ class PgPharmacyRepository:
         if cast(Any, res).rowcount == 0:
             raise ConflictError("medicine was modified concurrently")
         result = self.get_medicine(medicine_id, hospital_id=hospital_id)
-        assert result is not None
+        if result is None:
+            raise ConflictError("medicine was modified concurrently")
         return result
 
     def list_units(self, *, hospital_id: UUID) -> list[dict[str, object]]:
@@ -101,7 +102,8 @@ class PgPharmacyRepository:
         row = self._exec(
             "SELECT * FROM ehospital.medicine_units WHERE unit_id = :id", {"id": str(unit_id)}
         ).fetchone()
-        assert row is not None
+        if row is None:
+            raise RuntimeError("failed to load newly inserted medicine unit")
         return _row_dict(row)
 
     # -- batches and stock ledger --------------------------------------------
