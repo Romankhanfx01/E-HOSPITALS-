@@ -195,6 +195,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/clinical/consultations/{consultation_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update Consultation Draft */
+        patch: operations["update_consultation_draft_api_v1_clinical_consultations__consultation_id__patch"];
+        trace?: never;
+    };
     "/api/v1/clinical/consultations/{consultation_id}/addenda": {
         parameters: {
             query?: never;
@@ -291,6 +308,771 @@ export interface paths {
         put?: never;
         /** Finalize Prescription */
         post: operations["finalize_prescription_api_v1_clinical_prescriptions__prescription_id__finalize_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/lab/critical": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create Critical Value */
+        post: operations["create_critical_value_api_v1_lab_critical_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/lab/critical/escalations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Escalations
+         * @description Unacknowledged critical values requiring escalation review.
+         */
+        get: operations["list_escalations_api_v1_lab_critical_escalations_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/lab/critical/unacknowledged": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Unacknowledged Critical Values */
+        get: operations["list_unacknowledged_critical_values_api_v1_lab_critical_unacknowledged_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/lab/critical/{critical_value_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Critical Value */
+        get: operations["get_critical_value_api_v1_lab_critical__critical_value_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/lab/critical/{critical_value_id}/acknowledge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Acknowledge Critical Value */
+        post: operations["acknowledge_critical_value_api_v1_lab_critical__critical_value_id__acknowledge_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/lab/critical/{critical_value_id}/deliveries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Critical Deliveries */
+        get: operations["list_critical_deliveries_api_v1_lab_critical__critical_value_id__deliveries_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/lab/critical/{critical_value_id}/resolve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Resolve Critical Value */
+        post: operations["resolve_critical_value_api_v1_lab_critical__critical_value_id__resolve_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/lab/imports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Imports */
+        get: operations["list_imports_api_v1_lab_imports_get"];
+        put?: never;
+        /** Stage Import */
+        post: operations["stage_import_api_v1_lab_imports_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/lab/imports/{import_id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Approve Import */
+        post: operations["approve_import_api_v1_lab_imports__import_id__approve_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/lab/imports/{import_id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reject Import */
+        post: operations["reject_import_api_v1_lab_imports__import_id__reject_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/lab/notifications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Notifications */
+        get: operations["list_notifications_api_v1_lab_notifications_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/lab/notifications/{notification_id}/acknowledge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Acknowledge Notification */
+        post: operations["acknowledge_notification_api_v1_lab_notifications__notification_id__acknowledge_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/lab/orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Orders */
+        get: operations["list_orders_api_v1_lab_orders_get"];
+        put?: never;
+        /** Create Order */
+        post: operations["create_order_api_v1_lab_orders_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/lab/orders/{order_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Order */
+        get: operations["get_order_api_v1_lab_orders__order_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/lab/orders/{order_id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancel Order */
+        post: operations["cancel_order_api_v1_lab_orders__order_id__cancel_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/lab/parameters": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Parameters */
+        get: operations["list_parameters_api_v1_lab_parameters_get"];
+        put?: never;
+        /** Create Parameter */
+        post: operations["create_parameter_api_v1_lab_parameters_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/lab/parameters/{parameter_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update Parameter */
+        patch: operations["update_parameter_api_v1_lab_parameters__parameter_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/lab/profiles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Profiles */
+        get: operations["list_profiles_api_v1_lab_profiles_get"];
+        put?: never;
+        /** Create Profile */
+        post: operations["create_profile_api_v1_lab_profiles_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/lab/profiles/{lab_profile_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update Profile */
+        patch: operations["update_profile_api_v1_lab_profiles__lab_profile_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/lab/published/reports/{report_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Published Report
+         * @description Published report view: only reports tied to verified/amended results.
+         */
+        get: operations["get_published_report_api_v1_lab_published_reports__report_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/lab/published/results": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Published Results
+         * @description Verified/approved results only; draft and entered results stay invisible.
+         */
+        get: operations["list_published_results_api_v1_lab_published_results_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/lab/qc": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Qc Records */
+        get: operations["list_qc_records_api_v1_lab_qc_get"];
+        put?: never;
+        /** Record Qc Run */
+        post: operations["record_qc_run_api_v1_lab_qc_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/lab/qc/{qc_record_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Qc Record */
+        get: operations["get_qc_record_api_v1_lab_qc__qc_record_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/lab/qc/{qc_record_id}/override": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Override Qc Record */
+        post: operations["override_qc_record_api_v1_lab_qc__qc_record_id__override_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/lab/qc/{qc_record_id}/resolve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Resolve Qc Record */
+        post: operations["resolve_qc_record_api_v1_lab_qc__qc_record_id__resolve_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/lab/reference-ranges": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Reference Ranges */
+        get: operations["list_reference_ranges_api_v1_lab_reference_ranges_get"];
+        put?: never;
+        /** Create Reference Range */
+        post: operations["create_reference_range_api_v1_lab_reference_ranges_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/lab/reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Reports */
+        get: operations["list_reports_api_v1_lab_reports_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/lab/reports/verify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Verify Report Authenticity */
+        get: operations["verify_report_authenticity_api_v1_lab_reports_verify_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/lab/reports/{report_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Report */
+        get: operations["get_report_api_v1_lab_reports__report_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/lab/reports/{report_id}/pdf": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Report Pdf */
+        get: operations["get_report_pdf_api_v1_lab_reports__report_id__pdf_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/lab/results": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Results For Order Item */
+        get: operations["list_results_for_order_item_api_v1_lab_results_get"];
+        put?: never;
+        /** Enter Result */
+        post: operations["enter_result_api_v1_lab_results_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/lab/results/{result_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Result */
+        get: operations["get_result_api_v1_lab_results__result_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/lab/results/{result_id}/amend": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Amend Result */
+        post: operations["amend_result_api_v1_lab_results__result_id__amend_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/lab/results/{result_id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancel Result */
+        post: operations["cancel_result_api_v1_lab_results__result_id__cancel_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/lab/results/{result_id}/submit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Submit Result */
+        post: operations["submit_result_api_v1_lab_results__result_id__submit_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/lab/results/{result_id}/verify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Verify Result */
+        post: operations["verify_result_api_v1_lab_results__result_id__verify_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/lab/samples": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create Sample */
+        post: operations["create_sample_api_v1_lab_samples_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/lab/samples/{sample_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Sample */
+        get: operations["get_sample_api_v1_lab_samples__sample_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/lab/samples/{sample_id}/receive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Receive Sample */
+        post: operations["receive_sample_api_v1_lab_samples__sample_id__receive_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/lab/samples/{sample_id}/recollect": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Recollect Sample */
+        post: operations["recollect_sample_api_v1_lab_samples__sample_id__recollect_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/lab/samples/{sample_id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reject Sample */
+        post: operations["reject_sample_api_v1_lab_samples__sample_id__reject_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/lab/tests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Tests */
+        get: operations["list_tests_api_v1_lab_tests_get"];
+        put?: never;
+        /** Create Test */
+        post: operations["create_test_api_v1_lab_tests_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/lab/tests/{lab_test_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update Test */
+        patch: operations["update_test_api_v1_lab_tests__lab_test_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/lab/tests/{lab_test_id}/deactivate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Deactivate Test */
+        post: operations["deactivate_test_api_v1_lab_tests__lab_test_id__deactivate_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -940,6 +1722,350 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/pharmacy/alerts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Alerts */
+        get: operations["alerts_api_v1_pharmacy_alerts_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pharmacy/batches": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Batches */
+        get: operations["list_batches_api_v1_pharmacy_batches_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pharmacy/batches/quarantine": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Quarantine Batch */
+        post: operations["quarantine_batch_api_v1_pharmacy_batches_quarantine_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pharmacy/controlled-drug-register": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Controlled Register */
+        get: operations["controlled_register_api_v1_pharmacy_controlled_drug_register_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pharmacy/controlled-drug-register/entries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Controlled Entry */
+        post: operations["controlled_entry_api_v1_pharmacy_controlled_drug_register_entries_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pharmacy/dispensings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Dispense */
+        post: operations["dispense_api_v1_pharmacy_dispensings_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pharmacy/dispensings/queue": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Dispensing Queue */
+        get: operations["dispensing_queue_api_v1_pharmacy_dispensings_queue_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pharmacy/dispensings/{dispensing_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Dispensing */
+        get: operations["get_dispensing_api_v1_pharmacy_dispensings__dispensing_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pharmacy/medicine-units": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Units */
+        get: operations["list_units_api_v1_pharmacy_medicine_units_get"];
+        put?: never;
+        /** Add Unit */
+        post: operations["add_unit_api_v1_pharmacy_medicine_units_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pharmacy/medicines": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Medicines */
+        get: operations["list_medicines_api_v1_pharmacy_medicines_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pharmacy/medicines/{medicine_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update Medicine */
+        patch: operations["update_medicine_api_v1_pharmacy_medicines__medicine_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/pharmacy/purchases": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Purchases */
+        get: operations["list_purchases_api_v1_pharmacy_purchases_get"];
+        put?: never;
+        /** Create Purchase */
+        post: operations["create_purchase_api_v1_pharmacy_purchases_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pharmacy/returns": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Returns */
+        get: operations["list_returns_api_v1_pharmacy_returns_get"];
+        put?: never;
+        /** Record Return */
+        post: operations["record_return_api_v1_pharmacy_returns_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pharmacy/returns/{return_id}/resolve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Resolve Return */
+        post: operations["resolve_return_api_v1_pharmacy_returns__return_id__resolve_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pharmacy/sales": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Sales */
+        get: operations["list_sales_api_v1_pharmacy_sales_get"];
+        put?: never;
+        /** Create Sale */
+        post: operations["create_sale_api_v1_pharmacy_sales_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pharmacy/sales/{sale_id}/labels": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Sale Labels */
+        get: operations["sale_labels_api_v1_pharmacy_sales__sale_id__labels_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pharmacy/sales/{sale_id}/receipt": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Sale Receipt */
+        get: operations["sale_receipt_api_v1_pharmacy_sales__sale_id__receipt_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pharmacy/stock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Stock Summary */
+        get: operations["stock_summary_api_v1_pharmacy_stock_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pharmacy/stock/corrections": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Correct Stock */
+        post: operations["correct_stock_api_v1_pharmacy_stock_corrections_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pharmacy/stock/transactions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Stock Transactions */
+        get: operations["list_stock_transactions_api_v1_pharmacy_stock_transactions_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/reception/appointments": {
         parameters: {
             query?: never;
@@ -1271,6 +2397,20 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AcknowledgeBody */
+        AcknowledgeBody: {
+            /** Acknowledged Note */
+            acknowledged_note?: string | null;
+            /** Version */
+            version: number;
+        };
+        /** AddUnitRequest */
+        AddUnitRequest: {
+            /** Code */
+            code: string;
+            /** Name */
+            name: string;
+        };
         /** AddendumCreateRequest */
         AddendumCreateRequest: {
             /** Reason */
@@ -1304,6 +2444,55 @@ export interface components {
             reason: string;
             /** Text */
             text: string;
+        };
+        /** AlertDeliveryOut */
+        AlertDeliveryOut: {
+            /**
+             * Alert Delivery Id
+             * Format: uuid
+             */
+            alert_delivery_id: string;
+            /**
+             * Branch Id
+             * Format: uuid
+             */
+            branch_id: string;
+            /** Channel */
+            channel: string;
+            /**
+             * Critical Value Id
+             * Format: uuid
+             */
+            critical_value_id: string;
+            /**
+             * Delivered At
+             * Format: date-time
+             */
+            delivered_at: string;
+            /** Detail */
+            detail: string | null;
+            /**
+             * Hospital Id
+             * Format: uuid
+             */
+            hospital_id: string;
+            /** Recipient Contact */
+            recipient_contact: string | null;
+            /** Recipient Name */
+            recipient_name: string | null;
+            /** Recipient User Id */
+            recipient_user_id: string | null;
+            /** Status */
+            status: string;
+        };
+        /** AmendBody */
+        AmendBody: {
+            /** Amendment Reason */
+            amendment_reason: string;
+            /** Items */
+            items: components["schemas"]["ResultItemRequest"][];
+            /** Version */
+            version: number;
         };
         /** AppointmentActionRequest */
         AppointmentActionRequest: {
@@ -1488,6 +2677,11 @@ export interface components {
             /** Reason */
             reason: string;
         };
+        /** CancelOrderRequest */
+        CancelOrderRequest: {
+            /** Version */
+            version: number;
+        };
         /** ChangePasswordRequest */
         ChangePasswordRequest: {
             /** Current Password */
@@ -1538,6 +2732,8 @@ export interface components {
         };
         /** ConsultationResponse */
         ConsultationResponse: {
+            /** Assessment */
+            assessment?: string | null;
             /**
              * Doctor Id
              * Format: uuid
@@ -1550,6 +2746,10 @@ export interface components {
              * Format: uuid
              */
             id: string;
+            /** Note Text */
+            note_text?: string | null;
+            /** Plan */
+            plan?: string | null;
             /** Status */
             status: string;
             /** Version */
@@ -1559,6 +2759,98 @@ export interface components {
              * Format: uuid
              */
             visit_id: string;
+        };
+        /** ConsultationUpdateRequest */
+        ConsultationUpdateRequest: {
+            /** Assessment */
+            assessment?: string | null;
+            /** Expected Version */
+            expected_version: number;
+            /** Note Text */
+            note_text?: string | null;
+            /** Plan */
+            plan?: string | null;
+        };
+        /** ControlledEntryRequest */
+        ControlledEntryRequest: {
+            /** Discrepancy Note */
+            discrepancy_note?: string | null;
+            /**
+             * Medicine Id
+             * Format: uuid
+             */
+            medicine_id: string;
+            /** Movement Type */
+            movement_type: string;
+            /** Patient Id */
+            patient_id?: string | null;
+            /** Prescription Id */
+            prescription_id?: string | null;
+            /** Quantity In */
+            quantity_in: number | string;
+            /** Quantity Out */
+            quantity_out: number | string;
+            /**
+             * Signer One Id
+             * Format: uuid
+             */
+            signer_one_id: string;
+            /**
+             * Signer Two Id
+             * Format: uuid
+             */
+            signer_two_id: string;
+            /**
+             * Source Id
+             * Format: uuid
+             */
+            source_id: string;
+            /** Source Type */
+            source_type: string;
+        };
+        /** CorrectionRequest */
+        CorrectionRequest: {
+            /**
+             * Approver Id
+             * Format: uuid
+             */
+            approver_id: string;
+            /** Quantity */
+            quantity: number | string;
+            /** Reason */
+            reason: string;
+            /**
+             * Stock Transaction Id
+             * Format: uuid
+             */
+            stock_transaction_id: string;
+        };
+        /** CreateLabOrderRequest */
+        CreateLabOrderRequest: {
+            /**
+             * Priority
+             * @default ROUTINE
+             */
+            priority: string;
+            /** Test Ids */
+            test_ids: string[];
+            /**
+             * Visit Id
+             * Format: uuid
+             */
+            visit_id: string;
+        };
+        /** CreateLabSampleRequest */
+        CreateLabSampleRequest: {
+            /** Barcode */
+            barcode: string;
+            /**
+             * Lab Order Item Id
+             * Format: uuid
+             */
+            lab_order_item_id: string;
+            /** Specimen Type */
+            specimen_type: string;
         };
         /** CreateUserRequest */
         CreateUserRequest: {
@@ -1696,6 +2988,36 @@ export interface components {
             /** Is Primary */
             is_primary: boolean;
         };
+        /** DispenseItemRequest */
+        DispenseItemRequest: {
+            /** Batch Id */
+            batch_id?: string | null;
+            /**
+             * Prescription Item Id
+             * Format: uuid
+             */
+            prescription_item_id: string;
+            /** Quantity */
+            quantity: number | string;
+        };
+        /** DispenseRequest */
+        DispenseRequest: {
+            /** Allergy Override Reason */
+            allergy_override_reason?: string | null;
+            /** Controlled Second Signer Id */
+            controlled_second_signer_id?: string | null;
+            /** Fefo Override Reason */
+            fefo_override_reason?: string | null;
+            /** Items */
+            items: components["schemas"]["DispenseItemRequest"][];
+            /**
+             * Prescription Id
+             * Format: uuid
+             */
+            prescription_id: string;
+            /** Verified By */
+            verified_by?: string | null;
+        };
         /** DoctorCreateRequest */
         DoctorCreateRequest: {
             /**
@@ -1731,11 +3053,8 @@ export interface components {
             consultation_fee: string;
             /** Credential Alert Days */
             credential_alert_days: number;
-            /**
-             * Credential Expiry
-             * Format: date
-             */
-            credential_expiry: string;
+            /** Credential Expiry */
+            credential_expiry: string | null;
             /**
              * Id
              * Format: uuid
@@ -1784,6 +3103,16 @@ export interface components {
             matches: components["schemas"]["PatientSummary"][];
             /** Reason */
             reason: string | null;
+        };
+        /** EnterLabResultRequest */
+        EnterLabResultRequest: {
+            /** Items */
+            items: components["schemas"]["ResultItemRequest"][];
+            /**
+             * Lab Order Item Id
+             * Format: uuid
+             */
+            lab_order_item_id: string;
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -1916,6 +3245,616 @@ export interface components {
             reason?: string | null;
             settings: components["schemas"]["HospitalSettingsSchema"];
         };
+        /** LabCriticalValueOut */
+        LabCriticalValueOut: {
+            /** Acknowledged At */
+            acknowledged_at: string | null;
+            /** Acknowledged By */
+            acknowledged_by: string | null;
+            /** Acknowledged Note */
+            acknowledged_note: string | null;
+            /**
+             * Branch Id
+             * Format: uuid
+             */
+            branch_id: string;
+            /**
+             * Critical Value Id
+             * Format: uuid
+             */
+            critical_value_id: string;
+            /**
+             * Hospital Id
+             * Format: uuid
+             */
+            hospital_id: string;
+            /**
+             * Lab Order Item Id
+             * Format: uuid
+             */
+            lab_order_item_id: string;
+            /**
+             * Lab Result Id
+             * Format: uuid
+             */
+            lab_result_id: string;
+            /**
+             * Parameter Id
+             * Format: uuid
+             */
+            parameter_id: string;
+            /** Resolved At */
+            resolved_at: string | null;
+            /** Resolved By */
+            resolved_by: string | null;
+            /** Resolved Note */
+            resolved_note: string | null;
+            /** Status */
+            status: string;
+            /** Unit */
+            unit: string | null;
+            /** Value Numeric */
+            value_numeric: number | null;
+            /** Value Text */
+            value_text: string | null;
+            /** Version */
+            version: number;
+        };
+        /** LabImportDecisionRequest */
+        LabImportDecisionRequest: {
+            /** Note */
+            note: string;
+            /** Version */
+            version: number;
+        };
+        /** LabImportRequest */
+        LabImportRequest: {
+            /**
+             * Department Id
+             * Format: uuid
+             */
+            department_id: string;
+            /** Payload */
+            payload: {
+                [key: string]: unknown;
+            }[];
+            /** Source Label */
+            source_label: string;
+        };
+        /** LabImportResponse */
+        LabImportResponse: {
+            /** Approval Note */
+            approval_note?: string | null;
+            /** Approved By */
+            approved_by?: string | null;
+            /**
+             * Department Id
+             * Format: uuid
+             */
+            department_id: string;
+            /**
+             * Hospital Id
+             * Format: uuid
+             */
+            hospital_id: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Payload */
+            payload: {
+                [key: string]: unknown;
+            }[];
+            /** Source Label */
+            source_label: string;
+            /**
+             * Staged By
+             * Format: uuid
+             */
+            staged_by: string;
+            /** Status */
+            status: string;
+            /** Version */
+            version: number;
+        };
+        /** LabNotificationOut */
+        LabNotificationOut: {
+            /** Acknowledged At */
+            acknowledged_at: string | null;
+            /** Acknowledged By */
+            acknowledged_by: string | null;
+            /** Body */
+            body: string;
+            /**
+             * Branch Id
+             * Format: uuid
+             */
+            branch_id: string;
+            /** Created At */
+            created_at: string | null;
+            /**
+             * Entity Id
+             * Format: uuid
+             */
+            entity_id: string;
+            /** Entity Type */
+            entity_type: string;
+            /**
+             * Hospital Id
+             * Format: uuid
+             */
+            hospital_id: string;
+            /** Kind */
+            kind: string;
+            /**
+             * Notification Id
+             * Format: uuid
+             */
+            notification_id: string;
+            /**
+             * Recipient User Id
+             * Format: uuid
+             */
+            recipient_user_id: string;
+            /** Title */
+            title: string;
+        };
+        /** LabOrderItemOut */
+        LabOrderItemOut: {
+            /**
+             * Lab Order Item Id
+             * Format: uuid
+             */
+            lab_order_item_id: string;
+            /**
+             * Lab Test Id
+             * Format: uuid
+             */
+            lab_test_id: string;
+            /** Status */
+            status: string;
+        };
+        /** LabOrderOut */
+        LabOrderOut: {
+            /**
+             * Branch Id
+             * Format: uuid
+             */
+            branch_id: string;
+            /**
+             * Hospital Id
+             * Format: uuid
+             */
+            hospital_id: string;
+            /** Items */
+            items: components["schemas"]["LabOrderItemOut"][];
+            /**
+             * Lab Order Id
+             * Format: uuid
+             */
+            lab_order_id: string;
+            /** Ordered By */
+            ordered_by: string | null;
+            /** Priority */
+            priority: string;
+            /** Status */
+            status: string;
+            /** Version */
+            version: number;
+            /**
+             * Visit Id
+             * Format: uuid
+             */
+            visit_id: string;
+        };
+        /** LabParameterRequest */
+        LabParameterRequest: {
+            /** Code */
+            code: string;
+            /**
+             * Data Type
+             * @default NUMERIC
+             */
+            data_type: string;
+            /** Decimal Precision */
+            decimal_precision?: number | null;
+            /** Delta Check Pct */
+            delta_check_pct?: number | null;
+            /**
+             * Lab Test Id
+             * Format: uuid
+             */
+            lab_test_id: string;
+            /** Name */
+            name: string;
+            /** Unit */
+            unit?: string | null;
+        };
+        /** LabParameterResponse */
+        LabParameterResponse: {
+            /** Code */
+            code: string;
+            /** Data Type */
+            data_type: string;
+            /** Decimal Precision */
+            decimal_precision?: number | null;
+            /** Delta Check Pct */
+            delta_check_pct?: number | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Lab Test Id
+             * Format: uuid
+             */
+            lab_test_id: string;
+            /** Name */
+            name: string;
+            /** Status */
+            status: string;
+            /** Unit */
+            unit?: string | null;
+            /** Version */
+            version: number;
+        };
+        /** LabProfileRequest */
+        LabProfileRequest: {
+            /**
+             * Category
+             * @default PANEL
+             */
+            category: string;
+            /** Code */
+            code: string;
+            /** Department Id */
+            department_id?: string | null;
+            /** Loinc Code */
+            loinc_code?: string | null;
+            /** Name */
+            name: string;
+            /** Service Id */
+            service_id?: string | null;
+            /** Specimen Type */
+            specimen_type?: string | null;
+            /** Test Ids */
+            test_ids?: string[];
+        };
+        /** LabProfileResponse */
+        LabProfileResponse: {
+            /** Category */
+            category: string;
+            /** Code */
+            code: string;
+            /** Department Id */
+            department_id?: string | null;
+            /**
+             * Hospital Id
+             * Format: uuid
+             */
+            hospital_id: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Loinc Code */
+            loinc_code?: string | null;
+            /** Name */
+            name: string;
+            /** Service Id */
+            service_id?: string | null;
+            /** Specimen Type */
+            specimen_type?: string | null;
+            /** Status */
+            status: string;
+            /** Version */
+            version: number;
+        };
+        /** LabProfileUpdateRequest */
+        LabProfileUpdateRequest: {
+            /** Category */
+            category?: string | null;
+            /** Loinc Code */
+            loinc_code?: string | null;
+            /** Name */
+            name?: string | null;
+            /** Specimen Type */
+            specimen_type?: string | null;
+            /** Test Ids */
+            test_ids?: string[] | null;
+            /** Version */
+            version: number;
+        };
+        /** LabReportOut */
+        LabReportOut: {
+            /** Amendment Reason */
+            amendment_reason: string | null;
+            /** Authenticity Code */
+            authenticity_code: string;
+            /**
+             * Branch Id
+             * Format: uuid
+             */
+            branch_id: string;
+            /** Branch Name */
+            branch_name?: string | null;
+            /** Collected At */
+            collected_at: string | null;
+            /**
+             * Hospital Id
+             * Format: uuid
+             */
+            hospital_id: string;
+            /** Hospital Name */
+            hospital_name?: string | null;
+            /** Is Amended */
+            is_amended: boolean;
+            /**
+             * Items
+             * @default []
+             */
+            items: components["schemas"]["ReportItemOut"][];
+            /**
+             * Lab Order Id
+             * Format: uuid
+             */
+            lab_order_id: string;
+            /**
+             * Lab Order Item Id
+             * Format: uuid
+             */
+            lab_order_item_id: string;
+            /**
+             * Lab Report Id
+             * Format: uuid
+             */
+            lab_report_id: string;
+            /**
+             * Lab Result Id
+             * Format: uuid
+             */
+            lab_result_id: string;
+            /** Mrn */
+            mrn?: string | null;
+            /** Order Ref */
+            order_ref?: string | null;
+            /**
+             * Patient Id
+             * Format: uuid
+             */
+            patient_id: string;
+            /** Patient Name */
+            patient_name?: string | null;
+            /** Report No */
+            report_no: string;
+            /**
+             * Reported At
+             * Format: date-time
+             */
+            reported_at: string;
+            /** Sample Barcode */
+            sample_barcode?: string | null;
+            /** Sample Id */
+            sample_id: string | null;
+            /** Supersedes Report Id */
+            supersedes_report_id: string | null;
+            /** Verification Url */
+            verification_url?: string | null;
+            /**
+             * Verified At
+             * Format: date-time
+             */
+            verified_at: string;
+            /**
+             * Verified By
+             * Format: uuid
+             */
+            verified_by: string;
+            /** Verifier Name */
+            verifier_name?: string | null;
+            /** Version */
+            version: number;
+        };
+        /** LabResultItemOut */
+        LabResultItemOut: {
+            /** Abnormal Flag */
+            abnormal_flag: string | null;
+            /** Comment */
+            comment: string | null;
+            /** Critical High */
+            critical_high?: number | null;
+            /** Critical Low */
+            critical_low?: number | null;
+            /** Delta Flag */
+            delta_flag?: string | null;
+            /** Delta Previous Result Id */
+            delta_previous_result_id?: string | null;
+            /** Delta Previous Value */
+            delta_previous_value?: number | null;
+            /**
+             * Parameter Id
+             * Format: uuid
+             */
+            parameter_id: string;
+            /** Reference Range Display */
+            reference_range_display?: string | null;
+            /** Reference Range High */
+            reference_range_high?: number | null;
+            /** Reference Range Id */
+            reference_range_id?: string | null;
+            /** Reference Range Low */
+            reference_range_low?: number | null;
+            /**
+             * Result Item Id
+             * Format: uuid
+             */
+            result_item_id: string;
+            /** Unit */
+            unit: string | null;
+            /** Value Numeric */
+            value_numeric: number | null;
+            /** Value Text */
+            value_text: string | null;
+        };
+        /** LabResultOut */
+        LabResultOut: {
+            /** Amended From Result Id */
+            amended_from_result_id?: string | null;
+            /** Amendment Reason */
+            amendment_reason?: string | null;
+            /**
+             * Branch Id
+             * Format: uuid
+             */
+            branch_id: string;
+            /** Entered At */
+            entered_at: unknown;
+            /** Entered By */
+            entered_by: string | null;
+            /**
+             * Hospital Id
+             * Format: uuid
+             */
+            hospital_id: string;
+            /** Items */
+            items: components["schemas"]["LabResultItemOut"][];
+            /**
+             * Lab Order Item Id
+             * Format: uuid
+             */
+            lab_order_item_id: string;
+            /**
+             * Lab Result Id
+             * Format: uuid
+             */
+            lab_result_id: string;
+            /** Ordering Doctor Id */
+            ordering_doctor_id?: string | null;
+            /** Published At */
+            published_at?: string | null;
+            /** Status */
+            status: string;
+            /** Verified At */
+            verified_at: unknown | null;
+            /** Verified By */
+            verified_by: string | null;
+            /** Version */
+            version: number;
+            /** Version No */
+            version_no: number;
+        };
+        /** LabSampleOut */
+        LabSampleOut: {
+            /** Barcode */
+            barcode: string;
+            /**
+             * Lab Order Item Id
+             * Format: uuid
+             */
+            lab_order_item_id: string;
+            /**
+             * Sample Id
+             * Format: uuid
+             */
+            sample_id: string;
+            /** Specimen Type */
+            specimen_type: string;
+            /** Status */
+            status: string;
+            /** Version */
+            version: number;
+        };
+        /** LabTestRequest */
+        LabTestRequest: {
+            /**
+             * Category
+             * @default BIOCHEMISTRY
+             */
+            category: string;
+            /** Code */
+            code: string;
+            /** Container */
+            container?: string | null;
+            /** Department Id */
+            department_id?: string | null;
+            /** Expected Tat Minutes */
+            expected_tat_minutes?: number | null;
+            /** Loinc Code */
+            loinc_code?: string | null;
+            /** Name */
+            name: string;
+            /** Preparation Instructions */
+            preparation_instructions?: string | null;
+            /** Service Id */
+            service_id?: string | null;
+            /** Specimen Quantity */
+            specimen_quantity?: string | null;
+            /** Specimen Type */
+            specimen_type?: string | null;
+        };
+        /** LabTestResponse */
+        LabTestResponse: {
+            /** Category */
+            category: string;
+            /** Code */
+            code: string;
+            /** Container */
+            container?: string | null;
+            /** Department Id */
+            department_id?: string | null;
+            /** Expected Tat Minutes */
+            expected_tat_minutes?: number | null;
+            /**
+             * Hospital Id
+             * Format: uuid
+             */
+            hospital_id: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Loinc Code */
+            loinc_code?: string | null;
+            /** Name */
+            name: string;
+            /** Preparation Instructions */
+            preparation_instructions?: string | null;
+            /** Service Id */
+            service_id?: string | null;
+            /** Specimen Quantity */
+            specimen_quantity?: string | null;
+            /** Specimen Type */
+            specimen_type?: string | null;
+            /** Status */
+            status: string;
+            /** Version */
+            version: number;
+        };
+        /** LabTestUpdateRequest */
+        LabTestUpdateRequest: {
+            /** Category */
+            category?: string | null;
+            /** Container */
+            container?: string | null;
+            /** Expected Tat Minutes */
+            expected_tat_minutes?: number | null;
+            /** Loinc Code */
+            loinc_code?: string | null;
+            /** Name */
+            name?: string | null;
+            /** Preparation Instructions */
+            preparation_instructions?: string | null;
+            /** Specimen Quantity */
+            specimen_quantity?: string | null;
+            /** Specimen Type */
+            specimen_type?: string | null;
+            /** Version */
+            version: number;
+        };
         /** LoginHistoryResponse */
         LoginHistoryResponse: {
             /** Failure Reason */
@@ -1951,6 +3890,8 @@ export interface components {
         };
         /** MedicineRequest */
         MedicineRequest: {
+            /** Active Ingredient */
+            active_ingredient: string;
             /** Brand Name */
             brand_name?: string | null;
             /** Code */
@@ -1969,6 +3910,8 @@ export interface components {
         };
         /** MedicineResponse */
         MedicineResponse: {
+            /** Active Ingredient */
+            active_ingredient: string;
             /** Brand Name */
             brand_name?: string | null;
             /** Code */
@@ -1996,6 +3939,30 @@ export interface components {
              * @default UNIT
              */
             unit: string;
+            /** Version */
+            version: number;
+        };
+        /** MedicineUpdateRequest */
+        MedicineUpdateRequest: {
+            /** Active Ingredient */
+            active_ingredient: string;
+            /** Brand Name */
+            brand_name?: string | null;
+            /** Code */
+            code: string;
+            /** Dosage Form */
+            dosage_form?: string | null;
+            /** Generic Name */
+            generic_name: string;
+            /** Strength */
+            strength?: string | null;
+            /**
+             * Unit
+             * @default UNIT
+             */
+            unit: string;
+            /** Version */
+            version: number;
         };
         /** MessageResponse */
         MessageResponse: {
@@ -2065,6 +4032,13 @@ export interface components {
             status: string;
             /** Total Minor */
             total_minor: number;
+        };
+        /** OverrideBody */
+        OverrideBody: {
+            /** Override Reason */
+            override_reason: string;
+            /** Version */
+            version: number;
         };
         /** PatientCreateRequest */
         PatientCreateRequest: {
@@ -2265,8 +4239,6 @@ export interface components {
         };
         /** PrescriptionItemRequest */
         PrescriptionItemRequest: {
-            /** Active Ingredient */
-            active_ingredient: string;
             /** Dose */
             dose: string;
             /** Duration Days */
@@ -2309,6 +4281,8 @@ export interface components {
              * Format: uuid
              */
             id: string;
+            /** Interaction Message */
+            interaction_message?: string | null;
             /** Interaction Status */
             interaction_status?: string | null;
             /**
@@ -2326,6 +4300,109 @@ export interface components {
             /** Valid Until */
             valid_until: string | null;
         };
+        /** PurchaseItemRequest */
+        PurchaseItemRequest: {
+            /** Batch No */
+            batch_no: string;
+            /**
+             * Expiry Date
+             * Format: date
+             */
+            expiry_date: string;
+            /**
+             * Medicine Id
+             * Format: uuid
+             */
+            medicine_id: string;
+            /** Quantity */
+            quantity: number | string;
+            /** Unit Cost */
+            unit_cost: number | string;
+        };
+        /** PurchaseRequest */
+        PurchaseRequest: {
+            /** Items */
+            items: components["schemas"]["PurchaseItemRequest"][];
+            /** Purchase No */
+            purchase_no: string;
+            /** Second Signer Id */
+            second_signer_id?: string | null;
+            /** Supplier Name */
+            supplier_name: string;
+        };
+        /** QcRecordOut */
+        QcRecordOut: {
+            /** Accepted Max */
+            accepted_max: number;
+            /** Accepted Min */
+            accepted_min: number;
+            /** Analyzer Code */
+            analyzer_code: string;
+            /**
+             * Branch Id
+             * Format: uuid
+             */
+            branch_id: string;
+            /** Control Lot */
+            control_lot: string;
+            /** Expected Value */
+            expected_value: number;
+            /**
+             * Hospital Id
+             * Format: uuid
+             */
+            hospital_id: string;
+            /**
+             * Lab Test Id
+             * Format: uuid
+             */
+            lab_test_id: string;
+            /** Observed Value */
+            observed_value: number;
+            /** Overridden At */
+            overridden_at: string | null;
+            /** Overridden By */
+            overridden_by: string | null;
+            /** Override Reason */
+            override_reason: string | null;
+            /**
+             * Qc Date
+             * Format: date
+             */
+            qc_date: string;
+            /**
+             * Qc Record Id
+             * Format: uuid
+             */
+            qc_record_id: string;
+            /** Resolution Note */
+            resolution_note: string | null;
+            /** Resolved At */
+            resolved_at: string | null;
+            /** Resolved By */
+            resolved_by: string | null;
+            /** Status */
+            status: string;
+            /** Version */
+            version: number;
+        };
+        /** QuarantineRequest */
+        QuarantineRequest: {
+            /**
+             * Batch Id
+             * Format: uuid
+             */
+            batch_id: string;
+            /** Reason */
+            reason: string;
+        };
+        /** RecollectBody */
+        RecollectBody: {
+            /** New Barcode */
+            new_barcode: string;
+            /** Version */
+            version: number;
+        };
         /** RecordDeceasedRequest */
         RecordDeceasedRequest: {
             /** Deceased At */
@@ -2335,15 +4412,183 @@ export interface components {
             /** Source */
             source: string;
         };
+        /** RecordQcBody */
+        RecordQcBody: {
+            /** Accepted Max */
+            accepted_max: number;
+            /** Accepted Min */
+            accepted_min: number;
+            /** Analyzer Code */
+            analyzer_code: string;
+            /** Control Lot */
+            control_lot: string;
+            /** Expected Value */
+            expected_value: number;
+            /**
+             * Lab Test Id
+             * Format: uuid
+             */
+            lab_test_id: string;
+            /** Observed Value */
+            observed_value: number;
+            /**
+             * Qc Date
+             * Format: date
+             */
+            qc_date: string;
+        };
+        /** ReferenceRangeRequest */
+        ReferenceRangeRequest: {
+            /** Age Max Days */
+            age_max_days?: number | null;
+            /** Age Min Days */
+            age_min_days?: number | null;
+            /** Critical High */
+            critical_high?: number | null;
+            /** Critical Low */
+            critical_low?: number | null;
+            /**
+             * Effective From
+             * Format: date
+             */
+            effective_from: string;
+            /** Effective To */
+            effective_to?: string | null;
+            /** High Value */
+            high_value?: number | null;
+            /** Low Value */
+            low_value?: number | null;
+            /**
+             * Parameter Id
+             * Format: uuid
+             */
+            parameter_id: string;
+            /** Sex */
+            sex?: string | null;
+        };
+        /** ReferenceRangeResponse */
+        ReferenceRangeResponse: {
+            /** Age Max Days */
+            age_max_days?: number | null;
+            /** Age Min Days */
+            age_min_days?: number | null;
+            /** Critical High */
+            critical_high?: number | null;
+            /** Critical Low */
+            critical_low?: number | null;
+            /**
+             * Effective From
+             * Format: date
+             */
+            effective_from: string;
+            /** Effective To */
+            effective_to?: string | null;
+            /** High Value */
+            high_value?: number | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Low Value */
+            low_value?: number | null;
+            /**
+             * Parameter Id
+             * Format: uuid
+             */
+            parameter_id: string;
+            /** Sex */
+            sex?: string | null;
+            /** Version */
+            version: number;
+        };
         /** RefreshRequest */
         RefreshRequest: {
             /** Refresh Token */
             refresh_token: string;
         };
+        /** RejectBody */
+        RejectBody: {
+            /** Reason */
+            reason: string;
+            /** Version */
+            version: number;
+        };
+        /** ReportItemOut */
+        ReportItemOut: {
+            /** Abnormal Flag */
+            abnormal_flag: string | null;
+            /** Comment */
+            comment?: string | null;
+            /** Delta Flag */
+            delta_flag?: string | null;
+            /**
+             * Parameter Id
+             * Format: uuid
+             */
+            parameter_id: string;
+            /** Parameter Name */
+            parameter_name?: string | null;
+            /** Reference Range Display */
+            reference_range_display?: string | null;
+            /**
+             * Result Item Id
+             * Format: uuid
+             */
+            result_item_id: string;
+            /** Unit */
+            unit: string | null;
+            /** Value Numeric */
+            value_numeric: number | null;
+            /** Value Text */
+            value_text: string | null;
+        };
         /** ResetPasswordRequest */
         ResetPasswordRequest: {
             /** New Password */
             new_password: string;
+        };
+        /** ResolveReturnRequest */
+        ResolveReturnRequest: {
+            /** Reason */
+            reason: string;
+            /** Resolution */
+            resolution: string;
+        };
+        /** ResultItemRequest */
+        ResultItemRequest: {
+            /** Abnormal Flag */
+            abnormal_flag?: string | null;
+            /** Comment */
+            comment?: string | null;
+            /**
+             * Parameter Id
+             * Format: uuid
+             */
+            parameter_id: string;
+            /** Unit */
+            unit?: string | null;
+            /** Value Numeric */
+            value_numeric?: number | null;
+            /** Value Text */
+            value_text?: string | null;
+        };
+        /** ReturnRequest */
+        ReturnRequest: {
+            /** Quantity */
+            quantity: number | string;
+            /** Reason */
+            reason: string;
+            /**
+             * Sale Id
+             * Format: uuid
+             */
+            sale_id: string;
+            /**
+             * Sale Item Id
+             * Format: uuid
+             */
+            sale_item_id: string;
         };
         /** RoleRequest */
         RoleRequest: {
@@ -2379,6 +4624,34 @@ export interface components {
             name: string;
             /** Permissions */
             permissions: string[];
+        };
+        /** SaleItemRequest */
+        SaleItemRequest: {
+            /**
+             * Medicine Id
+             * Format: uuid
+             */
+            medicine_id: string;
+            /** Quantity */
+            quantity: number | string;
+            /** Unit Price */
+            unit_price: number | string;
+        };
+        /** SaleRequest */
+        SaleRequest: {
+            /** Idempotency Key */
+            idempotency_key: string;
+            /** Items */
+            items: components["schemas"]["SaleItemRequest"][];
+            /** Patient Id */
+            patient_id?: string | null;
+            /**
+             * Payment Method
+             * @default CASH
+             */
+            payment_method: string;
+            /** Prescription Id */
+            prescription_id?: string | null;
         };
         /** ServiceCreateRequest */
         ServiceCreateRequest: {
@@ -2675,6 +4948,22 @@ export interface components {
         TokenTransitionRequest: {
             status: components["schemas"]["TokenStatus"];
         };
+        /** UpdateLabParameterRequest */
+        UpdateLabParameterRequest: {
+            /** Delta Check Pct */
+            delta_check_pct?: number | null;
+        };
+        /** UpdateMedicineRequest */
+        UpdateMedicineRequest: {
+            /** Controlled */
+            controlled?: boolean | null;
+            /** Prescription Only */
+            prescription_only?: boolean | null;
+            /** Storage Class */
+            storage_class?: string | null;
+            /** Version */
+            version: number;
+        };
         /** UserResponse */
         UserResponse: {
             /**
@@ -2733,6 +5022,11 @@ export interface components {
             msg: string;
             /** Error Type */
             type: string;
+        };
+        /** VersionBody */
+        VersionBody: {
+            /** Version */
+            version: number;
         };
         /** VisitCreateRequest */
         VisitCreateRequest: {
@@ -2861,6 +5155,20 @@ export interface components {
              * @default []
              */
             warnings: string[];
+        };
+        /** ResolveBody */
+        ehospital__modules__lis__critical_values_api__ResolveBody: {
+            /** Resolved Note */
+            resolved_note?: string | null;
+            /** Version */
+            version: number;
+        };
+        /** ResolveBody */
+        ehospital__modules__lis__qc_api__ResolveBody: {
+            /** Resolution Note */
+            resolution_note: string;
+            /** Version */
+            version: number;
         };
         /** TokenResponse */
         ehospital__modules__reception__api__visit_schemas__TokenResponse: {
@@ -3237,6 +5545,41 @@ export interface operations {
             };
         };
     };
+    update_consultation_draft_api_v1_clinical_consultations__consultation_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                consultation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConsultationUpdateRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConsultationResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     add_addendum_api_v1_clinical_consultations__consultation_id__addenda_post: {
         parameters: {
             query?: never;
@@ -3437,6 +5780,1671 @@ export interface operations {
             };
         };
     };
+    create_critical_value_api_v1_lab_critical_post: {
+        parameters: {
+            query: {
+                lab_result_id: string;
+                lab_order_item_id: string;
+                parameter_id: string;
+                value_numeric?: number | null;
+                value_text?: string | null;
+                unit?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabCriticalValueOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_escalations_api_v1_lab_critical_escalations_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabCriticalValueOut"][];
+                };
+            };
+        };
+    };
+    list_unacknowledged_critical_values_api_v1_lab_critical_unacknowledged_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabCriticalValueOut"][];
+                };
+            };
+        };
+    };
+    get_critical_value_api_v1_lab_critical__critical_value_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                critical_value_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabCriticalValueOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    acknowledge_critical_value_api_v1_lab_critical__critical_value_id__acknowledge_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                critical_value_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AcknowledgeBody"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabCriticalValueOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_critical_deliveries_api_v1_lab_critical__critical_value_id__deliveries_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                critical_value_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AlertDeliveryOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    resolve_critical_value_api_v1_lab_critical__critical_value_id__resolve_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                critical_value_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ehospital__modules__lis__critical_values_api__ResolveBody"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabCriticalValueOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_imports_api_v1_lab_imports_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabImportResponse"][];
+                };
+            };
+        };
+    };
+    stage_import_api_v1_lab_imports_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LabImportRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabImportResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    approve_import_api_v1_lab_imports__import_id__approve_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                import_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LabImportDecisionRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabImportResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    reject_import_api_v1_lab_imports__import_id__reject_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                import_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LabImportDecisionRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabImportResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_notifications_api_v1_lab_notifications_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabNotificationOut"][];
+                };
+            };
+        };
+    };
+    acknowledge_notification_api_v1_lab_notifications__notification_id__acknowledge_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                notification_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabNotificationOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_orders_api_v1_lab_orders_get: {
+        parameters: {
+            query: {
+                visit_id: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabOrderOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_order_api_v1_lab_orders_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateLabOrderRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabOrderOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_order_api_v1_lab_orders__order_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                order_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabOrderOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cancel_order_api_v1_lab_orders__order_id__cancel_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                order_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CancelOrderRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabOrderOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_parameters_api_v1_lab_parameters_get: {
+        parameters: {
+            query?: {
+                lab_test_id?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabParameterResponse"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_parameter_api_v1_lab_parameters_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LabParameterRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabParameterResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_parameter_api_v1_lab_parameters__parameter_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                parameter_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateLabParameterRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabParameterResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_profiles_api_v1_lab_profiles_get: {
+        parameters: {
+            query?: {
+                q?: string | null;
+                status?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabProfileResponse"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_profile_api_v1_lab_profiles_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LabProfileRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabProfileResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_profile_api_v1_lab_profiles__lab_profile_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                lab_profile_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LabProfileUpdateRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabProfileResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_published_report_api_v1_lab_published_reports__report_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                report_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabReportOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_published_results_api_v1_lab_published_results_get: {
+        parameters: {
+            query?: {
+                lab_order_item_id?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabResultOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_qc_records_api_v1_lab_qc_get: {
+        parameters: {
+            query?: {
+                lab_test_id?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QcRecordOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    record_qc_run_api_v1_lab_qc_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RecordQcBody"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QcRecordOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_qc_record_api_v1_lab_qc__qc_record_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                qc_record_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QcRecordOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    override_qc_record_api_v1_lab_qc__qc_record_id__override_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                qc_record_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OverrideBody"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QcRecordOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    resolve_qc_record_api_v1_lab_qc__qc_record_id__resolve_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                qc_record_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ehospital__modules__lis__qc_api__ResolveBody"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QcRecordOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_reference_ranges_api_v1_lab_reference_ranges_get: {
+        parameters: {
+            query: {
+                parameter_id: string;
+                on_date?: string | null;
+                age_days?: number | null;
+                sex?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReferenceRangeResponse"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_reference_range_api_v1_lab_reference_ranges_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReferenceRangeRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReferenceRangeResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_reports_api_v1_lab_reports_get: {
+        parameters: {
+            query?: {
+                lab_result_id?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabReportOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    verify_report_authenticity_api_v1_lab_reports_verify_get: {
+        parameters: {
+            query: {
+                code: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabReportOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_report_api_v1_lab_reports__report_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                report_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabReportOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_report_pdf_api_v1_lab_reports__report_id__pdf_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                report_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_results_for_order_item_api_v1_lab_results_get: {
+        parameters: {
+            query: {
+                lab_order_item_id: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabResultOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    enter_result_api_v1_lab_results_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EnterLabResultRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabResultOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_result_api_v1_lab_results__result_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                result_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabResultOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    amend_result_api_v1_lab_results__result_id__amend_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                result_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AmendBody"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabResultOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cancel_result_api_v1_lab_results__result_id__cancel_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                result_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VersionBody"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabResultOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    submit_result_api_v1_lab_results__result_id__submit_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                result_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VersionBody"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabResultOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    verify_result_api_v1_lab_results__result_id__verify_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                result_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VersionBody"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabResultOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_sample_api_v1_lab_samples_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateLabSampleRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabSampleOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_sample_api_v1_lab_samples__sample_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                sample_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabSampleOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    receive_sample_api_v1_lab_samples__sample_id__receive_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                sample_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VersionBody"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabSampleOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    recollect_sample_api_v1_lab_samples__sample_id__recollect_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                sample_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RecollectBody"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabSampleOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    reject_sample_api_v1_lab_samples__sample_id__reject_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                sample_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RejectBody"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabSampleOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_tests_api_v1_lab_tests_get: {
+        parameters: {
+            query?: {
+                q?: string | null;
+                status?: string | null;
+                category?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabTestResponse"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_test_api_v1_lab_tests_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LabTestRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabTestResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_test_api_v1_lab_tests__lab_test_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                lab_test_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LabTestUpdateRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabTestResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    deactivate_test_api_v1_lab_tests__lab_test_id__deactivate_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                lab_test_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabTestResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_medicines_api_v1_medicines_get: {
         parameters: {
             query?: {
@@ -3514,7 +7522,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["MedicineRequest"];
+                "application/json": components["schemas"]["MedicineUpdateRequest"];
             };
         };
         responses: {
@@ -4934,6 +8942,734 @@ export interface operations {
                 };
                 content: {
                     "application/json": string[];
+                };
+            };
+        };
+    };
+    alerts_api_v1_pharmacy_alerts_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    }[];
+                };
+            };
+        };
+    };
+    list_batches_api_v1_pharmacy_batches_get: {
+        parameters: {
+            query?: {
+                medicine_id?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    }[];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    quarantine_batch_api_v1_pharmacy_batches_quarantine_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["QuarantineRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    controlled_register_api_v1_pharmacy_controlled_drug_register_get: {
+        parameters: {
+            query?: {
+                medicine_id?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    }[];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    controlled_entry_api_v1_pharmacy_controlled_drug_register_entries_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ControlledEntryRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    dispense_api_v1_pharmacy_dispensings_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DispenseRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    dispensing_queue_api_v1_pharmacy_dispensings_queue_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    }[];
+                };
+            };
+        };
+    };
+    get_dispensing_api_v1_pharmacy_dispensings__dispensing_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                dispensing_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    } | null;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_units_api_v1_pharmacy_medicine_units_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    }[];
+                };
+            };
+        };
+    };
+    add_unit_api_v1_pharmacy_medicine_units_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AddUnitRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_medicines_api_v1_pharmacy_medicines_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    }[];
+                };
+            };
+        };
+    };
+    update_medicine_api_v1_pharmacy_medicines__medicine_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                medicine_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateMedicineRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_purchases_api_v1_pharmacy_purchases_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    }[];
+                };
+            };
+        };
+    };
+    create_purchase_api_v1_pharmacy_purchases_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PurchaseRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_returns_api_v1_pharmacy_returns_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    }[];
+                };
+            };
+        };
+    };
+    record_return_api_v1_pharmacy_returns_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReturnRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    resolve_return_api_v1_pharmacy_returns__return_id__resolve_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                return_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolveReturnRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_sales_api_v1_pharmacy_sales_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    }[];
+                };
+            };
+        };
+    };
+    create_sale_api_v1_pharmacy_sales_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaleRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    sale_labels_api_v1_pharmacy_sales__sale_id__labels_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                sale_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    }[];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    sale_receipt_api_v1_pharmacy_sales__sale_id__receipt_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                sale_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    stock_summary_api_v1_pharmacy_stock_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    }[];
+                };
+            };
+        };
+    };
+    correct_stock_api_v1_pharmacy_stock_corrections_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CorrectionRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_stock_transactions_api_v1_pharmacy_stock_transactions_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    }[];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
