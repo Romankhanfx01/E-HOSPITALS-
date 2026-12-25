@@ -234,6 +234,13 @@ MATRIX: dict[tuple[str, str], tuple[str, ...]] = {
     ("GET", "/api/v1/pharmacy/controlled-drug-register"): ("pharmacy:controlled_read",),
     ("POST", "/api/v1/pharmacy/controlled-drug-register/entries"): ("pharmacy:controlled_manage",),
     ("GET", "/api/v1/pharmacy/alerts"): ("pharmacy:alert_read",),
+    # Phase 5 radiology (RAD-001..005)
+    ("GET", "/api/v1/radiology/records"): ("radiology:read",),
+    ("POST", "/api/v1/radiology/records"): ("radiology:manage",),
+    ("GET", "/api/v1/radiology/records/{radiology_id}"): ("radiology:read",),
+    ("POST", "/api/v1/radiology/records/{radiology_id}/report"): ("radiology:report",),
+    ("POST", "/api/v1/radiology/records/{radiology_id}/refund"): ("radiology:refund",),
+    ("POST", "/api/v1/radiology/records/{radiology_id}/delete"): ("radiology:manage",),
 }
 
 PUBLIC = {
