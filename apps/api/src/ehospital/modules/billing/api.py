@@ -395,3 +395,137 @@ def consume_advance(
         expected_version=body.expected_version,
         actor=user.user_id,
     )
+
+
+class CreateApprovalRequest(BaseModel):
+    branch_id: UUID | None = None
+    request_type: str = Field(min_length=1, max_length=64)
+    entity_type: str = Field(min_length=1, max_length=64)
+    entity_id: UUID | None = None
+    requested_amount_minor: int | None = Field(default=None, ge=0)
+    reason: str | None = None
+
+
+class ApproveRequest(BaseModel):
+    expected_version: int = Field(ge=1)
+    decision_note: str | None = None
+
+
+class RejectRequest(BaseModel):
+    expected_version: int = Field(ge=1)
+    decision_note: str | None = None
+
+
+class CancelRequest(BaseModel):
+    expected_version: int = Field(ge=1)
+
+
+@router.post("/approvals", status_code=201)
+def create_approval_request(
+    body: CreateApprovalRequest,
+    db: Session = Depends(get_db),
+    user: CurrentUser = Depends(require_permissions("billing:manage")),
+) -> dict[str, Any]:
+    branch_id = body.branch_id or user.branch_id
+    return _svc(db).create_approval_request(
+        hospital_id=user.hospital_id,
+        branch_id=branch_id,
+        request_type=body.request_type,
+        entity_type=body.entity_type,
+        entity_id=body.entity_id,
+        requested_amount_minor=body.requested_amount_minor,
+        reason=body.reason,
+        actor=user.user_id,
+    )
+
+
+@router.get("/approvals")
+def list_approval_requests(
+    branch_id: UUID | None = None,
+    status: str | None = None,
+    offset: int = 0,
+    limit: int = 50,
+    db: Session = Depends(get_db),
+    user: CurrentUser = Depends(require_permissions("billing:read")),
+) -> dict[str, Any]:
+    bid = branch_id or user.branch_id
+    items, total = _svc(db).list_approval_requests(
+        hospital_id=user.hospital_id,
+        branch_id=bid,
+        status=status,
+        offset=offset,
+        limit=limit,
+    )
+    return {"items": items, "total": total}
+
+
+@router.get("/approvals/{approval_request_id}")
+def get_approval_request(
+    approval_request_id: UUID,
+    db: Session = Depends(get_db),
+    user: CurrentUser = Depends(require_permissions("billing:read")),
+) -> dict[str, Any]:
+    item = _svc(db).get_approval_request(approval_request_id, hospital_id=user.hospital_id)
+    if item is None:
+        from fastapi import HTTPException
+        raise HTTPException(status_code=404, detail="approval request not found")
+    return item
+
+
+@router.post("/approvals/{approval_request_id}/approve")
+def approve_approval_request(
+    approval_request_id: UUID,
+    body: ApproveRequest,
+    db: Session = Depends(get_db),
+    user: CurrentUser = Depends(require_permissions("billing:manage")),
+) -> dict[str, Any]:
+    return _svc(db).approve_approval_request(
+        approval_request_id,
+        hospital_id=user.hospital_id,
+        expected_version=body.expected_version,
+        actor=user.user_id,
+        decision_note=body.decision_note,
+    )
+
+
+@router.post("/approvals/{approval_request_id}/reject")
+def reject_approval_request(
+    approval_request_id: UUID,
+    body: RejectRequest,
+    db: Session = Depends(get_db),
+    user: CurrentUser = Depends(require_permissions("billing:manage")),
+) -> dict[str, Any]:
+    return _svc(db).reject_approval_request(
+        approval_request_id,
+        hospital_id=user.hospital_id,
+        expected_version=body.expected_version,
+        actor=user.user_id,
+        decision_note=body.decision_note,
+    )
+
+
+@router.post("/approvals/{approval_request_id}/cancel")
+def cancel_approval_request(
+    approval_request_id: UUID,
+    body: CancelRequest,
+    db: Session = Depends(get_db),
+    user: CurrentUser = Depends(require_permissions("billing:manage")),
+) -> dict[str, Any]:
+    return _svc(db).cancel_approval_request(
+        approval_request_id,
+        hospital_id=user.hospital_id,
+        expected_version=body.expected_version,
+        actor=user.user_id,
+    )
+
+
+@router.get("/approvals/matrix")
+def list_approval_matrix(
+    request_type: str | None = None,
+    db: Session = Depends(get_db),
+    user: CurrentUser = Depends(require_permissions("billing:read")),
+) -> list[dict[str, Any]]:
+    return _svc(db).list_approval_matrix(
+        hospital_id=user.hospital_id,
+        request_type=request_type,
+    )
