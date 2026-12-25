@@ -174,3 +174,66 @@ class AdvanceRepository(Protocol):
         expected_version: int,
         consumed_by: UUID,
     ) -> dict[str, Any]: ...
+
+
+class ApprovalRepository(Protocol):
+    def create_approval_request(
+        self,
+        *,
+        hospital_id: UUID,
+        branch_id: UUID,
+        request_type: str,
+        entity_type: str,
+        entity_id: UUID | None,
+        requested_amount_minor: int | None,
+        reason: str | None,
+        requested_by: UUID,
+    ) -> dict[str, Any]: ...
+
+    def list_approval_requests(
+        self,
+        *,
+        hospital_id: UUID,
+        branch_id: UUID | None = None,
+        status: str | None = None,
+        offset: int = 0,
+        limit: int = 50,
+    ) -> tuple[list[dict[str, Any]], int]: ...
+
+    def get_approval_request(self, approval_request_id: UUID, *, hospital_id: UUID) -> dict[str, Any] | None: ...
+
+    def approve_approval_request(
+        self,
+        approval_request_id: UUID,
+        *,
+        hospital_id: UUID,
+        expected_version: int,
+        decided_by: UUID,
+        decision_note: str | None,
+    ) -> dict[str, Any]: ...
+
+    def reject_approval_request(
+        self,
+        approval_request_id: UUID,
+        *,
+        hospital_id: UUID,
+        expected_version: int,
+        decided_by: UUID,
+        decision_note: str | None,
+    ) -> dict[str, Any]: ...
+
+    def cancel_approval_request(
+        self,
+        approval_request_id: UUID,
+        *,
+        hospital_id: UUID,
+        expected_version: int,
+        decided_by: UUID,
+    ) -> dict[str, Any]: ...
+
+    def list_approval_matrix(
+        self,
+        *,
+        hospital_id: UUID,
+        request_type: str | None = None,
+    ) -> list[dict[str, Any]]: ...
