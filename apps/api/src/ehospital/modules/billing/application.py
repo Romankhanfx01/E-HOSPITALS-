@@ -196,3 +196,107 @@ class BillingService:
             ))
         except ValueError as exc:
             raise AppError("BILL_VERSION_CONFLICT", str(exc), 409) from exc
+
+
+    def create_payment(
+        self,
+        *,
+        hospital_id: UUID,
+        branch_id: UUID,
+        invoice_id: UUID | None = None,
+        patient_id: UUID | None = None,
+        amount_minor: int,
+        payment_method: str = "CASH",
+        payment_type: str = "PAYMENT",
+        status: str = "COMPLETED",
+        reference_no: str | None = None,
+        currency: str = "PKR",
+        idempotency_key: str | None = None,
+        actor: UUID,
+    ) -> dict[str, Any]:
+        return cast(dict[str, Any], self._repo.create_payment(
+            hospital_id=hospital_id,
+            branch_id=branch_id,
+            invoice_id=invoice_id,
+            patient_id=patient_id,
+            amount_minor=amount_minor,
+            payment_method=payment_method,
+            payment_type=payment_type,
+            status=status,
+            reference_no=reference_no,
+            currency=currency,
+            idempotency_key=idempotency_key,
+            created_by=actor,
+        ))
+
+    def list_payments(
+        self,
+        *,
+        hospital_id: UUID,
+        branch_id: UUID | None = None,
+        invoice_id: UUID | None = None,
+        offset: int = 0,
+        limit: int = 50,
+    ) -> tuple[list[dict[str, Any]], int]:
+        rows, total = self._repo.list_payments(
+            hospital_id=hospital_id, branch_id=branch_id, invoice_id=invoice_id, offset=offset, limit=limit
+        )
+        return cast(list[dict[str, Any]], rows), int(total)
+
+    def get_payment(self, payment_id: UUID, *, hospital_id: UUID) -> dict[str, Any] | None:
+        r = self._repo.get_payment(payment_id, hospital_id=hospital_id)
+        return cast(dict[str, Any], r) if r is not None else None
+
+    def create_advance(
+        self,
+        *,
+        hospital_id: UUID,
+        branch_id: UUID,
+        patient_id: UUID,
+        amount_minor: int,
+        currency: str = "PKR",
+        actor: UUID,
+    ) -> dict[str, Any]:
+        return cast(dict[str, Any], self._repo.create_advance(
+            hospital_id=hospital_id,
+            branch_id=branch_id,
+            patient_id=patient_id,
+            amount_minor=amount_minor,
+            currency=currency,
+            created_by=actor,
+        ))
+
+    def list_advances(
+        self,
+        *,
+        hospital_id: UUID,
+        branch_id: UUID | None = None,
+        patient_id: UUID | None = None,
+        offset: int = 0,
+        limit: int = 50,
+    ) -> tuple[list[dict[str, Any]], int]:
+        rows, total = self._repo.list_advances(
+            hospital_id=hospital_id, branch_id=branch_id, patient_id=patient_id, offset=offset, limit=limit
+        )
+        return cast(list[dict[str, Any]], rows), int(total)
+
+    def get_advance(self, advance_id: UUID, *, hospital_id: UUID) -> dict[str, Any] | None:
+        r = self._repo.get_advance(advance_id, hospital_id=hospital_id)
+        return cast(dict[str, Any], r) if r is not None else None
+
+    def consume_advance(
+        self,
+        advance_id: UUID,
+        *,
+        hospital_id: UUID,
+        amount_minor: int,
+        expected_version: int,
+        actor: UUID,
+    ) -> dict[str, Any]:
+        try:
+            return cast(dict[str, Any], self._repo.consume_advance(
+                advance_id, hospital_id=hospital_id, amount_minor=amount_minor,
+                expected_version=expected_version, consumed_by=actor
+            ))
+        except ValueError as exc:
+            raise AppError("BILL_VERSION_CONFLICT", str(exc), 409) from exc
