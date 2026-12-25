@@ -529,3 +529,99 @@ def list_approval_matrix(
         hospital_id=user.hospital_id,
         request_type=request_type,
     )
+
+
+class OpenShiftRequest(BaseModel):
+    branch_id: UUID | None = None
+    cashier_id: UUID | None = None
+    opening_float_minor: int = Field(default=0, ge=0)
+    currency: str = Field(default="PKR", min_length=1, max_length=8)
+
+
+class CloseShiftRequest(BaseModel):
+    closing_float_minor: int | None = None
+    expected_version: int = Field(ge=1)
+
+
+@router.post("/cashier-shifts", status_code=201)
+def open_shift(
+    body: OpenShiftRequest,
+    db: Session = Depends(get_db),
+    user: CurrentUser = Depends(require_permissions("billing:manage")),
+) -> dict[str, Any]:
+    branch_id = body.branch_id or user.branch_id
+    cashier_id = body.cashier_id or user.user_id
+    return _svc(db).open_shift(
+        hospital_id=user.hospital_id,
+        branch_id=branch_id,
+        cashier_id=cashier_id,
+        opening_float_minor=body.opening_float_minor,
+        currency=body.currency,
+        actor=user.user_id,
+    )
+
+
+@router.get("/cashier-shifts")
+def list_shifts(
+    branch_id: UUID | None = None,
+    cashier_id: UUID | None = None,
+    status: str | None = None,
+    offset: int = 0,
+    limit: int = 50,
+    db: Session = Depends(get_db),
+    user: CurrentUser = Depends(require_permissions("billing:read")),
+) -> dict[str, Any]:
+    bid = branch_id or user.branch_id
+    items, total = _svc(db).list_shifts(
+        hospital_id=user.hospital_id,
+        branch_id=bid,
+        cashier_id=cashier_id,
+        status=status,
+        offset=offset,
+        limit=limit,
+    )
+    return {"items": items, "total": total}
+
+
+@router.get("/cashier-shifts/{shift_id}")
+def get_shift(
+    shift_id: UUID,
+    db: Session = Depends(get_db),
+    user: CurrentUser = Depends(require_permissions("billing:read")),
+) -> dict[str, Any]:
+    item = _svc(db).get_shift(shift_id, hospital_id=user.hospital_id)
+    if item is None:
+        from fastapi import HTTPException
+        raise HTTPException(status_code=404, detail="cashier shift not found")
+    return item
+
+
+@router.post("/cashier-shifts/{shift_id}/close")
+def close_shift(
+    shift_id: UUID,
+    body: CloseShiftRequest,
+    db: Session = Depends(get_db),
+    user: CurrentUser = Depends(require_permissions("billing:manage")),
+) -> dict[str, Any]:
+    return _svc(db).close_shift(
+        shift_id,
+        hospital_id=user.hospital_id,
+        expected_version=body.expected_version,
+        closing_float_minor=body.closing_float_minor,
+        actor=user.user_id,
+    )
+
+
+@router.post("/cashier-shifts/{shift_id}/reconcile")
+def reconcile_shift(
+    shift_id: UUID,
+    body: CloseShiftRequest,
+    db: Session = Depends(get_db),
+    user: CurrentUser = Depends(require_permissions("billing:manage")),
+) -> dict[str, Any]:
+    return _svc(db).reconcile_shift(
+        shift_id,
+        hospital_id=user.hospital_id,
+        expected_version=body.expected_version,
+        actor=user.user_id,
+    )
