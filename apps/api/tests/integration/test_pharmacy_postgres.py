@@ -16,6 +16,7 @@ Covers:
   - Alerts listing
   - OpenAPI consistency
 """
+
 from __future__ import annotations
 
 import os
@@ -64,6 +65,7 @@ def login(client: TestClient, username: str) -> dict[str, str]:
 # ---------------------------------------------------------------------------
 # Auth & RBAC
 # ---------------------------------------------------------------------------
+
 
 def test_pharmacy_routes_require_auth(client: TestClient) -> None:
     for method, path in [
@@ -115,6 +117,7 @@ def test_rbac_auditor_read_only(client: TestClient) -> None:
 # Stock & Medicines
 # ---------------------------------------------------------------------------
 
+
 def test_stock_listing_shape(client: TestClient) -> None:
     admin = login(client, "demo.admin")
     resp = client.get("/api/v1/pharmacy/stock", headers=admin)
@@ -151,6 +154,7 @@ def test_alerts_listing(client: TestClient) -> None:
 # Dispensing
 # ---------------------------------------------------------------------------
 
+
 def test_dispensing_queue(client: TestClient) -> None:
     admin = login(client, "demo.admin")
     resp = client.get("/api/v1/pharmacy/dispensings/queue", headers=admin)
@@ -160,6 +164,7 @@ def test_dispensing_queue(client: TestClient) -> None:
 # ---------------------------------------------------------------------------
 # POS Sales + Tagged Receipt (ADR-007)
 # ---------------------------------------------------------------------------
+
 
 def test_sales_listing(client: TestClient) -> None:
     admin = login(client, "demo.admin")
@@ -187,6 +192,7 @@ def test_receipt_tagged_interim(client: TestClient) -> None:
 # Returns
 # ---------------------------------------------------------------------------
 
+
 def test_returns_listing(client: TestClient) -> None:
     admin = login(client, "demo.admin")
     resp = client.get("/api/v1/pharmacy/returns", headers=admin)
@@ -197,6 +203,7 @@ def test_returns_listing(client: TestClient) -> None:
 # Controlled Drugs
 # ---------------------------------------------------------------------------
 
+
 def test_controlled_drug_register(client: TestClient) -> None:
     admin = login(client, "demo.admin")
     resp = client.get("/api/v1/pharmacy/controlled-drug-register", headers=admin)
@@ -206,6 +213,7 @@ def test_controlled_drug_register(client: TestClient) -> None:
 # ---------------------------------------------------------------------------
 # OpenAPI
 # ---------------------------------------------------------------------------
+
 
 def test_openapi_includes_pharmacy(client: TestClient) -> None:
     paths = client.get("/openapi.json").json()["paths"]
