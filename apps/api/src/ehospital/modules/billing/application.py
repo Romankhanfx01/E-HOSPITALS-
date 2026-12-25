@@ -405,3 +405,78 @@ class BillingService:
         return cast(list[dict[str, Any]], self._repo.list_approval_matrix(
             hospital_id=hospital_id, request_type=request_type,
         ))
+
+
+    def open_shift(
+        self,
+        *,
+        hospital_id: UUID,
+        branch_id: UUID,
+        cashier_id: UUID,
+        opening_float_minor: int,
+        currency: str = "PKR",
+        actor: UUID,
+    ) -> dict[str, Any]:
+        return cast(dict[str, Any], self._repo.open_shift(
+            hospital_id=hospital_id,
+            branch_id=branch_id,
+            cashier_id=cashier_id,
+            opening_float_minor=opening_float_minor,
+            currency=currency,
+            opened_by=actor,
+        ))
+
+    def list_shifts(
+        self,
+        *,
+        hospital_id: UUID,
+        branch_id: UUID | None = None,
+        cashier_id: UUID | None = None,
+        status: str | None = None,
+        offset: int = 0,
+        limit: int = 50,
+    ) -> tuple[list[dict[str, Any]], int]:
+        rows, total = self._repo.list_shifts(
+            hospital_id=hospital_id, branch_id=branch_id, cashier_id=cashier_id,
+            status=status, offset=offset, limit=limit,
+        )
+        return cast(list[dict[str, Any]], rows), int(total)
+
+    def get_shift(self, shift_id: UUID, *, hospital_id: UUID) -> dict[str, Any] | None:
+        r = self._repo.get_shift(shift_id, hospital_id=hospital_id)
+        return cast(dict[str, Any], r) if r is not None else None
+
+    def close_shift(
+        self,
+        shift_id: UUID,
+        *,
+        hospital_id: UUID,
+        expected_version: int,
+        closing_float_minor: int | None,
+        actor: UUID,
+    ) -> dict[str, Any]:
+        try:
+            return cast(dict[str, Any], self._repo.close_shift(
+                shift_id, hospital_id=hospital_id,
+                expected_version=expected_version,
+                closing_float_minor=closing_float_minor,
+                closed_by=actor,
+            ))
+        except ValueError as exc:
+            raise AppError("BILL_VERSION_CONFLICT", str(exc), 409) from exc
+
+    def reconcile_shift(
+        self,
+        shift_id: UUID,
+        *,
+        hospital_id: UUID,
+        expected_version: int,
+        actor: UUID,
+    ) -> dict[str, Any]:
+        try:
+            return cast(dict[str, Any], self._repo.reconcile_shift(
+                shift_id, hospital_id=hospital_id,
+                expected_version=expected_version, reconciled_by=actor,
+            ))
+        except ValueError as exc:
+            raise AppError("BILL_VERSION_CONFLICT", str(exc), 409) from exc
