@@ -354,3 +354,196 @@ class PostgresBillingRepository:
         if row is None:
             raise ValueError("version conflict or already deleted")
         return dict(row)
+
+
+    def create_payment(
+        self,
+        *,
+        hospital_id: UUID,
+        branch_id: UUID,
+        invoice_id: UUID | None,
+        patient_id: UUID | None,
+        amount_minor: int,
+        payment_method: str,
+        payment_type: str,
+        status: str,
+        reference_no: str | None,
+        currency: str,
+        idempotency_key: str | None,
+        created_by: UUID,
+    ) -> dict[str, Any]:
+        row = self._s.execute(
+            text(
+                """
+                INSERT INTO ehospital.payments
+                  (hospital_id, branch_id, invoice_id, patient_id, amount_minor, payment_method,
+                   payment_type, status, reference_no, currency, idempotency_key, created_by, updated_by)
+                VALUES (:h, :b, :inv, :p, :am, :pm, :pt, :st, :ref, :cur, :key, :cb, :cb)
+                RETURNING payment_id, hospital_id, branch_id, invoice_id, patient_id, amount_minor,
+                          payment_method, payment_type, status, reference_no, currency,
+                          version, created_by, created_at, updated_at
+                """
+            ),
+            {"h": hospital_id, "b": branch_id, "inv": invoice_id, "p": patient_id, "am": amount_minor,
+             "pm": payment_method, "pt": payment_type, "st": status, "ref": reference_no,
+             "cur": currency, "key": idempotency_key, "cb": created_by},
+        ).mappings().first()
+        assert row is not None
+        # update invoice amount_paid if invoice linked
+        if invoice_id is not None and status == "COMPLETED":
+            self._s.execute(
+                text(
+                    """
+                    UPDATE ehospital.invoices
+                    SET amount_paid_minor = amount_paid_minor + :am,
+                        status = CASE WHEN amount_paid_minor + :am >= total_minor THEN 'PAID' ELSE 'PARTIAL' END,
+                        updated_at = now()
+                    WHERE invoice_id = :inv
+                    """
+                ),
+                {"inv": invoice_id, "am": amount_minor},
+            )
+        return dict(row)
+
+    def list_payments(
+        self,
+        *,
+        hospital_id: UUID,
+        branch_id: UUID | None = None,
+        invoice_id: UUID | None = None,
+        offset: int = 0,
+        limit: int = 50,
+    ) -> tuple[list[dict[str, Any]], int]:
+        where = ["hospital_id = :h", "deleted_at IS NULL"]
+        params: dict[str, Any] = {"h": hospital_id, "off": offset, "lim": limit}
+        if branch_id is not None:
+            where.append("branch_id = :b")
+            params["b"] = branch_id
+        if invoice_id is not None:
+            where.append("invoice_id = :inv")
+            params["inv"] = invoice_id
+        w = " AND ".join(where)
+        total = self._s.execute(text(f"SELECT count(*) FROM ehospital.payments WHERE {w}"), params).scalar_one()
+        rows = self._s.execute(
+            text(f"""
+                SELECT payment_id, hospital_id, branch_id, invoice_id, patient_id, amount_minor,
+                       payment_method, payment_type, status, reference_no, currency,
+                       version, created_by, created_at, updated_at
+                FROM ehospital.payments WHERE {w}
+                ORDER BY created_at DESC OFFSET :off LIMIT :lim
+            """),
+            params,
+        ).mappings().all()
+        return [dict(r) for r in rows], int(total)
+
+    def get_payment(self, payment_id: UUID, *, hospital_id: UUID) -> dict[str, Any] | None:
+        row = self._s.execute(
+            text(
+                """
+                SELECT payment_id, hospital_id, branch_id, invoice_id, patient_id, amount_minor,
+                       payment_method, payment_type, status, reference_no, currency,
+                       version, created_by, created_at, updated_at, deleted_at
+                FROM ehospital.payments
+                WHERE payment_id = :id AND hospital_id = :h
+                """
+            ),
+            {"id": payment_id, "h": hospital_id},
+        ).mappings().first()
+        return dict(row) if row else None
+
+    def create_advance(
+        self,
+        *,
+        hospital_id: UUID,
+        branch_id: UUID,
+        patient_id: UUID,
+        amount_minor: int,
+        currency: str,
+        created_by: UUID,
+    ) -> dict[str, Any]:
+        row = self._s.execute(
+            text(
+                """
+                INSERT INTO ehospital.advances
+                  (hospital_id, branch_id, patient_id, amount_minor, balance_minor, currency, created_by, updated_by)
+                VALUES (:h, :b, :p, :am, :am, :cur, :cb, :cb)
+                RETURNING advance_id, hospital_id, branch_id, patient_id, amount_minor, balance_minor,
+                          status, currency, version, created_by, created_at, updated_at
+                """
+            ),
+            {"h": hospital_id, "b": branch_id, "p": patient_id, "am": amount_minor, "cur": currency, "cb": created_by},
+        ).mappings().first()
+        assert row is not None
+        return dict(row)
+
+    def list_advances(
+        self,
+        *,
+        hospital_id: UUID,
+        branch_id: UUID | None = None,
+        patient_id: UUID | None = None,
+        offset: int = 0,
+        limit: int = 50,
+    ) -> tuple[list[dict[str, Any]], int]:
+        where = ["hospital_id = :h", "deleted_at IS NULL"]
+        params: dict[str, Any] = {"h": hospital_id, "off": offset, "lim": limit}
+        if branch_id is not None:
+            where.append("branch_id = :b")
+            params["b"] = branch_id
+        if patient_id is not None:
+            where.append("patient_id = :p")
+            params["p"] = patient_id
+        w = " AND ".join(where)
+        total = self._s.execute(text(f"SELECT count(*) FROM ehospital.advances WHERE {w}"), params).scalar_one()
+        rows = self._s.execute(
+            text(f"""
+                SELECT advance_id, hospital_id, branch_id, patient_id, amount_minor, balance_minor,
+                       status, currency, version, created_by, created_at, updated_at
+                FROM ehospital.advances WHERE {w}
+                ORDER BY created_at DESC OFFSET :off LIMIT :lim
+            """),
+            params,
+        ).mappings().all()
+        return [dict(r) for r in rows], int(total)
+
+    def get_advance(self, advance_id: UUID, *, hospital_id: UUID) -> dict[str, Any] | None:
+        row = self._s.execute(
+            text(
+                """
+                SELECT advance_id, hospital_id, branch_id, patient_id, amount_minor, balance_minor,
+                       status, currency, version, created_by, created_at, updated_at, deleted_at
+                FROM ehospital.advances
+                WHERE advance_id = :id AND hospital_id = :h
+                """
+            ),
+            {"id": advance_id, "h": hospital_id},
+        ).mappings().first()
+        return dict(row) if row else None
+
+    def consume_advance(
+        self,
+        advance_id: UUID,
+        *,
+        hospital_id: UUID,
+        amount_minor: int,
+        expected_version: int,
+        consumed_by: UUID,
+    ) -> dict[str, Any]:
+        row = self._s.execute(
+            text(
+                """
+                UPDATE ehospital.advances
+                SET balance_minor = balance_minor - :am,
+                    status = CASE WHEN balance_minor - :am <= 0 THEN 'CONSUMED' ELSE status END,
+                    version = version + 1, updated_at = now(), updated_by = :u
+                WHERE advance_id = :id AND hospital_id = :h AND version = :ev
+                  AND deleted_at IS NULL AND balance_minor >= :am
+                RETURNING advance_id, hospital_id, branch_id, patient_id, amount_minor, balance_minor,
+                          status, currency, version, created_by, created_at, updated_at
+                """
+            ),
+            {"id": advance_id, "h": hospital_id, "am": amount_minor, "ev": expected_version, "u": consumed_by},
+        ).mappings().first()
+        if row is None:
+            raise ValueError("version conflict or insufficient balance")
+        return dict(row)
