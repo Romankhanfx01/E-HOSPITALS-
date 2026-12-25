@@ -237,3 +237,48 @@ class ApprovalRepository(Protocol):
         hospital_id: UUID,
         request_type: str | None = None,
     ) -> list[dict[str, Any]]: ...
+
+
+class CashierShiftRepository(Protocol):
+    def open_shift(
+        self,
+        *,
+        hospital_id: UUID,
+        branch_id: UUID,
+        cashier_id: UUID,
+        opening_float_minor: int,
+        currency: str,
+        opened_by: UUID,
+    ) -> dict[str, Any]: ...
+
+    def list_shifts(
+        self,
+        *,
+        hospital_id: UUID,
+        branch_id: UUID | None = None,
+        cashier_id: UUID | None = None,
+        status: str | None = None,
+        offset: int = 0,
+        limit: int = 50,
+    ) -> tuple[list[dict[str, Any]], int]: ...
+
+    def get_shift(self, shift_id: UUID, *, hospital_id: UUID) -> dict[str, Any] | None: ...
+
+    def close_shift(
+        self,
+        shift_id: UUID,
+        *,
+        hospital_id: UUID,
+        expected_version: int,
+        closing_float_minor: int | None,
+        closed_by: UUID,
+    ) -> dict[str, Any]: ...
+
+    def reconcile_shift(
+        self,
+        shift_id: UUID,
+        *,
+        hospital_id: UUID,
+        expected_version: int,
+        reconciled_by: UUID,
+    ) -> dict[str, Any]: ...
