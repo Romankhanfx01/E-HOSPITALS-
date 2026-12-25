@@ -1,0 +1,132 @@
+"""HTTP API for Phase 6.1 charge capture (BIL-001)."""
+
+from __future__ import annotations
+
+from typing import Any
+from uuid import UUID
+
+from fastapi import APIRouter, Depends
+from pydantic import BaseModel, Field
+from sqlalchemy.orm import Session
+
+from ehospital.modules.identity.contracts import CurrentUser, get_db
+from ehospital.modules.organization.api.dependencies import require_permissions
+
+from .application import BillingService
+from .infrastructure import PostgresBillingRepository
+
+router = APIRouter(prefix="/api/v1/billing", tags=["billing"])
+
+
+def _svc(db: Session) -> BillingService:
+    return BillingService(PostgresBillingRepository(db))
+
+
+class IngestRequest(BaseModel):
+    branch_id: UUID | None = None
+    patient_id: UUID | None = None
+    source_module: str = Field(min_length=1, max_length=64)
+    source_aggregate_id: UUID | None = None
+    event_type: str = Field(min_length=1, max_length=128)
+    amount_minor: int = Field(default=0, ge=0)
+    currency: str = Field(default="PKR", min_length=1, max_length=8)
+    idempotency_key: str = Field(min_length=1, max_length=120)
+
+
+class MarkBilledRequest(BaseModel):
+    invoice_id: UUID
+    expected_version: int = Field(ge=1)
+
+
+class VoidRequest(BaseModel):
+    expected_version: int = Field(ge=1)
+
+
+class ListQuery(BaseModel):
+    branch_id: UUID | None = None
+    status: str | None = None
+    offset: int = Field(default=0, ge=0)
+    limit: int = Field(default=50, ge=1, le=200)
+
+
+@router.get("/charges")
+def list_charges(
+    q: ListQuery = Depends(),
+    db: Session = Depends(get_db),
+    user: CurrentUser = Depends(require_permissions("billing:read")),
+) -> dict[str, Any]:
+    branch_id = q.branch_id or user.branch_id
+    items, total = _svc(db).list_events(
+        hospital_id=user.hospital_id,
+        branch_id=branch_id,
+        status=q.status,
+        offset=q.offset,
+        limit=q.limit,
+    )
+    return {"items": items, "total": total}
+
+
+@router.post("/charges", status_code=201)
+def ingest_charge(
+    body: IngestRequest,
+    db: Session = Depends(get_db),
+    user: CurrentUser = Depends(require_permissions("billing:manage")),
+) -> dict[str, Any]:
+    branch_id = body.branch_id or user.branch_id
+    return _svc(db).ingest(
+        hospital_id=user.hospital_id,
+        branch_id=branch_id,
+        patient_id=body.patient_id,
+        source_module=body.source_module,
+        source_aggregate_id=body.source_aggregate_id,
+        event_type=body.event_type,
+        amount_minor=body.amount_minor,
+        currency=body.currency,
+        idempotency_key=body.idempotency_key,
+        actor=user.user_id,
+    )
+
+
+@router.get("/charges/{charge_event_id}")
+def get_charge(
+    charge_event_id: UUID,
+    db: Session = Depends(get_db),
+    user: CurrentUser = Depends(require_permissions("billing:read")),
+) -> dict[str, Any]:
+    item = _svc(db).get_event(charge_event_id, hospital_id=user.hospital_id)
+    if item is None:
+        from fastapi import HTTPException
+
+        raise HTTPException(status_code=404, detail="charge event not found")
+    return item
+
+
+@router.post("/charges/{charge_event_id}/bill")
+def bill_charge(
+    charge_event_id: UUID,
+    body: MarkBilledRequest,
+    db: Session = Depends(get_db),
+    user: CurrentUser = Depends(require_permissions("billing:manage")),
+) -> dict[str, Any]:
+    return _svc(db).mark_billed(
+        charge_event_id,
+        hospital_id=user.hospital_id,
+        invoice_id=body.invoice_id,
+        expected_version=body.expected_version,
+        actor=user.user_id,
+    )
+
+
+@router.delete("/charges/{charge_event_id}")
+def void_charge(
+    charge_event_id: UUID,
+    body: VoidRequest,
+    db: Session = Depends(get_db),
+    user: CurrentUser = Depends(require_permissions("billing:manage")),
+) -> dict[str, Any]:
+    return _svc(db).void_event(
+        charge_event_id,
+        hospital_id=user.hospital_id,
+        expected_version=body.expected_version,
+        actor=user.user_id,
+    )
