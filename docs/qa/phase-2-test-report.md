@@ -5,7 +5,7 @@
 ## Environment
 
 - **PostgreSQL:** Native PostgreSQL 15 user-owned cluster at `C:/Users/ABD/.local/share/ehospital-pg`, `127.0.0.1:5432`, role `ehospital`/`ehospital`
-- **Databases:** `ehospital` and `ehospital_test`, both at Alembic head `0018`
+- **Databases:** `ehospital` and `ehospital_test`, both at Alembic head `0025`
 - **API:** Native on `127.0.0.1:8000` with `DATABASE_URL`, `JWT_SECRET_KEY`, `SECRET_KEY`
 - **Frontend:** `pnpm dev` on `http://localhost:5173`
 - **E2E browser:** Chromium headless shell via `E2E_CHROMIUM_PATH`, real demo credentials (`demo.reception`, `demo.doctor` / `DemoPass123!`) against the live API
@@ -15,15 +15,25 @@
 | Gate | Result | Evidence |
 |------|--------|----------|
 | PostgreSQL cluster native (not Docker) | PASS | `C:/Users/ABD/.local/share/ehospital-pg` on `127.0.0.1:5432` |
-| Alembic migrations to head `0018` | PASS | `uv run --project apps/api alembic -c apps/api/alembic.ini upgrade head` |
+| Alembic migrations to head `0025` | PASS | `uv run --project apps/api alembic -c apps/api/alembic.ini upgrade head` |
 | PostgreSQL integration tests | **5/5 passed** | Branch scoping, optimistic locking, deceased-patient protection, audit behavior |
-| Full backend pytest suite | **466 passed** | Real PostgreSQL, Alembic head `0018` |
-| Live API probe | **29/29 passed** | `http://127.0.0.1:8000/health/live` and all API endpoints |
+| Full backend pytest suite | **561 passed, 1 skipped** | Real PostgreSQL, Alembic head `0025`; includes the new NULL-`credential_expiry` regression test |
+| Live API probe | **30/30 passed** | `http://127.0.0.1:8000/health/live` and all API endpoints, incl. RBAC negative assertions |
 | Frontend typecheck | EXIT=0 | `pnpm typecheck` |
 | Frontend lint | EXIT=0 | `pnpm lint` |
 | Frontend vitest | **72 passed** | `pnpm test` |
 | `git diff --check` | PASS | No whitespace/conflict markers |
 | Live browser E2E (Playwright BDD) | **7/7 Phase 2 OPD scenarios passed** | REC-03 (1), REC-04 (2), OPD-01 (2), OPD-02 (2) — all against live API with real credentials |
+| Live browser E2E re-run (after Chromium headless-shell repair) | PENDING | 12 earlier failures were an environment defect (missing `chromium_headless_shell-1208`), not application defects; re-run in progress |
+
+### Live API probe details
+
+The probe (`scripts/probe_api.py`) runs 30 read-only/negative checks against the live API with all four demo users: happy paths, the `{code,message,correlation_id}` envelope on failures, and RBAC negatives. Two findings were fixed during this pass:
+
+1. **`GET /api/v1/organization/doctors` returned 422.** `DoctorResponse.credential_expiry` was a non-nullable `date` while the DB column is nullable. The response schema now declares `date | None`, and the deterministic seed sets `credential_expiry='2027-12-31'` on the synthetic doctor (`SYN-DOC-001`) instead of leaving it NULL. The seed now sets `credential_expiry='2027-12-31'`, and a regression test (`test_doctor_response_accepts_null_credential_expiry`) pins the nullable response schema.
+2. **`GET /api/v1/reception/appointments` returned 403 for `demo.admin`.** This was correct RBAC, not an application bug: the RBAC matrix requires `reception:appointment_manage`, which admin does not hold. The probe now uses `demo.reception` for the positive case and asserts that `demo.doctor` receives a `FORBIDDEN` envelope with `correlation_id`.
+
+### Remaining gate evidence
 
 ### Live browser E2E details
 
