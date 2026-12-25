@@ -140,7 +140,12 @@ def seed(session: Session) -> dict[str, int]:
                 "VALUES (:id, :hospital, :user_id, 'DEMO-DOC-001', 'Synthetic Demo Doctor', :branch, "
                 "'demo.doctor@synthetic.example.invalid', 'Consultant')"
             ),
-            {"id": STAFF_DOCTOR, "hospital": HOSPITAL_ID, "user_id": USER_DOCTOR, "branch": BRANCH_MAIN},
+            {
+                "id": STAFF_DOCTOR,
+                "hospital": HOSPITAL_ID,
+                "user_id": USER_DOCTOR,
+                "branch": BRANCH_MAIN,
+            },
         )
         staff_id = STAFF_DOCTOR
     else:
@@ -152,30 +157,48 @@ def seed(session: Session) -> dict[str, int]:
                 "email='demo.doctor@synthetic.example.invalid', designation='Consultant' "
                 "WHERE staff_id=:id"
             ),
-            {"id": staff_id, "hospital": HOSPITAL_ID, "user_id": USER_DOCTOR, "branch": BRANCH_MAIN},
+            {
+                "id": staff_id,
+                "hospital": HOSPITAL_ID,
+                "user_id": USER_DOCTOR,
+                "branch": BRANCH_MAIN,
+            },
         )
     existing_doctor = session.execute(
-        text("SELECT doctor_id FROM ehospital.doctors WHERE doctor_id=:id OR staff_id=:staff"),
+        text(
+            "SELECT doctor_id FROM ehospital.doctors WHERE doctor_id=:id OR staff_id=:staff"
+        ),
         {"id": DOCTOR_DEMO, "staff": staff_id},
     ).scalar_one_or_none()
     if existing_doctor is None:
         session.execute(
             text(
                 "INSERT INTO ehospital.doctors "
-                "(doctor_id, staff_id, hospital_id, branch_id, registration_no, specialty) "
-                "VALUES (:id, :staff, :hospital, :branch, 'SYN-DOC-001', 'General Medicine')"
+                "(doctor_id, staff_id, hospital_id, branch_id, registration_no, specialty, credential_expiry) "
+                "VALUES (:id, :staff, :hospital, :branch, 'SYN-DOC-001', 'General Medicine', '2027-12-31')"
             ),
-            {"id": DOCTOR_DEMO, "staff": staff_id, "hospital": HOSPITAL_ID, "branch": BRANCH_MAIN},
+            {
+                "id": DOCTOR_DEMO,
+                "staff": staff_id,
+                "hospital": HOSPITAL_ID,
+                "branch": BRANCH_MAIN,
+            },
         )
     else:
         session.execute(
             text(
                 "UPDATE ehospital.doctors SET doctor_id=:id, staff_id=:staff, hospital_id=:hospital, "
-                "branch_id=:branch, registration_no='SYN-DOC-001', specialty='General Medicine' "
+                "branch_id=:branch, registration_no='SYN-DOC-001', specialty='General Medicine', "
+                "credential_expiry='2027-12-31' "
                 "WHERE doctor_id=:existing OR staff_id=:staff"
             ),
-            {"id": DOCTOR_DEMO, "existing": existing_doctor, "staff": staff_id,
-             "hospital": HOSPITAL_ID, "branch": BRANCH_MAIN},
+            {
+                "id": DOCTOR_DEMO,
+                "existing": existing_doctor,
+                "staff": staff_id,
+                "hospital": HOSPITAL_ID,
+                "branch": BRANCH_MAIN,
+            },
         )
     doctor_id = session.execute(
         text("SELECT doctor_id FROM ehospital.doctors WHERE staff_id=:staff"),
@@ -510,10 +533,42 @@ def _seed_phase2_fixtures(session: Session) -> dict[str, int]:
         )
 
     medicines = (
-        ("SYN-MED-001", "Paracetamol", "Paracetamol 500 mg", "500 mg", "TABLET", "paracetamol", "TABLET"),
-        ("SYN-MED-002", "Amoxicillin", "Amoxicillin 500 mg", "500 mg", "CAPSULE", "amoxicillin", "CAPSULE"),
-        ("SYN-MED-003", "Ibuprofen", "Ibuprofen 400 mg", "400 mg", "TABLET", "ibuprofen", "TABLET"),
-        ("SYN-MED-004", "Cetirizine", "Cetirizine 10 mg", "10 mg", "TABLET", "cetirizine", "TABLET"),
+        (
+            "SYN-MED-001",
+            "Paracetamol",
+            "Paracetamol 500 mg",
+            "500 mg",
+            "TABLET",
+            "paracetamol",
+            "TABLET",
+        ),
+        (
+            "SYN-MED-002",
+            "Amoxicillin",
+            "Amoxicillin 500 mg",
+            "500 mg",
+            "CAPSULE",
+            "amoxicillin",
+            "CAPSULE",
+        ),
+        (
+            "SYN-MED-003",
+            "Ibuprofen",
+            "Ibuprofen 400 mg",
+            "400 mg",
+            "TABLET",
+            "ibuprofen",
+            "TABLET",
+        ),
+        (
+            "SYN-MED-004",
+            "Cetirizine",
+            "Cetirizine 10 mg",
+            "10 mg",
+            "TABLET",
+            "cetirizine",
+            "TABLET",
+        ),
     )
     medicine_ids = {}
     for code, generic, brand, strength, form, ingredient, unit in medicines:
@@ -589,8 +644,12 @@ def _seed_phase2_fixtures(session: Session) -> dict[str, int]:
                VALUES (:id, :hospital, :patient, 'amoxicillin', :actor)
                ON CONFLICT DO NOTHING"""
         ),
-        {"id": _uid("allergy:patient:2:amoxicillin"), "hospital": HOSPITAL_ID,
-         "patient": patient_two, "actor": USER_RECEPTION},
+        {
+            "id": _uid("allergy:patient:2:amoxicillin"),
+            "hospital": HOSPITAL_ID,
+            "patient": patient_two,
+            "actor": USER_RECEPTION,
+        },
     )
 
     session.execute(

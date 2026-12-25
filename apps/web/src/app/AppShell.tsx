@@ -101,7 +101,7 @@ export function AppShell({ children }: { children: ReactNode }): React.JSX.Eleme
           <ul className="sidebar__list">
             {navItems.map((item) => (
               <li key={item.id}>
-                <NavLink to={item.to} className="sidebar__link">
+                <NavLink to={item.to} className="sidebar__link" aria-label={item.label}>
                   {item.icon}
                   <span>{item.label}</span>
                 </NavLink>

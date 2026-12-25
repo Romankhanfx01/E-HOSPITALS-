@@ -1509,9 +1509,16 @@
             "type": "integer"
           },
           "credential_expiry": {
-            "format": "date",
-            "title": "Credential Expiry",
-            "type": "string"
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Credential Expiry"
           },
           "id": {
             "format": "uuid",

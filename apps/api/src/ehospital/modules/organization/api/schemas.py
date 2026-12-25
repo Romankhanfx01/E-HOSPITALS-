@@ -185,7 +185,7 @@ class DoctorResponse(BaseModel):
     specialty: str | None
     qualification: str | None
     consultation_fee: Decimal
-    credential_expiry: date
+    credential_expiry: date | None
     credential_alert_days: int
     status: str
 

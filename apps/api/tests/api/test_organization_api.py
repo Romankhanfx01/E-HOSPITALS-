@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from collections.abc import Iterator
 from datetime import UTC, date, datetime, timedelta
+from decimal import Decimal
 from typing import Any
 from uuid import UUID, uuid4
 
@@ -27,6 +28,7 @@ from ehospital.modules.organization.api.dependencies import (
     get_hospital_admin_service,
     get_workforce_service,
 )
+from ehospital.modules.organization.api.schemas import DoctorResponse
 from ehospital.modules.organization.application.services.catalog_service import (
     ServiceCatalogService,
 )
@@ -437,6 +439,28 @@ def test_staff_and_doctor_endpoints(world: ApiWorld) -> None:
     deactivated = world.client.post(f"/api/v1/organization/staff/{staff['id']}/deactivate")
     assert deactivated.status_code == 200
     assert deactivated.json()["status"] == "INACTIVE"
+
+
+def test_doctor_response_accepts_null_credential_expiry() -> None:
+    """A legacy doctor row with a NULL credential_expiry must not 422 the list.
+
+    The database column is nullable, so the response schema must tolerate a
+    missing value instead of failing the whole doctors endpoint with 422.
+    """
+    response = DoctorResponse.model_validate(
+        {
+            "id": uuid4(),
+            "staff_id": uuid4(),
+            "registration_no": "PMC-NULL",
+            "specialty": "Medicine",
+            "qualification": None,
+            "consultation_fee": Decimal("1500.00"),
+            "credential_expiry": None,
+            "credential_alert_days": 30,
+            "status": "ACTIVE",
+        }
+    )
+    assert response.credential_expiry is None
 
 
 def test_staff_duplicate_cnic_and_bad_cnic(world: ApiWorld) -> None:
