@@ -1224,6 +1224,46 @@
         "title": "CreateLabSampleRequest",
         "type": "object"
       },
+      "CreateRequest": {
+        "properties": {
+          "doctor_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Doctor Id"
+          },
+          "patient_id": {
+            "format": "uuid",
+            "title": "Patient Id",
+            "type": "string"
+          },
+          "test_name": {
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Test Name",
+            "type": "string"
+          },
+          "test_type": {
+            "maxLength": 32,
+            "minLength": 1,
+            "title": "Test Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "patient_id",
+          "test_type",
+          "test_name"
+        ],
+        "title": "CreateRequest",
+        "type": "object"
+      },
       "CreateUserRequest": {
         "properties": {
           "branch_id": {
@@ -6407,6 +6447,27 @@
         "title": "ReportItemOut",
         "type": "object"
       },
+      "ReportRequest": {
+        "properties": {
+          "expected_version": {
+            "minimum": 1.0,
+            "title": "Expected Version",
+            "type": "integer"
+          },
+          "report_text": {
+            "maxLength": 10000,
+            "minLength": 1,
+            "title": "Report Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "report_text",
+          "expected_version"
+        ],
+        "title": "ReportRequest",
+        "type": "object"
+      },
       "ResetPasswordRequest": {
         "properties": {
           "new_password": {
@@ -7856,6 +7917,20 @@
           "version"
         ],
         "title": "VersionBody",
+        "type": "object"
+      },
+      "VersionedRequest": {
+        "properties": {
+          "expected_version": {
+            "minimum": 1.0,
+            "title": "Expected Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "expected_version"
+        ],
+        "title": "VersionedRequest",
         "type": "object"
       },
       "VisitCreateRequest": {
@@ -14837,6 +14912,381 @@
         "summary": "List Stock Transactions",
         "tags": [
           "pharmacy"
+        ]
+      }
+    },
+    "/api/v1/radiology/records": {
+      "get": {
+        "operationId": "list_records_api_v1_radiology_records_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "branch_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Branch Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "patient_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Patient Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "search",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Search"
+            }
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 200,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response List Records Api V1 Radiology Records Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Records",
+        "tags": [
+          "radiology"
+        ]
+      },
+      "post": {
+        "operationId": "create_record_api_v1_radiology_records_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Create Record Api V1 Radiology Records Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Record",
+        "tags": [
+          "radiology"
+        ]
+      }
+    },
+    "/api/v1/radiology/records/{radiology_id}": {
+      "get": {
+        "operationId": "get_record_api_v1_radiology_records__radiology_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "radiology_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Radiology Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Get Record Api V1 Radiology Records  Radiology Id  Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Record",
+        "tags": [
+          "radiology"
+        ]
+      }
+    },
+    "/api/v1/radiology/records/{radiology_id}/delete": {
+      "post": {
+        "operationId": "delete_api_v1_radiology_records__radiology_id__delete_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "radiology_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Radiology Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VersionedRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Delete Api V1 Radiology Records  Radiology Id  Delete Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Delete",
+        "tags": [
+          "radiology"
+        ]
+      }
+    },
+    "/api/v1/radiology/records/{radiology_id}/refund": {
+      "post": {
+        "operationId": "refund_api_v1_radiology_records__radiology_id__refund_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "radiology_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Radiology Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VersionedRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Refund Api V1 Radiology Records  Radiology Id  Refund Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Refund",
+        "tags": [
+          "radiology"
+        ]
+      }
+    },
+    "/api/v1/radiology/records/{radiology_id}/report": {
+      "post": {
+        "operationId": "report_api_v1_radiology_records__radiology_id__report_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "radiology_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Radiology Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReportRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Report Api V1 Radiology Records  Radiology Id  Report Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Report",
+        "tags": [
+          "radiology"
         ]
       }
     },
