@@ -11,4 +11,4 @@ export const api = new ApiClient({
 });
 
 export { ApiError } from "../../../../../packages/api-contract/src";
-export type { Schemas } from "../../../../../packages/api-contract/src";
+export type { ApiClient, Schemas } from "../../../../../packages/api-contract/src";
