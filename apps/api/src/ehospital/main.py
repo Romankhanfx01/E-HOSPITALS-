@@ -45,8 +45,10 @@ def create_app() -> FastAPI:
     app.state.login_rate_limiter = InMemoryRateLimiter(limit=10, window_seconds=60)
     app.state.password_rate_limiter = InMemoryRateLimiter(limit=5, window_seconds=60)
 
+    from ehospital.modules.billing.api import router as billing_router
     from ehospital.modules.clinical.api.routes import router as clinical_router
     from ehospital.modules.identity.api.routes import router as identity_router
+    from ehospital.modules.inventory.api import router as inventory_router
     from ehospital.modules.lis.api import router as lab_catalogue_router
     from ehospital.modules.lis.critical_alerts_api import router as lab_critical_alerts_router
     from ehospital.modules.lis.critical_values_api import router as lab_critical_values_router
@@ -61,7 +63,6 @@ def create_app() -> FastAPI:
     from ehospital.modules.patient.api.routes import router as patient_router
     from ehospital.modules.pharmacy.api import router as pharmacy_router
     from ehospital.modules.radiology.api import router as radiology_router
-    from ehospital.modules.billing.api import router as billing_router
     from ehospital.modules.reception.api.routes import router as reception_router
     from ehospital.modules.reception.api.visit_routes import router as visit_router
 
@@ -84,6 +85,7 @@ def create_app() -> FastAPI:
     app.include_router(pharmacy_router)
     app.include_router(radiology_router)
     app.include_router(billing_router)
+    app.include_router(inventory_router)
 
     @app.middleware("http")
     async def correlation_id_middleware(
